@@ -1,0 +1,40 @@
+{
+  "type": "object",
+  "required": [
+    "points"
+  ],
+  "properties": {
+    "points": {
+      "type": "object",
+      "description": "Each point's id to its verdict, for every point.",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "verdict"
+        ],
+        "properties": {
+          "verdict": {
+            "enum": [
+              "implemented",
+              "answered",
+              "acknowledged",
+              "open",
+              "moot"
+            ]
+          },
+          "evidence": {
+            "description": "path:line in the head."
+          },
+          "reply": {
+            "description": "The id of the settling reply."
+          },
+          "quote": {},
+          "later": {
+            "type": "boolean",
+            "description": "An answered or acknowledged point the reply agrees to handle in a follow-up."
+          }
+        }
+      }
+    }
+  }
+}

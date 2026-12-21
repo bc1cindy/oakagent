@@ -1,0 +1,40 @@
+{
+  "type": "object",
+  "required": [
+    "verdicts"
+  ],
+  "properties": {
+    "verdicts": {
+      "type": "array",
+      "description": "Exactly one verdict per finding ID.",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "verdict",
+          "reason"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "verdict": {
+            "enum": [
+              "confirm",
+              "dismiss",
+              "inconclusive"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence": {
+            "type": "string",
+            "description": "For a confirmation, path:line in repo/."
+          }
+        }
+      }
+    }
+  }
+}

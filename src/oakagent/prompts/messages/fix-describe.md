@@ -1,0 +1,1 @@
+Read diff.patch, history.txt and context.json (context-trusted.json when only trusted people's words are given), and write result.json with the commit title, why the code changes, and whether it closes the subject.

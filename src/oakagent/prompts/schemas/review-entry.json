@@ -1,0 +1,62 @@
+{
+  "type": "object",
+  "required": [
+    "effects"
+  ],
+  "properties": {
+    "effects": {
+      "type": "array",
+      "description": "Every effect the changed entry points have when they run.",
+      "items": {
+        "type": "object",
+        "required": [
+          "path",
+          "line",
+          "quote",
+          "kind",
+          "detail"
+        ],
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "The file, relative to files/."
+          },
+          "line": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "quote": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Text copied from that line."
+          },
+          "kind": {
+            "enum": [
+              "network",
+              "write",
+              "process",
+              "env",
+              "obfuscation"
+            ]
+          },
+          "target": {
+            "type": "string",
+            "description": "The host, the path written, the command line or the variable."
+          },
+          "inside": {
+            "type": "boolean",
+            "description": "For a write, whether the path lies inside the repository or its build output."
+          },
+          "builder": {
+            "type": "boolean",
+            "description": "For an effect in a .nix file, whether it runs in a derivation's build phases."
+          },
+          "detail": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}

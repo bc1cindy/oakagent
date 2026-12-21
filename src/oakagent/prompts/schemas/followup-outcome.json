@@ -1,0 +1,27 @@
+{
+  "type": "object",
+  "required": [
+    "verdict",
+    "reason"
+  ],
+  "properties": {
+    "verdict": {
+      "enum": [
+        "implemented",
+        "rejected",
+        "unrelated",
+        "unclear"
+      ]
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence": {
+      "description": "Where the verdict asks for it, path:line."
+    },
+    "quote": {
+      "description": "Where the verdict asks for it, the words quoted."
+    }
+  }
+}

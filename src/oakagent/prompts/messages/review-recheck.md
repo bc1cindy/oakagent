@@ -1,0 +1,1 @@
+Read findings.json, diff.patch and repo/, decide for each finding whether the defect it states is real at the head, and write result.json with one verdict per ID and, for each confirmation, the line of repo/ it rests on.

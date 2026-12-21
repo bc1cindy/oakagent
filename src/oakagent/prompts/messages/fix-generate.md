@@ -1,0 +1,1 @@
+Read request.json, context.json (context-trusted.json when only trusted people's words are given), criteria.json, history.txt, checkout/ and diff.patch when present (feedback.json too, when present), change checkout/ to meet every criterion, and write result.json with the evidence for each.

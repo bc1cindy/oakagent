@@ -1,0 +1,1 @@
+Read comments.json (comments-trusted.json when only trusted people's words are given). For every comment decide accepts or rejects (reply id, and quote: the deciding words, word for word) or unclear, and write result.json with comments.

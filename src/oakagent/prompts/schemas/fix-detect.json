@@ -1,0 +1,20 @@
+{
+  "type": "object",
+  "required": [
+    "asks_change",
+    "reason"
+  ],
+  "properties": {
+    "asks_change": {
+      "type": "boolean"
+    },
+    "change": {
+      "type": "string",
+      "description": "What is asked; empty unless a change is asked."
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "type": "object",
+  "required": [
+    "issues"
+  ],
+  "properties": {
+    "issues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "kind",
+          "problem",
+          "evidence"
+        ],
+        "properties": {
+          "kind": {
+            "enum": [
+              "stale",
+              "missing"
+            ]
+          },
+          "quote": {
+            "description": "For a stale issue, the description's words."
+          },
+          "problem": {
+            "type": "string",
+            "minLength": 1,
+            "description": "At most two lines."
+          },
+          "evidence": {
+            "type": "string",
+            "minLength": 1,
+            "description": "path:line in repo/ or a commit."
+          }
+        }
+      }
+    },
+    "proposed": {
+      "description": "With any issue, the corrected description."
+    }
+  }
+}

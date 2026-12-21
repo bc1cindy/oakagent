@@ -1,0 +1,1 @@
+Read message.json, context.json (context-trusted.json when only trusted people's words are given), draft.json, trees.json, repo/ and sources/, check the draft answer against its sources, and write result.json with whether it may be posted.

@@ -1,0 +1,1 @@
+Read message.json, context.json (context-trusted.json when only trusted people's words are given), pr.json, diff.patch and repo/ (references.json, draft.json and objection.json too, when present), and write result.json with what kind of message it is and, when it asks $bot something, the reply.

@@ -1,0 +1,157 @@
+{
+  "type": "object",
+  "required": [
+    "outcome"
+  ],
+  "properties": {
+    "outcome": {
+      "enum": [
+        "criteria",
+        "question",
+        "done"
+      ]
+    },
+    "question": {
+      "description": "For a question outcome, the one question."
+    },
+    "done": {
+      "description": "For a done outcome, each line as evidence (path:line of repo/) and quote."
+    },
+    "asks": {
+      "description": "For a criteria outcome, 1 to 12, numbered A1, A2, ...",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "quote"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "change",
+              "question",
+              "gap",
+              "commit",
+              "message"
+            ]
+          },
+          "quote": {
+            "description": "The words that ask it; null for a gap ask."
+          }
+        }
+      }
+    },
+    "criteria": {
+      "description": "For a criteria outcome, 1 to 12, numbered C1, C2, ...; none when only a new commit message is asked for.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "says",
+          "asks",
+          "verify",
+          "paths"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "says": {
+            "type": "string",
+            "minLength": 1
+          },
+          "asks": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          },
+          "verify": {
+            "type": "object",
+            "required": [
+              "kind"
+            ],
+            "properties": {
+              "kind": {
+                "enum": [
+                  "test",
+                  "command",
+                  "diff"
+                ]
+              },
+              "test": {
+                "type": "string"
+              },
+              "argv": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "paths": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "guard": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "answers": {
+      "description": "For a criteria outcome, one per question and gap ask.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "ask",
+          "says",
+          "evidence"
+        ],
+        "properties": {
+          "ask": {
+            "type": "string"
+          },
+          "says": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence": {
+            "description": "{\"evidence\": path:line, \"quote\"} or {\"argv\": words, \"quote\"}.",
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 4,
+            "items": {
+              "type": "object",
+              "required": [
+                "quote"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "open_question": {
+      "description": "null, or the one choice the reply asks."
+    },
+    "reproduce": {
+      "description": "null, {\"test\": name} or {\"argv\": words}."
+    },
+    "branch": {
+      "description": "The branch name the change is pushed under."
+    }
+  }
+}

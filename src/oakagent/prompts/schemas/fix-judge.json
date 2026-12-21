@@ -1,0 +1,99 @@
+{
+  "type": "object",
+  "required": [
+    "scores",
+    "checked",
+    "defects"
+  ],
+  "properties": {
+    "checked": {
+      "type": "object",
+      "description": "Every criterion's id to where it holds or not.",
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "defects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "dimension",
+          "where",
+          "what"
+        ],
+        "properties": {
+          "dimension": {
+            "enum": [
+              "correctness",
+              "completeness",
+              "alignment"
+            ]
+          },
+          "where": {
+            "type": "string",
+            "description": "A criterion id such as C2, or path:line."
+          },
+          "what": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "scores": {
+      "type": "object",
+      "required": [
+        "correctness",
+        "completeness",
+        "alignment"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "correctness": {
+          "type": "object",
+          "required": [
+            "score"
+          ],
+          "properties": {
+            "score": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10
+            },
+            "reason": {}
+          }
+        },
+        "completeness": {
+          "type": "object",
+          "required": [
+            "score"
+          ],
+          "properties": {
+            "score": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10
+            },
+            "reason": {}
+          }
+        },
+        "alignment": {
+          "type": "object",
+          "required": [
+            "score"
+          ],
+          "properties": {
+            "score": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10
+            },
+            "reason": {}
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,1 @@
+Read message.json, context.json (context-trusted.json when only trusted people's words are given), draft.json, diff.patch and repo/ (references.json too, when present), check the draft reply against the code at the head, and write result.json with whether it may be posted.

@@ -1,0 +1,1 @@
+Read issues.json, title.txt, description.md, commits.json, diff.patch and repo/, check every claim against the head, and write result.json with a verdict for each and whether the proposed description is accurate.

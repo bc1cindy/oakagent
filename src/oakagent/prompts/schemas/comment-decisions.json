@@ -1,0 +1,36 @@
+{
+  "type": "object",
+  "required": [
+    "issues"
+  ],
+  "properties": {
+    "issues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "decision"
+        ],
+        "properties": {
+          "decision": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The path of a decision offered."
+          },
+          "quote": {
+            "type": "string",
+            "description": "Whole sentences of the decision."
+          },
+          "problem": {
+            "type": "string",
+            "description": "At most two lines."
+          },
+          "evidence": {
+            "type": "string",
+            "description": "path:line in repo/"
+          }
+        }
+      }
+    }
+  }
+}

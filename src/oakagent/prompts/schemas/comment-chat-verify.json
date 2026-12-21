@@ -1,0 +1,19 @@
+{
+  "type": "object",
+  "required": [
+    "verdict",
+    "reason"
+  ],
+  "properties": {
+    "verdict": {
+      "enum": [
+        "post",
+        "drop"
+      ]
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "type": "object",
+  "required": [
+    "verdicts"
+  ],
+  "properties": {
+    "verdicts": {
+      "type": "array",
+      "description": "Exactly one verdict per candidate ID.",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "verdict",
+          "reason"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "verdict": {
+            "enum": [
+              "confirm",
+              "dismiss",
+              "inconclusive"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "code": {
+            "enum": [
+              "false",
+              "resolved",
+              "intended",
+              "deferred"
+            ],
+            "description": "For a dismissal, what decided it."
+          },
+          "artifact": {
+            "description": "For a confirmation, the evidence file."
+          },
+          "checked_against_code": {
+            "description": "For a confirmation, true."
+          },
+          "as_written": {
+            "description": "For a confirmation, {supported, reason}."
+          },
+          "relevance": {
+            "description": "For a confirmation, {reportable, reason, consequence or grounds, team_notes}."
+          },
+          "numeric_checks": {
+            "description": "For a confirmation, each claim as {id, claimed, observed, relation: eq|lt|le|gt|ge}."
+          },
+          "reference_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

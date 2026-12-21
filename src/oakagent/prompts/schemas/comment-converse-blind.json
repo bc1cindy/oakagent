@@ -1,0 +1,22 @@
+{
+  "type": "object",
+  "required": [
+    "holds",
+    "reason",
+    "evidence"
+  ],
+  "properties": {
+    "holds": {
+      "type": "boolean"
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence": {
+      "type": "string",
+      "minLength": 1,
+      "description": "path:line in repo/"
+    }
+  }
+}
