@@ -1,0 +1,17 @@
+{
+  "identity": {"login": "reviewer-bot"},
+  "github": {"owner": "acme"},
+  "models": {
+    "review": "review-model-id",
+    "verify": "verify-model-id"
+  },
+  "agents": {
+    "runtime": "opencode",
+    "provider": {
+      "id": "provider",
+      "npm": "@ai-sdk/openai-compatible",
+      "base_url": "https://models.example.com/v1",
+      "api_key_env": "OAKAGENT_MODEL_KEY"
+    }
+  }
+}
