@@ -1,0 +1,2255 @@
+{
+  "description-none": {
+    "recorded": {
+      "acme/widget#5": {
+        "head": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "description": "39b9e4f904cb0b759780b905695f72abf03dd854e5b6744d533c0116ee79b7d0",
+        "at": "2026-10-29T00:00:00+00:00",
+        "issues": [],
+        "dismissed": [],
+        "proposed": null,
+        "run": "<tmp>/home/runs/acme-widget-pr5/aaaaaaaa",
+        "history": []
+      }
+    },
+    "sessions": [
+      [
+        "comment-description",
+        "public",
+        false,
+        "4794d15c7c27",
+        null,
+        null,
+        {
+          "repo": "acme/widget",
+          "number": 5,
+          "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "commits.json": "5b39667c5c8e",
+          "description.md": "692fac1b36c2",
+          "diff.patch": "250f144dcf8d",
+          "meta.json": "d42a07497cf2",
+          "repo/src/plan.rs": "6cce4db14e7c",
+          "title.txt": "be828c9b5e01"
+        }
+      ]
+    ],
+    "crossed": [],
+    "sent": [],
+    "points": [],
+    "log": []
+  },
+  "description-confirmed": {
+    "recorded": {
+      "acme/widget#5": {
+        "head": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "description": "39b9e4f904cb0b759780b905695f72abf03dd854e5b6744d533c0116ee79b7d0",
+        "at": "2026-10-29T00:00:00+00:00",
+        "issues": [
+          {
+            "id": "issue-1",
+            "kind": "stale",
+            "quote": "`Batch` derives `Ord`, which needs `Id: Ord`.",
+            "problem": "`Batch` no longer derives `Ord`; the head orders batches by their id instead.",
+            "evidence": "src/plan.rs:3"
+          },
+          {
+            "id": "issue-2",
+            "kind": "missing",
+            "quote": "",
+            "problem": "The head also renames `Plan` to `PlanIntent`.",
+            "evidence": "src/plan.rs:1"
+          }
+        ],
+        "dismissed": [],
+        "proposed": "Stores batches as sets.\n\nBatches are ordered by their id.\n\nCloses #79.",
+        "run": "<tmp>/home/runs/acme-widget-pr5/aaaaaaaa",
+        "history": []
+      }
+    },
+    "sessions": [
+      [
+        "comment-description",
+        "public",
+        false,
+        "4794d15c7c27",
+        null,
+        null,
+        {
+          "repo": "acme/widget",
+          "number": 5,
+          "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "commits.json": "5b39667c5c8e",
+          "description.md": "692fac1b36c2",
+          "diff.patch": "250f144dcf8d",
+          "meta.json": "d42a07497cf2",
+          "repo/src/plan.rs": "6cce4db14e7c",
+          "title.txt": "be828c9b5e01"
+        }
+      ],
+      [
+        "comment-description-verify",
+        "public",
+        false,
+        "eb7f207d0e3d",
+        {
+          "issues": [
+            {
+              "id": "issue-1",
+              "kind": "stale",
+              "quote": "`Batch` derives `Ord`, which needs `Id: Ord`.",
+              "problem": "`Batch` no longer derives `Ord`; the head orders batches by their id instead.",
+              "evidence": "src/plan.rs:3"
+            },
+            {
+              "id": "issue-2",
+              "kind": "missing",
+              "quote": "",
+              "problem": "The head also renames `Plan` to `PlanIntent`.",
+              "evidence": "src/plan.rs:1"
+            }
+          ],
+          "proposed": "Stores batches as sets.\n\nBatches are ordered by their id.\n\nCloses #79."
+        },
+        null,
+        {
+          "repo": "acme/widget",
+          "number": 5,
+          "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "commits.json": "5b39667c5c8e",
+          "description.md": "692fac1b36c2",
+          "diff.patch": "250f144dcf8d",
+          "issues.json": "c9380765ee92",
+          "meta.json": "d42a07497cf2",
+          "repo/src/plan.rs": "6cce4db14e7c",
+          "title.txt": "be828c9b5e01"
+        }
+      ]
+    ],
+    "crossed": [
+      {
+        "prompt": "9aaebc8ca158",
+        "holds": "public",
+        "given": [
+          {
+            "issues": [
+              {
+                "id": "issue-1",
+                "kind": "stale",
+                "quote": "`Batch` derives `Ord`, which needs `Id: Ord`.",
+                "problem": "`Batch` no longer derives `Ord`; the head orders batches by their id instead.",
+                "evidence": "src/plan.rs:3"
+              },
+              {
+                "id": "issue-2",
+                "kind": "missing",
+                "quote": "",
+                "problem": "The head also renames `Plan` to `PlanIntent`.",
+                "evidence": "src/plan.rs:1"
+              }
+            ]
+          },
+          null,
+          {
+            "repo": "acme/widget",
+            "number": 5,
+            "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          {
+            "commits.json": "5b39667c5c8e",
+            "description.md": "692fac1b36c2",
+            "diff.patch": "250f144dcf8d",
+            "issues.json": "7112b3bfa923",
+            "meta.json": "d42a07497cf2",
+            "repo/src/plan.rs": "6cce4db14e7c",
+            "title.txt": "be828c9b5e01"
+          }
+        ]
+      }
+    ],
+    "sent": [],
+    "points": [
+      {
+        "id": "description-27567337cf2c",
+        "kind": "description",
+        "issue": {
+          "id": "issue-1",
+          "kind": "stale",
+          "quote": "`Batch` derives `Ord`, which needs `Id: Ord`.",
+          "problem": "`Batch` no longer derives `Ord`; the head orders batches by their id instead.",
+          "evidence": "src/plan.rs:3"
+        },
+        "comment_id": null,
+        "author": "carol",
+        "path": null,
+        "line": null,
+        "commit": null,
+        "hunk": null,
+        "body": "The description says \"`Batch` derives `Ord`, which needs `Id: Ord`.\", but `Batch` no longer derives `Ord`; the head orders batches by their id instead. (src/plan.rs:3)",
+        "replies": [],
+        "at": "2026-10-29T00:00:00+00:00",
+        "url": null
+      },
+      {
+        "id": "description-064d60e40a53",
+        "kind": "description",
+        "issue": {
+          "id": "issue-2",
+          "kind": "missing",
+          "quote": "",
+          "problem": "The head also renames `Plan` to `PlanIntent`.",
+          "evidence": "src/plan.rs:1"
+        },
+        "comment_id": null,
+        "author": "carol",
+        "path": null,
+        "line": null,
+        "commit": null,
+        "hunk": null,
+        "body": "Not mentioned in the description: The head also renames `Plan` to `PlanIntent`. (src/plan.rs:1)",
+        "replies": [],
+        "at": "2026-10-29T00:00:00+00:00",
+        "url": null
+      }
+    ],
+    "log": []
+  },
+  "description-verifier-dismisses": {
+    "recorded": {
+      "acme/widget#5": {
+        "head": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "description": "39b9e4f904cb0b759780b905695f72abf03dd854e5b6744d533c0116ee79b7d0",
+        "at": "2026-10-29T00:00:00+00:00",
+        "issues": [
+          {
+            "id": "issue-1",
+            "kind": "stale",
+            "quote": "`Batch` derives `Ord`, which needs `Id: Ord`.",
+            "problem": "`Batch` no longer derives `Ord`; the head orders batches by their id instead.",
+            "evidence": "src/plan.rs:3"
+          }
+        ],
+        "dismissed": [
+          {
+            "id": "issue-2",
+            "kind": "missing",
+            "quote": "",
+            "problem": "The head also renames `Plan` to `PlanIntent`.",
+            "evidence": "src/plan.rs:1",
+            "reason": "checked the head"
+          }
+        ],
+        "proposed": null,
+        "run": "<tmp>/home/runs/acme-widget-pr5/aaaaaaaa",
+        "history": []
+      }
+    },
+    "sessions": [
+      [
+        "comment-description",
+        "public",
+        false,
+        "4794d15c7c27",
+        null,
+        null,
+        {
+          "repo": "acme/widget",
+          "number": 5,
+          "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "commits.json": "5b39667c5c8e",
+          "description.md": "692fac1b36c2",
+          "diff.patch": "250f144dcf8d",
+          "meta.json": "d42a07497cf2",
+          "repo/src/plan.rs": "6cce4db14e7c",
+          "title.txt": "be828c9b5e01"
+        }
+      ],
+      [
+        "comment-description-verify",
+        "public",
+        false,
+        "eb7f207d0e3d",
+        {
+          "issues": [
+            {
+              "id": "issue-1",
+              "kind": "stale",
+              "quote": "`Batch` derives `Ord`, which needs `Id: Ord`.",
+              "problem": "`Batch` no longer derives `Ord`; the head orders batches by their id instead.",
+              "evidence": "src/plan.rs:3"
+            },
+            {
+              "id": "issue-2",
+              "kind": "missing",
+              "quote": "",
+              "problem": "The head also renames `Plan` to `PlanIntent`.",
+              "evidence": "src/plan.rs:1"
+            }
+          ],
+          "proposed": "Stores batches as sets.\n\nBatches are ordered by their id.\n\nCloses #79."
+        },
+        null,
+        {
+          "repo": "acme/widget",
+          "number": 5,
+          "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "commits.json": "5b39667c5c8e",
+          "description.md": "692fac1b36c2",
+          "diff.patch": "250f144dcf8d",
+          "issues.json": "c9380765ee92",
+          "meta.json": "d42a07497cf2",
+          "repo/src/plan.rs": "6cce4db14e7c",
+          "title.txt": "be828c9b5e01"
+        }
+      ]
+    ],
+    "crossed": [
+      {
+        "prompt": "9aaebc8ca158",
+        "holds": "public",
+        "given": [
+          {
+            "issues": [
+              {
+                "id": "issue-1",
+                "kind": "stale",
+                "quote": "`Batch` derives `Ord`, which needs `Id: Ord`.",
+                "problem": "`Batch` no longer derives `Ord`; the head orders batches by their id instead.",
+                "evidence": "src/plan.rs:3"
+              }
+            ]
+          },
+          null,
+          {
+            "repo": "acme/widget",
+            "number": 5,
+            "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          {
+            "commits.json": "5b39667c5c8e",
+            "description.md": "692fac1b36c2",
+            "diff.patch": "250f144dcf8d",
+            "issues.json": "a7cf7f543e74",
+            "meta.json": "d42a07497cf2",
+            "repo/src/plan.rs": "6cce4db14e7c",
+            "title.txt": "be828c9b5e01"
+          }
+        ]
+      }
+    ],
+    "sent": [],
+    "points": [
+      {
+        "id": "description-27567337cf2c",
+        "kind": "description",
+        "issue": {
+          "id": "issue-1",
+          "kind": "stale",
+          "quote": "`Batch` derives `Ord`, which needs `Id: Ord`.",
+          "problem": "`Batch` no longer derives `Ord`; the head orders batches by their id instead.",
+          "evidence": "src/plan.rs:3"
+        },
+        "comment_id": null,
+        "author": "carol",
+        "path": null,
+        "line": null,
+        "commit": null,
+        "hunk": null,
+        "body": "The description says \"`Batch` derives `Ord`, which needs `Id: Ord`.\", but `Batch` no longer derives `Ord`; the head orders batches by their id instead. (src/plan.rs:3)",
+        "replies": [],
+        "at": "2026-10-29T00:00:00+00:00",
+        "url": null
+      }
+    ],
+    "log": []
+  },
+  "description-crosscheck-dismisses": {
+    "recorded": {
+      "acme/widget#5": {
+        "head": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "description": "39b9e4f904cb0b759780b905695f72abf03dd854e5b6744d533c0116ee79b7d0",
+        "at": "2026-10-29T00:00:00+00:00",
+        "issues": [
+          {
+            "id": "issue-1",
+            "kind": "stale",
+            "quote": "`Batch` derives `Ord`, which needs `Id: Ord`.",
+            "problem": "`Batch` no longer derives `Ord`; the head orders batches by their id instead.",
+            "evidence": "src/plan.rs:3"
+          }
+        ],
+        "dismissed": [
+          {
+            "id": "issue-2",
+            "kind": "missing",
+            "quote": "",
+            "problem": "The head also renames `Plan` to `PlanIntent`.",
+            "evidence": "src/plan.rs:1",
+            "reason": "read the diff",
+            "by": "codex"
+          }
+        ],
+        "proposed": null,
+        "run": "<tmp>/home/runs/acme-widget-pr5/aaaaaaaa",
+        "history": []
+      }
+    },
+    "sessions": [
+      [
+        "comment-description",
+        "public",
+        false,
+        "4794d15c7c27",
+        null,
+        null,
+        {
+          "repo": "acme/widget",
+          "number": 5,
+          "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "commits.json": "5b39667c5c8e",
+          "description.md": "692fac1b36c2",
+          "diff.patch": "250f144dcf8d",
+          "meta.json": "d42a07497cf2",
+          "repo/src/plan.rs": "6cce4db14e7c",
+          "title.txt": "be828c9b5e01"
+        }
+      ],
+      [
+        "comment-description-verify",
+        "public",
+        false,
+        "eb7f207d0e3d",
+        {
+          "issues": [
+            {
+              "id": "issue-1",
+              "kind": "stale",
+              "quote": "`Batch` derives `Ord`, which needs `Id: Ord`.",
+              "problem": "`Batch` no longer derives `Ord`; the head orders batches by their id instead.",
+              "evidence": "src/plan.rs:3"
+            },
+            {
+              "id": "issue-2",
+              "kind": "missing",
+              "quote": "",
+              "problem": "The head also renames `Plan` to `PlanIntent`.",
+              "evidence": "src/plan.rs:1"
+            }
+          ],
+          "proposed": "Stores batches as sets.\n\nBatches are ordered by their id.\n\nCloses #79."
+        },
+        null,
+        {
+          "repo": "acme/widget",
+          "number": 5,
+          "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "commits.json": "5b39667c5c8e",
+          "description.md": "692fac1b36c2",
+          "diff.patch": "250f144dcf8d",
+          "issues.json": "c9380765ee92",
+          "meta.json": "d42a07497cf2",
+          "repo/src/plan.rs": "6cce4db14e7c",
+          "title.txt": "be828c9b5e01"
+        }
+      ]
+    ],
+    "crossed": [
+      {
+        "prompt": "9aaebc8ca158",
+        "holds": "public",
+        "given": [
+          {
+            "issues": [
+              {
+                "id": "issue-1",
+                "kind": "stale",
+                "quote": "`Batch` derives `Ord`, which needs `Id: Ord`.",
+                "problem": "`Batch` no longer derives `Ord`; the head orders batches by their id instead.",
+                "evidence": "src/plan.rs:3"
+              },
+              {
+                "id": "issue-2",
+                "kind": "missing",
+                "quote": "",
+                "problem": "The head also renames `Plan` to `PlanIntent`.",
+                "evidence": "src/plan.rs:1"
+              }
+            ]
+          },
+          null,
+          {
+            "repo": "acme/widget",
+            "number": 5,
+            "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          {
+            "commits.json": "5b39667c5c8e",
+            "description.md": "692fac1b36c2",
+            "diff.patch": "250f144dcf8d",
+            "issues.json": "7112b3bfa923",
+            "meta.json": "d42a07497cf2",
+            "repo/src/plan.rs": "6cce4db14e7c",
+            "title.txt": "be828c9b5e01"
+          }
+        ]
+      }
+    ],
+    "sent": [],
+    "points": [
+      {
+        "id": "description-27567337cf2c",
+        "kind": "description",
+        "issue": {
+          "id": "issue-1",
+          "kind": "stale",
+          "quote": "`Batch` derives `Ord`, which needs `Id: Ord`.",
+          "problem": "`Batch` no longer derives `Ord`; the head orders batches by their id instead.",
+          "evidence": "src/plan.rs:3"
+        },
+        "comment_id": null,
+        "author": "carol",
+        "path": null,
+        "line": null,
+        "commit": null,
+        "hunk": null,
+        "body": "The description says \"`Batch` derives `Ord`, which needs `Id: Ord`.\", but `Batch` no longer derives `Ord`; the head orders batches by their id instead. (src/plan.rs:3)",
+        "replies": [],
+        "at": "2026-10-29T00:00:00+00:00",
+        "url": null
+      }
+    ],
+    "log": []
+  },
+  "description-crosscheck-unavailable": {
+    "recorded": {},
+    "sessions": [
+      [
+        "comment-description",
+        "public",
+        false,
+        "4794d15c7c27",
+        null,
+        null,
+        {
+          "repo": "acme/widget",
+          "number": 5,
+          "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "commits.json": "5b39667c5c8e",
+          "description.md": "692fac1b36c2",
+          "diff.patch": "250f144dcf8d",
+          "meta.json": "d42a07497cf2",
+          "repo/src/plan.rs": "6cce4db14e7c",
+          "title.txt": "be828c9b5e01"
+        }
+      ],
+      [
+        "comment-description-verify",
+        "public",
+        false,
+        "eb7f207d0e3d",
+        {
+          "issues": [
+            {
+              "id": "issue-1",
+              "kind": "stale",
+              "quote": "`Batch` derives `Ord`, which needs `Id: Ord`.",
+              "problem": "`Batch` no longer derives `Ord`; the head orders batches by their id instead.",
+              "evidence": "src/plan.rs:3"
+            }
+          ],
+          "proposed": "Stores batches as sets.\n\nBatches are ordered by their id.\n\nCloses #79."
+        },
+        null,
+        {
+          "repo": "acme/widget",
+          "number": 5,
+          "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "commits.json": "5b39667c5c8e",
+          "description.md": "692fac1b36c2",
+          "diff.patch": "250f144dcf8d",
+          "issues.json": "1d06d434c782",
+          "meta.json": "d42a07497cf2",
+          "repo/src/plan.rs": "6cce4db14e7c",
+          "title.txt": "be828c9b5e01"
+        }
+      ]
+    ],
+    "crossed": [
+      {
+        "prompt": "9aaebc8ca158",
+        "holds": "public",
+        "given": [
+          {
+            "issues": [
+              {
+                "id": "issue-1",
+                "kind": "stale",
+                "quote": "`Batch` derives `Ord`, which needs `Id: Ord`.",
+                "problem": "`Batch` no longer derives `Ord`; the head orders batches by their id instead.",
+                "evidence": "src/plan.rs:3"
+              }
+            ]
+          },
+          null,
+          {
+            "repo": "acme/widget",
+            "number": 5,
+            "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          {
+            "commits.json": "5b39667c5c8e",
+            "description.md": "692fac1b36c2",
+            "diff.patch": "250f144dcf8d",
+            "issues.json": "a7cf7f543e74",
+            "meta.json": "d42a07497cf2",
+            "repo/src/plan.rs": "6cce4db14e7c",
+            "title.txt": "be828c9b5e01"
+          }
+        ]
+      }
+    ],
+    "sent": [],
+    "points": [],
+    "log": [
+      "[oakagent] description check failed: acme/widget#5: cross-check unavailable: codex: usage limit; claude: missing"
+    ]
+  },
+  "description-quota": {
+    "recorded": {
+      "acme/widget#5": {
+        "head": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "description": "39b9e4f904cb0b759780b905695f72abf03dd854e5b6744d533c0116ee79b7d0",
+        "at": "2026-10-29T00:00:00+00:00",
+        "issues": [
+          {
+            "id": "issue-1",
+            "kind": "stale",
+            "quote": "`Batch` derives `Ord`, which needs `Id: Ord`.",
+            "problem": "`Batch` no longer derives `Ord`; the head orders batches by their id instead.",
+            "evidence": "src/plan.rs:3"
+          }
+        ],
+        "dismissed": [],
+        "proposed": "Stores batches as sets.\n\nBatches are ordered by their id.\n\nCloses #79.",
+        "run": "<tmp>/home/runs/acme-widget-pr5/aaaaaaaa",
+        "history": []
+      },
+      "acme/widget#7": {
+        "head": "cccccccccccccccccccccccccccccccccccccccc",
+        "description": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+        "at": "2026-10-29T00:00:00+00:00",
+        "issues": [],
+        "dismissed": [],
+        "proposed": null,
+        "run": "<tmp>/home/runs/acme-widget-pr7/cccccccc",
+        "history": []
+      }
+    },
+    "sessions": [
+      [
+        "comment-description",
+        "public",
+        false,
+        "4794d15c7c27",
+        null,
+        null,
+        {
+          "repo": "acme/widget",
+          "number": 5,
+          "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "commits.json": "5b39667c5c8e",
+          "description.md": "692fac1b36c2",
+          "diff.patch": "250f144dcf8d",
+          "meta.json": "d42a07497cf2",
+          "repo/src/plan.rs": "6cce4db14e7c",
+          "title.txt": "be828c9b5e01"
+        }
+      ],
+      [
+        "comment-description-verify",
+        "public",
+        false,
+        "eb7f207d0e3d",
+        {
+          "issues": [
+            {
+              "id": "issue-1",
+              "kind": "stale",
+              "quote": "`Batch` derives `Ord`, which needs `Id: Ord`.",
+              "problem": "`Batch` no longer derives `Ord`; the head orders batches by their id instead.",
+              "evidence": "src/plan.rs:3"
+            }
+          ],
+          "proposed": "Stores batches as sets.\n\nBatches are ordered by their id.\n\nCloses #79."
+        },
+        null,
+        {
+          "repo": "acme/widget",
+          "number": 5,
+          "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "commits.json": "5b39667c5c8e",
+          "description.md": "692fac1b36c2",
+          "diff.patch": "250f144dcf8d",
+          "issues.json": "1d06d434c782",
+          "meta.json": "d42a07497cf2",
+          "repo/src/plan.rs": "6cce4db14e7c",
+          "title.txt": "be828c9b5e01"
+        }
+      ]
+    ],
+    "crossed": [
+      {
+        "prompt": "9aaebc8ca158",
+        "holds": "public",
+        "given": [
+          {
+            "issues": [
+              {
+                "id": "issue-1",
+                "kind": "stale",
+                "quote": "`Batch` derives `Ord`, which needs `Id: Ord`.",
+                "problem": "`Batch` no longer derives `Ord`; the head orders batches by their id instead.",
+                "evidence": "src/plan.rs:3"
+              }
+            ]
+          },
+          null,
+          {
+            "repo": "acme/widget",
+            "number": 5,
+            "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          {
+            "commits.json": "5b39667c5c8e",
+            "description.md": "692fac1b36c2",
+            "diff.patch": "250f144dcf8d",
+            "issues.json": "a7cf7f543e74",
+            "meta.json": "d42a07497cf2",
+            "repo/src/plan.rs": "6cce4db14e7c",
+            "title.txt": "be828c9b5e01"
+          }
+        ]
+      }
+    ],
+    "sent": [],
+    "points": [],
+    "log": []
+  },
+  "decisions-none": {
+    "recorded": {
+      "acme/widget#5": {
+        "head": "2d1e878b4254ac8ba2ad27847c916a955c5310e5",
+        "base": "207fe0490a5676f99f0c8a38cf6055377768b39c",
+        "records": "2032bc4d97e1adbfd10596368063352f2a66591388d6eb6cf95e97c6888f1a6f",
+        "read": [
+          {
+            "path": "docs/adr/0007-proof.md",
+            "status": "stable"
+          }
+        ],
+        "at": "2026-10-29T00:00:00+00:00",
+        "issues": [],
+        "dismissed": [],
+        "dropped": [],
+        "run": "<tmp>/home/runs/acme-widget-pr5/2d1e878b",
+        "history": []
+      }
+    },
+    "sessions": [
+      [
+        "comment-decisions",
+        "public",
+        false,
+        "fcd4f06149cf",
+        null,
+        null,
+        {
+          "repo": "acme/widget",
+          "number": 5,
+          "head_sha": "2d1e878b4254ac8ba2ad27847c916a955c5310e5",
+          "base_sha": "207fe0490a5676f99f0c8a38cf6055377768b39c"
+        },
+        {
+          "decisions/docs-adr-0007-proof.md": "00858373fe70",
+          "diff.patch": "08d17c0b85ae",
+          "meta.json": "db7ffbea4581",
+          "repo/src/plan.rs": "cf6da77a46a6"
+        }
+      ]
+    ],
+    "crossed": [],
+    "sent": [],
+    "points": [],
+    "log": []
+  },
+  "decisions-confirmed": {
+    "recorded": {
+      "acme/widget#5": {
+        "head": "2d1e878b4254ac8ba2ad27847c916a955c5310e5",
+        "base": "207fe0490a5676f99f0c8a38cf6055377768b39c",
+        "records": "2032bc4d97e1adbfd10596368063352f2a66591388d6eb6cf95e97c6888f1a6f",
+        "read": [
+          {
+            "path": "docs/adr/0007-proof.md",
+            "status": "stable"
+          }
+        ],
+        "at": "2026-10-29T00:00:00+00:00",
+        "issues": [
+          {
+            "id": "issue-1",
+            "decision": "docs/adr/0007-proof.md",
+            "quote": "A finding is posted only with proof.",
+            "problem": "`post()` now publishes a finding with no evidence.",
+            "evidence": "src/plan.rs:1",
+            "url": "https://github.com/acme/widget/blob/207fe0490a5676f99f0c8a38cf6055377768b39c/docs/adr/0007-proof.md#L13-L15"
+          }
+        ],
+        "dismissed": [],
+        "dropped": [],
+        "run": "<tmp>/home/runs/acme-widget-pr5/2d1e878b",
+        "history": []
+      }
+    },
+    "sessions": [
+      [
+        "comment-decisions",
+        "public",
+        false,
+        "fcd4f06149cf",
+        null,
+        null,
+        {
+          "repo": "acme/widget",
+          "number": 5,
+          "head_sha": "2d1e878b4254ac8ba2ad27847c916a955c5310e5",
+          "base_sha": "207fe0490a5676f99f0c8a38cf6055377768b39c"
+        },
+        {
+          "decisions/docs-adr-0007-proof.md": "00858373fe70",
+          "diff.patch": "08d17c0b85ae",
+          "meta.json": "db7ffbea4581",
+          "repo/src/plan.rs": "cf6da77a46a6"
+        }
+      ],
+      [
+        "comment-decisions-verify",
+        "public",
+        false,
+        "67029b49a63a",
+        {
+          "issues": [
+            {
+              "id": "issue-1",
+              "decision": "docs/adr/0007-proof.md",
+              "quote": "A finding is posted only with proof.",
+              "problem": "`post()` now publishes a finding with no evidence.",
+              "evidence": "src/plan.rs:1",
+              "url": "https://github.com/acme/widget/blob/207fe0490a5676f99f0c8a38cf6055377768b39c/docs/adr/0007-proof.md#L13-L15"
+            }
+          ]
+        },
+        null,
+        {
+          "repo": "acme/widget",
+          "number": 5,
+          "head_sha": "2d1e878b4254ac8ba2ad27847c916a955c5310e5",
+          "base_sha": "207fe0490a5676f99f0c8a38cf6055377768b39c"
+        },
+        {
+          "decisions/docs-adr-0007-proof.md": "00858373fe70",
+          "diff.patch": "08d17c0b85ae",
+          "issues.json": "9557c8103880",
+          "meta.json": "db7ffbea4581",
+          "repo/src/plan.rs": "cf6da77a46a6"
+        }
+      ]
+    ],
+    "crossed": [
+      {
+        "prompt": "fecd38e75dbe",
+        "holds": "public",
+        "given": [
+          {
+            "issues": [
+              {
+                "id": "issue-1",
+                "decision": "docs/adr/0007-proof.md",
+                "quote": "A finding is posted only with proof.",
+                "problem": "`post()` now publishes a finding with no evidence.",
+                "evidence": "src/plan.rs:1",
+                "url": "https://github.com/acme/widget/blob/207fe0490a5676f99f0c8a38cf6055377768b39c/docs/adr/0007-proof.md#L13-L15"
+              }
+            ]
+          },
+          null,
+          {
+            "repo": "acme/widget",
+            "number": 5,
+            "head_sha": "2d1e878b4254ac8ba2ad27847c916a955c5310e5",
+            "base_sha": "207fe0490a5676f99f0c8a38cf6055377768b39c"
+          },
+          {
+            "decisions/docs-adr-0007-proof.md": "00858373fe70",
+            "diff.patch": "08d17c0b85ae",
+            "issues.json": "9557c8103880",
+            "meta.json": "db7ffbea4581",
+            "repo/src/plan.rs": "cf6da77a46a6"
+          }
+        ]
+      }
+    ],
+    "sent": [],
+    "points": [
+      {
+        "id": "decision-fa9ff64c5701",
+        "kind": "decision",
+        "issue": {
+          "id": "issue-1",
+          "decision": "docs/adr/0007-proof.md",
+          "quote": "A finding is posted only with proof.",
+          "problem": "`post()` now publishes a finding with no evidence.",
+          "evidence": "src/plan.rs:1",
+          "url": "https://github.com/acme/widget/blob/207fe0490a5676f99f0c8a38cf6055377768b39c/docs/adr/0007-proof.md#L13-L15"
+        },
+        "comment_id": null,
+        "author": "carol",
+        "path": null,
+        "line": null,
+        "commit": null,
+        "hunk": null,
+        "body": "This change contradicts \"A finding is posted only with proof.\" (https://github.com/acme/widget/blob/207fe0490a5676f99f0c8a38cf6055377768b39c/docs/adr/0007-proof.md#L13-L15): `post()` now publishes a finding with no evidence. (src/plan.rs:1)",
+        "replies": [],
+        "at": "2026-10-29T00:00:00+00:00",
+        "url": null
+      }
+    ],
+    "log": []
+  },
+  "decisions-touched-record-dropped": {
+    "recorded": {
+      "acme/widget#5": {
+        "head": "595b7fa9d588a271776e937335add5dc6ff8c461",
+        "base": "92dda5dfb0ade7786e8c48927c403af94600781e",
+        "records": "582ea0b453b2e0ec69531a06e95a01bd22b725a484a941bd886aca6b4fe619b2",
+        "read": [
+          {
+            "path": "docs/adr/0007-proof.md",
+            "status": "stable"
+          },
+          {
+            "path": "docs/adr/0012-keys.md",
+            "status": "stable"
+          }
+        ],
+        "at": "2026-10-29T00:00:00+00:00",
+        "issues": [
+          {
+            "id": "issue-2",
+            "decision": "docs/adr/0012-keys.md",
+            "quote": "Keys stay with the host.",
+            "problem": "`post()` now publishes a finding with no evidence.",
+            "evidence": "src/plan.rs:1",
+            "url": "https://github.com/acme/widget/blob/92dda5dfb0ade7786e8c48927c403af94600781e/docs/adr/0012-keys.md#L13-L15"
+          }
+        ],
+        "dismissed": [],
+        "dropped": [
+          {
+            "id": "issue-1",
+            "decision": "docs/adr/0007-proof.md",
+            "quote": "A finding is posted with proof or a test.",
+            "problem": "`post()` now publishes a finding with no evidence.",
+            "evidence": "src/plan.rs:1",
+            "url": "https://github.com/acme/widget/blob/92dda5dfb0ade7786e8c48927c403af94600781e/docs/adr/0007-proof.md#L13-L15"
+          }
+        ],
+        "run": "<tmp>/home/runs/acme-widget-pr5/595b7fa9",
+        "history": []
+      }
+    },
+    "sessions": [
+      [
+        "comment-decisions",
+        "public",
+        false,
+        "fcd4f06149cf",
+        null,
+        null,
+        {
+          "repo": "acme/widget",
+          "number": 5,
+          "head_sha": "595b7fa9d588a271776e937335add5dc6ff8c461",
+          "base_sha": "92dda5dfb0ade7786e8c48927c403af94600781e"
+        },
+        {
+          "decisions/docs-adr-0007-proof.md": "6a46f1468dfa",
+          "decisions/docs-adr-0012-keys.md": "d3bebf637037",
+          "diff.patch": "08d17c0b85ae",
+          "meta.json": "a68f31d88ee6",
+          "repo/src/plan.rs": "cf6da77a46a6"
+        }
+      ],
+      [
+        "comment-decisions-verify",
+        "public",
+        false,
+        "67029b49a63a",
+        {
+          "issues": [
+            {
+              "id": "issue-2",
+              "decision": "docs/adr/0012-keys.md",
+              "quote": "Keys stay with the host.",
+              "problem": "`post()` now publishes a finding with no evidence.",
+              "evidence": "src/plan.rs:1",
+              "url": "https://github.com/acme/widget/blob/92dda5dfb0ade7786e8c48927c403af94600781e/docs/adr/0012-keys.md#L13-L15"
+            }
+          ]
+        },
+        null,
+        {
+          "repo": "acme/widget",
+          "number": 5,
+          "head_sha": "595b7fa9d588a271776e937335add5dc6ff8c461",
+          "base_sha": "92dda5dfb0ade7786e8c48927c403af94600781e"
+        },
+        {
+          "decisions/docs-adr-0007-proof.md": "6a46f1468dfa",
+          "decisions/docs-adr-0012-keys.md": "d3bebf637037",
+          "diff.patch": "08d17c0b85ae",
+          "issues.json": "b292dcfbe7ac",
+          "meta.json": "a68f31d88ee6",
+          "repo/src/plan.rs": "cf6da77a46a6"
+        }
+      ]
+    ],
+    "crossed": [
+      {
+        "prompt": "fecd38e75dbe",
+        "holds": "public",
+        "given": [
+          {
+            "issues": [
+              {
+                "id": "issue-2",
+                "decision": "docs/adr/0012-keys.md",
+                "quote": "Keys stay with the host.",
+                "problem": "`post()` now publishes a finding with no evidence.",
+                "evidence": "src/plan.rs:1",
+                "url": "https://github.com/acme/widget/blob/92dda5dfb0ade7786e8c48927c403af94600781e/docs/adr/0012-keys.md#L13-L15"
+              }
+            ]
+          },
+          null,
+          {
+            "repo": "acme/widget",
+            "number": 5,
+            "head_sha": "595b7fa9d588a271776e937335add5dc6ff8c461",
+            "base_sha": "92dda5dfb0ade7786e8c48927c403af94600781e"
+          },
+          {
+            "decisions/docs-adr-0007-proof.md": "6a46f1468dfa",
+            "decisions/docs-adr-0012-keys.md": "d3bebf637037",
+            "diff.patch": "08d17c0b85ae",
+            "issues.json": "b292dcfbe7ac",
+            "meta.json": "a68f31d88ee6",
+            "repo/src/plan.rs": "cf6da77a46a6"
+          }
+        ]
+      }
+    ],
+    "sent": [],
+    "points": [
+      {
+        "id": "decision-203cbdfa8a70",
+        "kind": "decision",
+        "issue": {
+          "id": "issue-2",
+          "decision": "docs/adr/0012-keys.md",
+          "quote": "Keys stay with the host.",
+          "problem": "`post()` now publishes a finding with no evidence.",
+          "evidence": "src/plan.rs:1",
+          "url": "https://github.com/acme/widget/blob/92dda5dfb0ade7786e8c48927c403af94600781e/docs/adr/0012-keys.md#L13-L15"
+        },
+        "comment_id": null,
+        "author": "carol",
+        "path": null,
+        "line": null,
+        "commit": null,
+        "hunk": null,
+        "body": "This change contradicts \"Keys stay with the host.\" (https://github.com/acme/widget/blob/92dda5dfb0ade7786e8c48927c403af94600781e/docs/adr/0012-keys.md#L13-L15): `post()` now publishes a finding with no evidence. (src/plan.rs:1)",
+        "replies": [],
+        "at": "2026-10-29T00:00:00+00:00",
+        "url": null
+      }
+    ],
+    "log": []
+  },
+  "decisions-crosscheck-dismisses": {
+    "recorded": {
+      "acme/widget#5": {
+        "head": "2d1e878b4254ac8ba2ad27847c916a955c5310e5",
+        "base": "207fe0490a5676f99f0c8a38cf6055377768b39c",
+        "records": "2032bc4d97e1adbfd10596368063352f2a66591388d6eb6cf95e97c6888f1a6f",
+        "read": [
+          {
+            "path": "docs/adr/0007-proof.md",
+            "status": "stable"
+          }
+        ],
+        "at": "2026-10-29T00:00:00+00:00",
+        "issues": [],
+        "dismissed": [
+          {
+            "id": "issue-1",
+            "decision": "docs/adr/0007-proof.md",
+            "quote": "A finding is posted only with proof.",
+            "problem": "`post()` now publishes a finding with no evidence.",
+            "evidence": "src/plan.rs:1",
+            "url": "https://github.com/acme/widget/blob/207fe0490a5676f99f0c8a38cf6055377768b39c/docs/adr/0007-proof.md#L13-L15",
+            "reason": "read the diff",
+            "by": "codex"
+          }
+        ],
+        "dropped": [],
+        "run": "<tmp>/home/runs/acme-widget-pr5/2d1e878b",
+        "history": []
+      }
+    },
+    "sessions": [
+      [
+        "comment-decisions",
+        "public",
+        false,
+        "fcd4f06149cf",
+        null,
+        null,
+        {
+          "repo": "acme/widget",
+          "number": 5,
+          "head_sha": "2d1e878b4254ac8ba2ad27847c916a955c5310e5",
+          "base_sha": "207fe0490a5676f99f0c8a38cf6055377768b39c"
+        },
+        {
+          "decisions/docs-adr-0007-proof.md": "00858373fe70",
+          "diff.patch": "08d17c0b85ae",
+          "meta.json": "db7ffbea4581",
+          "repo/src/plan.rs": "cf6da77a46a6"
+        }
+      ],
+      [
+        "comment-decisions-verify",
+        "public",
+        false,
+        "67029b49a63a",
+        {
+          "issues": [
+            {
+              "id": "issue-1",
+              "decision": "docs/adr/0007-proof.md",
+              "quote": "A finding is posted only with proof.",
+              "problem": "`post()` now publishes a finding with no evidence.",
+              "evidence": "src/plan.rs:1",
+              "url": "https://github.com/acme/widget/blob/207fe0490a5676f99f0c8a38cf6055377768b39c/docs/adr/0007-proof.md#L13-L15"
+            }
+          ]
+        },
+        null,
+        {
+          "repo": "acme/widget",
+          "number": 5,
+          "head_sha": "2d1e878b4254ac8ba2ad27847c916a955c5310e5",
+          "base_sha": "207fe0490a5676f99f0c8a38cf6055377768b39c"
+        },
+        {
+          "decisions/docs-adr-0007-proof.md": "00858373fe70",
+          "diff.patch": "08d17c0b85ae",
+          "issues.json": "9557c8103880",
+          "meta.json": "db7ffbea4581",
+          "repo/src/plan.rs": "cf6da77a46a6"
+        }
+      ]
+    ],
+    "crossed": [
+      {
+        "prompt": "fecd38e75dbe",
+        "holds": "public",
+        "given": [
+          {
+            "issues": [
+              {
+                "id": "issue-1",
+                "decision": "docs/adr/0007-proof.md",
+                "quote": "A finding is posted only with proof.",
+                "problem": "`post()` now publishes a finding with no evidence.",
+                "evidence": "src/plan.rs:1",
+                "url": "https://github.com/acme/widget/blob/207fe0490a5676f99f0c8a38cf6055377768b39c/docs/adr/0007-proof.md#L13-L15"
+              }
+            ]
+          },
+          null,
+          {
+            "repo": "acme/widget",
+            "number": 5,
+            "head_sha": "2d1e878b4254ac8ba2ad27847c916a955c5310e5",
+            "base_sha": "207fe0490a5676f99f0c8a38cf6055377768b39c"
+          },
+          {
+            "decisions/docs-adr-0007-proof.md": "00858373fe70",
+            "diff.patch": "08d17c0b85ae",
+            "issues.json": "9557c8103880",
+            "meta.json": "db7ffbea4581",
+            "repo/src/plan.rs": "cf6da77a46a6"
+          }
+        ]
+      }
+    ],
+    "sent": [],
+    "points": [],
+    "log": []
+  },
+  "decisions-quota": {
+    "recorded": {
+      "acme/widget#5": {
+        "head": "2d1e878b4254ac8ba2ad27847c916a955c5310e5",
+        "base": "207fe0490a5676f99f0c8a38cf6055377768b39c",
+        "records": "2032bc4d97e1adbfd10596368063352f2a66591388d6eb6cf95e97c6888f1a6f",
+        "read": [
+          {
+            "path": "docs/adr/0007-proof.md",
+            "status": "stable"
+          }
+        ],
+        "at": "2026-10-29T00:00:00+00:00",
+        "issues": [
+          {
+            "id": "issue-1",
+            "decision": "docs/adr/0007-proof.md",
+            "quote": "A finding is posted only with proof.",
+            "problem": "`post()` now publishes a finding with no evidence.",
+            "evidence": "src/plan.rs:1",
+            "url": "https://github.com/acme/widget/blob/207fe0490a5676f99f0c8a38cf6055377768b39c/docs/adr/0007-proof.md#L13-L15"
+          }
+        ],
+        "dismissed": [],
+        "dropped": [],
+        "run": "<tmp>/home/runs/acme-widget-pr5/2d1e878b",
+        "history": []
+      },
+      "acme/widget#7": {
+        "head": "6cf617623f8f78fda1e22ca959e0088c48d69f08",
+        "base": "d8f31a79841f44d7175a9dbce1fab46ab3b5fe31",
+        "records": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "read": [],
+        "at": "2026-10-29T00:00:00+00:00",
+        "issues": [],
+        "dismissed": [],
+        "dropped": [],
+        "run": "<tmp>/home/runs/acme-widget-pr7/6cf61762",
+        "history": []
+      }
+    },
+    "sessions": [
+      [
+        "comment-decisions",
+        "public",
+        false,
+        "fcd4f06149cf",
+        null,
+        null,
+        {
+          "repo": "acme/widget",
+          "number": 5,
+          "head_sha": "2d1e878b4254ac8ba2ad27847c916a955c5310e5",
+          "base_sha": "207fe0490a5676f99f0c8a38cf6055377768b39c"
+        },
+        {
+          "decisions/docs-adr-0007-proof.md": "00858373fe70",
+          "diff.patch": "08d17c0b85ae",
+          "meta.json": "db7ffbea4581",
+          "repo/src/plan.rs": "cf6da77a46a6"
+        }
+      ],
+      [
+        "comment-decisions-verify",
+        "public",
+        false,
+        "67029b49a63a",
+        {
+          "issues": [
+            {
+              "id": "issue-1",
+              "decision": "docs/adr/0007-proof.md",
+              "quote": "A finding is posted only with proof.",
+              "problem": "`post()` now publishes a finding with no evidence.",
+              "evidence": "src/plan.rs:1",
+              "url": "https://github.com/acme/widget/blob/207fe0490a5676f99f0c8a38cf6055377768b39c/docs/adr/0007-proof.md#L13-L15"
+            }
+          ]
+        },
+        null,
+        {
+          "repo": "acme/widget",
+          "number": 5,
+          "head_sha": "2d1e878b4254ac8ba2ad27847c916a955c5310e5",
+          "base_sha": "207fe0490a5676f99f0c8a38cf6055377768b39c"
+        },
+        {
+          "decisions/docs-adr-0007-proof.md": "00858373fe70",
+          "diff.patch": "08d17c0b85ae",
+          "issues.json": "9557c8103880",
+          "meta.json": "db7ffbea4581",
+          "repo/src/plan.rs": "cf6da77a46a6"
+        }
+      ]
+    ],
+    "crossed": [
+      {
+        "prompt": "fecd38e75dbe",
+        "holds": "public",
+        "given": [
+          {
+            "issues": [
+              {
+                "id": "issue-1",
+                "decision": "docs/adr/0007-proof.md",
+                "quote": "A finding is posted only with proof.",
+                "problem": "`post()` now publishes a finding with no evidence.",
+                "evidence": "src/plan.rs:1",
+                "url": "https://github.com/acme/widget/blob/207fe0490a5676f99f0c8a38cf6055377768b39c/docs/adr/0007-proof.md#L13-L15"
+              }
+            ]
+          },
+          null,
+          {
+            "repo": "acme/widget",
+            "number": 5,
+            "head_sha": "2d1e878b4254ac8ba2ad27847c916a955c5310e5",
+            "base_sha": "207fe0490a5676f99f0c8a38cf6055377768b39c"
+          },
+          {
+            "decisions/docs-adr-0007-proof.md": "00858373fe70",
+            "diff.patch": "08d17c0b85ae",
+            "issues.json": "9557c8103880",
+            "meta.json": "db7ffbea4581",
+            "repo/src/plan.rs": "cf6da77a46a6"
+          }
+        ]
+      }
+    ],
+    "sent": [],
+    "points": [],
+    "log": []
+  },
+  "commit_messages-clean": {
+    "recorded": {
+      "acme/widget@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa": {
+        "pr": 5,
+        "at": "2026-10-29T00:00:00+00:00",
+        "issues": [],
+        "dismissed": [],
+        "run": "<tmp>/home/runs/acme-widget-pr5/bbbbbbbb"
+      },
+      "acme/widget@bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb": {
+        "pr": 5,
+        "at": "2026-10-29T00:00:00+00:00",
+        "issues": [],
+        "dismissed": [],
+        "run": "<tmp>/home/runs/acme-widget-pr5/bbbbbbbb"
+      }
+    },
+    "sessions": [
+      [
+        "comment-commits",
+        "public",
+        false,
+        "effa5b73970f",
+        null,
+        null,
+        null,
+        {
+          "commit.json": "a1d49280449a",
+          "diff.patch": "7d415f13b9ea",
+          "repo/src/plan.rs": "e1605f759ee6"
+        }
+      ],
+      [
+        "comment-commits",
+        "public",
+        false,
+        "effa5b73970f",
+        null,
+        null,
+        null,
+        {
+          "commit.json": "8d317256f700",
+          "diff.patch": "26025f609e30",
+          "repo/src/plan.rs": "3aad2a89e28f"
+        }
+      ]
+    ],
+    "crossed": [],
+    "sent": [],
+    "points": [],
+    "log": []
+  },
+  "commit_messages-confirmed-with-subject-rule": {
+    "recorded": {
+      "acme/widget@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa": {
+        "pr": 5,
+        "at": "2026-10-29T00:00:00+00:00",
+        "issues": [],
+        "dismissed": [],
+        "run": "<tmp>/home/runs/acme-widget-pr5/cccccccc"
+      },
+      "acme/widget@bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb": {
+        "pr": 5,
+        "at": "2026-10-29T00:00:00+00:00",
+        "issues": [
+          {
+            "id": "subject-prefix",
+            "quote": "fix(plan): rename Plan to PlanIntent",
+            "evidence": "CONTRIBUTING.md:1",
+            "problem": "`fix(plan):` is a type prefix, which CONTRIBUTING.md asks to avoid; a component prefix is fine."
+          },
+          {
+            "id": "issue-1",
+            "quote": "No behaviour change.",
+            "problem": "`plan` now rejects an empty batch.",
+            "evidence": "src/plan.rs:2"
+          }
+        ],
+        "dismissed": [],
+        "run": "<tmp>/home/runs/acme-widget-pr5/cccccccc"
+      },
+      "acme/widget@cccccccccccccccccccccccccccccccccccccccc": {
+        "pr": 5,
+        "at": "2026-10-29T00:00:00+00:00",
+        "issues": [],
+        "dismissed": [],
+        "run": "<tmp>/home/runs/acme-widget-pr5/cccccccc"
+      }
+    },
+    "sessions": [
+      [
+        "comment-commits",
+        "public",
+        false,
+        "effa5b73970f",
+        null,
+        null,
+        null,
+        {
+          "commit.json": "a1d49280449a",
+          "diff.patch": "7d415f13b9ea",
+          "repo/src/plan.rs": "e1605f759ee6"
+        }
+      ],
+      [
+        "comment-commits",
+        "public",
+        false,
+        "effa5b73970f",
+        null,
+        null,
+        null,
+        {
+          "commit.json": "8d317256f700",
+          "diff.patch": "26025f609e30",
+          "repo/src/plan.rs": "3aad2a89e28f"
+        }
+      ],
+      [
+        "comment-commits-verify",
+        "public",
+        false,
+        "09d8856a3583",
+        {
+          "issues": [
+            {
+              "id": "issue-1",
+              "quote": "No behaviour change.",
+              "problem": "`plan` now rejects an empty batch.",
+              "evidence": "src/plan.rs:2"
+            }
+          ]
+        },
+        null,
+        null,
+        {
+          "commit.json": "8d317256f700",
+          "diff.patch": "26025f609e30",
+          "issues.json": "8a69b2f50b91",
+          "repo/src/plan.rs": "3aad2a89e28f"
+        }
+      ],
+      [
+        "comment-commits",
+        "public",
+        false,
+        "effa5b73970f",
+        null,
+        null,
+        null,
+        {
+          "commit.json": "eb5dd62c6a2a",
+          "diff.patch": "972cda0bc01a",
+          "repo/src/plan.rs": "028c44ce3062"
+        }
+      ]
+    ],
+    "crossed": [
+      {
+        "prompt": "85e4ba553dc1",
+        "holds": "public",
+        "given": [
+          {
+            "issues": [
+              {
+                "id": "issue-1",
+                "quote": "No behaviour change.",
+                "problem": "`plan` now rejects an empty batch.",
+                "evidence": "src/plan.rs:2"
+              }
+            ]
+          },
+          null,
+          null,
+          {
+            "commit.json": "8d317256f700",
+            "diff.patch": "26025f609e30",
+            "issues.json": "8a69b2f50b91",
+            "repo/src/plan.rs": "3aad2a89e28f"
+          }
+        ]
+      }
+    ],
+    "sent": [],
+    "points": [
+      {
+        "id": "commit-dc94258a87f0",
+        "kind": "commit-message",
+        "issue": {
+          "id": "subject-prefix",
+          "quote": "fix(plan): rename Plan to PlanIntent",
+          "evidence": "CONTRIBUTING.md:1",
+          "problem": "`fix(plan):` is a type prefix, which CONTRIBUTING.md asks to avoid; a component prefix is fine.",
+          "sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        },
+        "comment_id": null,
+        "author": null,
+        "path": null,
+        "line": null,
+        "commit": null,
+        "hunk": null,
+        "body": "The message of bbbbbbb says \"fix(plan): rename Plan to PlanIntent\", but `fix(plan):` is a type prefix, which CONTRIBUTING.md asks to avoid; a component prefix is fine. (CONTRIBUTING.md:1)",
+        "replies": [],
+        "at": "2026-10-29T00:00:00+00:00",
+        "url": null
+      },
+      {
+        "id": "commit-ebbd6d7daf71",
+        "kind": "commit-message",
+        "issue": {
+          "id": "issue-1",
+          "quote": "No behaviour change.",
+          "problem": "`plan` now rejects an empty batch.",
+          "evidence": "src/plan.rs:2",
+          "sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        },
+        "comment_id": null,
+        "author": null,
+        "path": null,
+        "line": null,
+        "commit": null,
+        "hunk": null,
+        "body": "The message of bbbbbbb says \"No behaviour change.\", but `plan` now rejects an empty batch. (src/plan.rs:2)",
+        "replies": [],
+        "at": "2026-10-29T00:00:00+00:00",
+        "url": null
+      }
+    ],
+    "log": []
+  },
+  "commit_messages-crosscheck-dismisses": {
+    "recorded": {
+      "acme/widget@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa": {
+        "pr": 5,
+        "at": "2026-10-29T00:00:00+00:00",
+        "issues": [],
+        "dismissed": [
+          {
+            "id": "issue-1",
+            "quote": "Batch no longer derives Ord.",
+            "problem": "`Batch` still derives `Ord`.",
+            "evidence": "src/plan.rs:1",
+            "reason": "read the diff",
+            "by": "codex"
+          }
+        ],
+        "run": "<tmp>/home/runs/acme-widget-pr5/bbbbbbbb"
+      },
+      "acme/widget@bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb": {
+        "pr": 5,
+        "at": "2026-10-29T00:00:00+00:00",
+        "issues": [],
+        "dismissed": [
+          {
+            "id": "issue-1",
+            "quote": "No behaviour change.",
+            "problem": "`plan` now rejects an empty batch.",
+            "evidence": "src/plan.rs:2",
+            "reason": "checked"
+          }
+        ],
+        "run": "<tmp>/home/runs/acme-widget-pr5/bbbbbbbb"
+      }
+    },
+    "sessions": [
+      [
+        "comment-commits",
+        "public",
+        false,
+        "effa5b73970f",
+        null,
+        null,
+        null,
+        {
+          "commit.json": "a1d49280449a",
+          "diff.patch": "7d415f13b9ea",
+          "repo/src/plan.rs": "e1605f759ee6"
+        }
+      ],
+      [
+        "comment-commits-verify",
+        "public",
+        false,
+        "09d8856a3583",
+        {
+          "issues": [
+            {
+              "id": "issue-1",
+              "quote": "Batch no longer derives Ord.",
+              "problem": "`Batch` still derives `Ord`.",
+              "evidence": "src/plan.rs:1"
+            }
+          ]
+        },
+        null,
+        null,
+        {
+          "commit.json": "a1d49280449a",
+          "diff.patch": "7d415f13b9ea",
+          "issues.json": "ee3d728acb7b",
+          "repo/src/plan.rs": "e1605f759ee6"
+        }
+      ],
+      [
+        "comment-commits",
+        "public",
+        false,
+        "effa5b73970f",
+        null,
+        null,
+        null,
+        {
+          "commit.json": "8d317256f700",
+          "diff.patch": "26025f609e30",
+          "repo/src/plan.rs": "3aad2a89e28f"
+        }
+      ],
+      [
+        "comment-commits-verify",
+        "public",
+        false,
+        "09d8856a3583",
+        {
+          "issues": [
+            {
+              "id": "issue-1",
+              "quote": "No behaviour change.",
+              "problem": "`plan` now rejects an empty batch.",
+              "evidence": "src/plan.rs:2"
+            }
+          ]
+        },
+        null,
+        null,
+        {
+          "commit.json": "8d317256f700",
+          "diff.patch": "26025f609e30",
+          "issues.json": "8a69b2f50b91",
+          "repo/src/plan.rs": "3aad2a89e28f"
+        }
+      ]
+    ],
+    "crossed": [
+      {
+        "prompt": "85e4ba553dc1",
+        "holds": "public",
+        "given": [
+          {
+            "issues": [
+              {
+                "id": "issue-1",
+                "quote": "Batch no longer derives Ord.",
+                "problem": "`Batch` still derives `Ord`.",
+                "evidence": "src/plan.rs:1"
+              }
+            ]
+          },
+          null,
+          null,
+          {
+            "commit.json": "a1d49280449a",
+            "diff.patch": "7d415f13b9ea",
+            "issues.json": "ee3d728acb7b",
+            "repo/src/plan.rs": "e1605f759ee6"
+          }
+        ]
+      }
+    ],
+    "sent": [],
+    "points": [],
+    "log": []
+  },
+  "commit_messages-quota": {
+    "recorded": {
+      "acme/widget@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa": {
+        "pr": 5,
+        "at": "2026-10-29T00:00:00+00:00",
+        "issues": [
+          {
+            "id": "issue-1",
+            "quote": "Batch no longer derives Ord.",
+            "problem": "`Batch` still derives `Ord`.",
+            "evidence": "src/plan.rs:1"
+          }
+        ],
+        "dismissed": [],
+        "run": "<tmp>/home/runs/acme-widget-pr5/bbbbbbbb"
+      }
+    },
+    "sessions": [
+      [
+        "comment-commits",
+        "public",
+        false,
+        "effa5b73970f",
+        null,
+        null,
+        null,
+        {
+          "commit.json": "a1d49280449a",
+          "diff.patch": "7d415f13b9ea",
+          "repo/src/plan.rs": "e1605f759ee6"
+        }
+      ],
+      [
+        "comment-commits-verify",
+        "public",
+        false,
+        "09d8856a3583",
+        {
+          "issues": [
+            {
+              "id": "issue-1",
+              "quote": "Batch no longer derives Ord.",
+              "problem": "`Batch` still derives `Ord`.",
+              "evidence": "src/plan.rs:1"
+            }
+          ]
+        },
+        null,
+        null,
+        {
+          "commit.json": "a1d49280449a",
+          "diff.patch": "7d415f13b9ea",
+          "issues.json": "ee3d728acb7b",
+          "repo/src/plan.rs": "e1605f759ee6"
+        }
+      ]
+    ],
+    "crossed": [
+      {
+        "prompt": "85e4ba553dc1",
+        "holds": "public",
+        "given": [
+          {
+            "issues": [
+              {
+                "id": "issue-1",
+                "quote": "Batch no longer derives Ord.",
+                "problem": "`Batch` still derives `Ord`.",
+                "evidence": "src/plan.rs:1"
+              }
+            ]
+          },
+          null,
+          null,
+          {
+            "commit.json": "a1d49280449a",
+            "diff.patch": "7d415f13b9ea",
+            "issues.json": "ee3d728acb7b",
+            "repo/src/plan.rs": "e1605f759ee6"
+          }
+        ]
+      }
+    ],
+    "sent": [],
+    "points": [],
+    "log": []
+  },
+  "conversations-silent": {
+    "recorded": {
+      "acme/widget#5:21": {
+        "repo": "acme/widget",
+        "number": 5,
+        "source": "thread",
+        "root": 11,
+        "author": "bob",
+        "at": "<ago>",
+        "checked_at": "2026-10-29T00:00:00+00:00",
+        "head": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "finding": "11",
+        "kind": "acknowledgement",
+        "stance": null,
+        "reply": null,
+        "claims": [],
+        "verdict": "silent",
+        "reason": null,
+        "by": null,
+        "revised": null,
+        "posted": false,
+        "comment_id": null,
+        "url": null
+      }
+    },
+    "sessions": [
+      [
+        "comment-converse",
+        "public",
+        false,
+        "95c3e465240b",
+        null,
+        null,
+        null,
+        {
+          "context.json": "663c7463a299",
+          "diff.patch": "4521ab17cd6e",
+          "message.json": "bb9f4fcd5f9b",
+          "pr.json": "271d3ee260e8",
+          "repo/src/plan.rs": "299e3ae6e60c"
+        }
+      ]
+    ],
+    "crossed": [],
+    "sent": [],
+    "points": [],
+    "log": []
+  },
+  "conversations-verifier-drops": {
+    "recorded": {
+      "acme/widget#5:21": {
+        "repo": "acme/widget",
+        "number": 5,
+        "source": "thread",
+        "root": 11,
+        "author": "bob",
+        "at": "<ago>",
+        "checked_at": "2026-10-29T00:00:00+00:00",
+        "head": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "finding": "11",
+        "kind": "question",
+        "stance": "answer",
+        "reply": "It still does: `plan` returns before the last batch.",
+        "claims": [
+          {
+            "says": "`plan` returns before the last batch",
+            "evidence": "src/plan.rs:2"
+          }
+        ],
+        "verdict": "dropped",
+        "reason": "the claim cites a blank line",
+        "by": "verifier",
+        "revised": "the claim cites a blank line",
+        "posted": false,
+        "comment_id": null,
+        "url": null
+      }
+    },
+    "sessions": [
+      [
+        "comment-converse",
+        "public",
+        false,
+        "95c3e465240b",
+        null,
+        null,
+        null,
+        {
+          "context.json": "663c7463a299",
+          "diff.patch": "4521ab17cd6e",
+          "message.json": "bb9f4fcd5f9b",
+          "pr.json": "271d3ee260e8",
+          "repo/src/plan.rs": "299e3ae6e60c"
+        }
+      ],
+      [
+        "comment-converse-verify",
+        "public",
+        false,
+        "65d6cce189a7",
+        null,
+        {
+          "id": "reply",
+          "kind": "question",
+          "stance": "answer",
+          "reply": "It still does: `plan` returns before the last batch.",
+          "claims": [
+            {
+              "says": "`plan` returns before the last batch",
+              "evidence": "src/plan.rs:2"
+            }
+          ]
+        },
+        null,
+        {
+          "context.json": "663c7463a299",
+          "diff.patch": "4521ab17cd6e",
+          "draft.json": "95052d309c7a",
+          "message.json": "bb9f4fcd5f9b",
+          "pr.json": "271d3ee260e8",
+          "repo/src/plan.rs": "299e3ae6e60c"
+        }
+      ],
+      [
+        "comment-converse",
+        "public",
+        false,
+        "95c3e465240b",
+        null,
+        {
+          "id": "reply",
+          "kind": "question",
+          "stance": "answer",
+          "reply": "It still does: `plan` returns before the last batch.",
+          "claims": [
+            {
+              "says": "`plan` returns before the last batch",
+              "evidence": "src/plan.rs:2"
+            }
+          ]
+        },
+        null,
+        {
+          "context.json": "663c7463a299",
+          "diff.patch": "4521ab17cd6e",
+          "draft.json": "95052d309c7a",
+          "message.json": "bb9f4fcd5f9b",
+          "objection.json": "877ba2bf03b4",
+          "pr.json": "271d3ee260e8",
+          "repo/src/plan.rs": "299e3ae6e60c"
+        }
+      ],
+      [
+        "comment-converse-verify",
+        "public",
+        false,
+        "65d6cce189a7",
+        null,
+        {
+          "id": "reply",
+          "kind": "question",
+          "stance": "answer",
+          "reply": "It still does: `plan` returns before the last batch.",
+          "claims": [
+            {
+              "says": "`plan` returns before the last batch",
+              "evidence": "src/plan.rs:2"
+            }
+          ]
+        },
+        null,
+        {
+          "context.json": "663c7463a299",
+          "diff.patch": "4521ab17cd6e",
+          "draft.json": "95052d309c7a",
+          "message.json": "bb9f4fcd5f9b",
+          "pr.json": "271d3ee260e8",
+          "repo/src/plan.rs": "299e3ae6e60c"
+        }
+      ]
+    ],
+    "crossed": [],
+    "sent": [],
+    "points": [],
+    "log": []
+  },
+  "conversations-crosscheck-drops": {
+    "recorded": {
+      "acme/widget#5:21": {
+        "repo": "acme/widget",
+        "number": 5,
+        "source": "thread",
+        "root": 11,
+        "author": "bob",
+        "at": "<ago>",
+        "checked_at": "2026-10-29T00:00:00+00:00",
+        "head": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "finding": "11",
+        "kind": "dispute",
+        "stance": "concede",
+        "reply": "You're right, the guard covers it; I withdraw this.",
+        "claims": [
+          {
+            "says": "the guard covers it",
+            "evidence": "src/plan.rs:1"
+          }
+        ],
+        "verdict": "dropped",
+        "reason": "read it",
+        "by": "codex",
+        "revised": null,
+        "posted": false,
+        "comment_id": null,
+        "url": null
+      }
+    },
+    "sessions": [
+      [
+        "comment-converse",
+        "public",
+        false,
+        "95c3e465240b",
+        null,
+        null,
+        null,
+        {
+          "context.json": "663c7463a299",
+          "diff.patch": "4521ab17cd6e",
+          "message.json": "bb9f4fcd5f9b",
+          "pr.json": "271d3ee260e8",
+          "repo/src/plan.rs": "299e3ae6e60c"
+        }
+      ],
+      [
+        "comment-converse-blind",
+        "public",
+        false,
+        "5a55a81a9a5d",
+        null,
+        null,
+        null,
+        {
+          "diff.patch": "4521ab17cd6e",
+          "finding.json": "43732bdb3c91",
+          "repo/src/plan.rs": "299e3ae6e60c"
+        }
+      ],
+      [
+        "comment-converse-verify",
+        "public",
+        false,
+        "65d6cce189a7",
+        null,
+        {
+          "id": "reply",
+          "kind": "dispute",
+          "stance": "concede",
+          "reply": "You're right, the guard covers it; I withdraw this.",
+          "claims": [
+            {
+              "says": "the guard covers it",
+              "evidence": "src/plan.rs:1"
+            }
+          ]
+        },
+        null,
+        {
+          "context.json": "663c7463a299",
+          "diff.patch": "4521ab17cd6e",
+          "draft.json": "8ada17bf3942",
+          "message.json": "bb9f4fcd5f9b",
+          "pr.json": "271d3ee260e8",
+          "repo/src/plan.rs": "299e3ae6e60c"
+        }
+      ]
+    ],
+    "crossed": [
+      {
+        "prompt": "d33cd9218e9c",
+        "holds": "public",
+        "given": [
+          null,
+          {
+            "id": "reply",
+            "kind": "dispute",
+            "stance": "concede",
+            "reply": "You're right, the guard covers it; I withdraw this.",
+            "claims": [
+              {
+                "says": "the guard covers it",
+                "evidence": "src/plan.rs:1"
+              }
+            ]
+          },
+          null,
+          {
+            "context-trusted.json": "663c7463a299",
+            "diff.patch": "4521ab17cd6e",
+            "draft.json": "8ada17bf3942",
+            "message.json": "bb9f4fcd5f9b",
+            "pr.json": "271d3ee260e8",
+            "repo/src/plan.rs": "299e3ae6e60c",
+            "withheld.json": "8d64b39c3fc0"
+          }
+        ]
+      }
+    ],
+    "sent": [],
+    "points": [],
+    "log": []
+  },
+  "conversations-posted": {
+    "recorded": {
+      "acme/widget#5:21": {
+        "repo": "acme/widget",
+        "number": 5,
+        "source": "thread",
+        "root": 11,
+        "author": "bob",
+        "at": "<ago>",
+        "checked_at": "2026-10-29T00:00:00+00:00",
+        "head": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "finding": "11",
+        "kind": "question",
+        "stance": "answer",
+        "reply": "It still does: `plan` returns before the last batch.",
+        "claims": [
+          {
+            "says": "`plan` returns before the last batch",
+            "evidence": "src/plan.rs:2"
+          }
+        ],
+        "verdict": "posted",
+        "reason": null,
+        "by": "codex",
+        "revised": null,
+        "posted": true,
+        "comment_id": 7,
+        "url": "u",
+        "posted_at": "2026-10-29T00:00:00+00:00"
+      }
+    },
+    "sessions": [
+      [
+        "comment-converse",
+        "public",
+        false,
+        "95c3e465240b",
+        null,
+        null,
+        null,
+        {
+          "context.json": "663c7463a299",
+          "diff.patch": "4521ab17cd6e",
+          "message.json": "bb9f4fcd5f9b",
+          "pr.json": "271d3ee260e8",
+          "repo/src/plan.rs": "299e3ae6e60c"
+        }
+      ],
+      [
+        "comment-converse-verify",
+        "public",
+        false,
+        "65d6cce189a7",
+        null,
+        {
+          "id": "reply",
+          "kind": "question",
+          "stance": "answer",
+          "reply": "It still does: `plan` returns before the last batch.",
+          "claims": [
+            {
+              "says": "`plan` returns before the last batch",
+              "evidence": "src/plan.rs:2"
+            }
+          ]
+        },
+        null,
+        {
+          "context.json": "663c7463a299",
+          "diff.patch": "4521ab17cd6e",
+          "draft.json": "95052d309c7a",
+          "message.json": "bb9f4fcd5f9b",
+          "pr.json": "271d3ee260e8",
+          "repo/src/plan.rs": "299e3ae6e60c"
+        }
+      ]
+    ],
+    "crossed": [
+      {
+        "prompt": "d33cd9218e9c",
+        "holds": "public",
+        "given": [
+          null,
+          {
+            "id": "reply",
+            "kind": "question",
+            "stance": "answer",
+            "reply": "It still does: `plan` returns before the last batch.",
+            "claims": [
+              {
+                "says": "`plan` returns before the last batch",
+                "evidence": "src/plan.rs:2"
+              }
+            ]
+          },
+          null,
+          {
+            "context-trusted.json": "663c7463a299",
+            "diff.patch": "4521ab17cd6e",
+            "draft.json": "95052d309c7a",
+            "message.json": "bb9f4fcd5f9b",
+            "pr.json": "271d3ee260e8",
+            "repo/src/plan.rs": "299e3ae6e60c",
+            "withheld.json": "8d64b39c3fc0"
+          }
+        ]
+      }
+    ],
+    "sent": [
+      [
+        "/repos/acme/widget/pulls/5/comments/11/replies",
+        {
+          "body": "It still does: `plan` returns before the last batch.\n\n<sub><code>oakagent \u00b7 automated \u00b7 aaaaaaa</code></sub>\n<!-- oakagent:reply d38f9331544b363ff383b6eaf4228870faa7755d64a5ef14731a0db2fe5937ca -->"
+        }
+      ]
+    ],
+    "points": [],
+    "log": []
+  }
+}
