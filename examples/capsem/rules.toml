@@ -1,0 +1,18 @@
+# Capsem enforcement rules for oak's sessions. A session reaches nothing but the box router on
+# the host's loopback, port 80. The router hands each session only the services it registered:
+# its control service and its egress and model proxies, which apply oak's own network policy.
+# Everything else is refused.
+
+[profiles.rules.oak_router]
+name = "oak_router"
+action = "allow"
+priority = 10
+reason = "oak box router on loopback 80"
+match = '(http.host == "127.0.0.1" || http.host == "localhost") && tcp.port == "80"'
+
+[profiles.rules.oak_refuse_rest]
+name = "oak_refuse_rest"
+action = "block"
+priority = 1000
+reason = "refused by oak's Capsem rules"
+match = 'http.host != "" || dns.qname != ""'

@@ -1,0 +1,29 @@
+# A Capsem service of the oakagent user, for oak's session VMs, with oak's rules. See
+# docs/capsem.md.
+#
+#   sudo install -d -o oakagent -g oakagent -m 0750 /var/lib/oakagent/capsem
+#   sudo install -o oakagent -g oakagent -m 0640 settings.toml rules.toml /var/lib/oakagent/capsem/
+#   sudo cp capsem-oakagent.service /etc/systemd/system/
+#   sudo systemctl daemon-reload && sudo systemctl enable --now capsem-oakagent
+#
+# The assets folder holds Capsem's kernel and root images. The gateway port must differ from
+# that of any other Capsem service on the host.
+
+[Unit]
+Description=Capsem service of the oakagent user (oak's session VMs)
+After=network.target boxrouter.service
+
+[Service]
+User=oakagent
+Group=oakagent
+SupplementaryGroups=kvm
+Environment=HOME=/var/lib/oakagent/home
+Environment=CAPSEM_HOME=/var/lib/oakagent/capsem
+ExecStart=/usr/bin/capsem-service --foreground --assets-dir /var/lib/oakagent/capsem/assets --process-binary /usr/bin/capsem-process --ledger-binary /usr/bin/capsem-ledger --proxy-binary /usr/bin/capsem-proxy --gateway-binary /usr/bin/capsem-gateway --gateway-port 19224
+# review.agent_concurrency sessions of sandbox.vm_memory_mb each, and the service itself.
+MemoryMax=14G
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

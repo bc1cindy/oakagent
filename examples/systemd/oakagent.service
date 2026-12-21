@@ -1,0 +1,44 @@
+# Runs `oakagent daemon` as a dedicated user. Install OpenCode where that user can run it, as
+# /usr/local/bin/opencode or at the path agents.binary names, then:
+#
+#   sudo uv venv /opt/oakagent
+#   sudo uv pip install --python /opt/oakagent/bin/python git+https://github.com/bc1cindy/oakagent
+#   sudo useradd --system --create-home --home-dir /home/oakagent oakagent
+#   sudo cp oakagent.service /etc/systemd/system/
+#   sudo systemctl daemon-reload
+#   sudo install -d -o oakagent -m 0700 /var/lib/oakagent
+#   sudo -u oakagent OAKAGENT_HOME=/var/lib/oakagent /opt/oakagent/bin/oakagent init
+#   sudo systemctl enable --now oakagent
+#
+# Put the model key in /var/lib/oakagent/env under the variable agents.provider.api_key_env
+# names, mode 0600: `ANTHROPIC_API_KEY=...` for init's default provider, `OAKAGENT_MODEL_KEY=...`
+# for config.example.json's. `oakagent secret set model-key` stores it in the home instead.
+# The GitHub token goes in /var/lib/oakagent/github-token (init asks for it) or in that env file
+# as `OAKAGENT_GITHUB_TOKEN=...`.
+# Each session runs in a Capsem VM: set up Capsem first, as docs/capsem.md says.
+
+[Unit]
+Description=oakagent pull request reviewer
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=oakagent
+StateDirectory=oakagent
+StateDirectoryMode=0700
+Environment=OAKAGENT_HOME=/var/lib/oakagent
+EnvironmentFile=-/var/lib/oakagent/env
+ExecStart=/opt/oakagent/bin/oakagent daemon
+Restart=on-failure
+RestartSec=60
+TimeoutStopSec=30
+# The most memory oakagent and the processes it starts on the host hold together, kernel memory
+# included. The sessions' Capsem VMs do not count here: capsem-oakagent.service has a MemoryMax of
+# its own. It is a second fence behind limits.max_stage_mb. Past it the kernel kills a process and
+# the service goes on.
+MemoryMax=80%
+OOMPolicy=continue
+
+[Install]
+WantedBy=multi-user.target

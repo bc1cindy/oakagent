@@ -1,0 +1,41 @@
+# The box router of oak's Capsem sessions: 127.0.0.1:80, the only loopback port oak's Capsem
+# rules let a VM reach, joined to the host services each session registered. See docs/capsem.md.
+#
+#   sudo install -d -m 0755 /usr/local/lib/boxrouter
+#   sudo install -m 0644 src/oakagent/basis/sandbox/boxrouter.py /usr/local/lib/boxrouter/
+#   sudo cp boxrouter.service /etc/systemd/system/
+#   sudo systemctl daemon-reload && sudo systemctl enable --now boxrouter
+#
+# Replace SERVICE_UID with the uid of the service user (`id -u oakagent`); repeat --allow for each user
+# whose sessions use the router. A restart drops every registered session's routes.
+
+[Unit]
+Description=Box router: Capsem VMs to the host services their session registered
+After=network.target
+
+[Service]
+ExecStart=/usr/bin/python3 -I /usr/local/lib/boxrouter/boxrouter.py --control /run/boxrouter/ctl.sock --port 80 --allow SERVICE_UID
+DynamicUser=yes
+RuntimeDirectory=boxrouter
+RuntimeDirectoryMode=0755
+# Port 80, and reading which programs hold a connection's socket under /proc.
+AmbientCapabilities=CAP_NET_BIND_SERVICE CAP_SYS_PTRACE CAP_DAC_READ_SEARCH
+CapabilityBoundingSet=CAP_NET_BIND_SERVICE CAP_SYS_PTRACE CAP_DAC_READ_SEARCH
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+RestrictNamespaces=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target
