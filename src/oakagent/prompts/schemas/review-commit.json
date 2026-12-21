@@ -1,0 +1,177 @@
+{
+  "type": "object",
+  "required": [
+    "commit_sha",
+    "post",
+    "suppressed"
+  ],
+  "properties": {
+    "commit_sha": {
+      "type": "string",
+      "description": "The full SHA from meta.json."
+    },
+    "post": {
+      "type": "array",
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": [
+          "path",
+          "line",
+          "side",
+          "quote",
+          "body",
+          "category",
+          "numeric_claims",
+          "evidence"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "scope": {
+            "enum": [
+              "inline"
+            ]
+          },
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Relative to the repository root."
+          },
+          "line": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "side": {
+            "enum": [
+              "RIGHT",
+              "LEFT"
+            ]
+          },
+          "quote": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300,
+            "description": "The words at the line, copied word for word."
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 72,
+            "description": "One line."
+          },
+          "body": {
+            "type": "string",
+            "minLength": 1,
+            "description": "At most two lines."
+          },
+          "category": {
+            "enum": [
+              "correctness",
+              "api-contract",
+              "concurrency",
+              "build-nix",
+              "ci-workflow",
+              "docs-render",
+              "spec-consistency",
+              "test-infra",
+              "question"
+            ]
+          },
+          "numeric_claims": {
+            "type": "array",
+            "description": "One entry per quantity the title or body states; empty when none.",
+            "x-ids": "N",
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "claimed"
+              ],
+              "x-aliases": {
+                "claimed": [
+                  "value"
+                ]
+              },
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Unique within the finding, never cited in the text."
+                },
+                "claimed": {
+                  "type": [
+                    "number",
+                    "string"
+                  ],
+                  "description": "The quantity as written."
+                },
+                "description": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "evidence": {
+            "type": "object",
+            "required": [
+              "kind",
+              "claim",
+              "artifact"
+            ],
+            "properties": {
+              "kind": {
+                "enum": [
+                  "run",
+                  "grep",
+                  "compile",
+                  "doc",
+                  "schema",
+                  "history"
+                ]
+              },
+              "claim": {
+                "type": "string",
+                "minLength": 1,
+                "description": "One falsifiable claim."
+              },
+              "artifact": {
+                "type": "string",
+                "description": "A nonempty file under evidence/."
+              },
+              "sha256": {
+                "type": "string"
+              }
+            }
+          },
+          "reference_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "repro": {
+            "type": "object"
+          },
+          "citations": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        }
+      }
+    },
+    "suppressed": {
+      "type": "array"
+    },
+    "exercised": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    }
+  }
+}

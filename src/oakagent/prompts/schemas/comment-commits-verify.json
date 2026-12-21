@@ -1,0 +1,31 @@
+{
+  "type": "object",
+  "required": [
+    "issues"
+  ],
+  "properties": {
+    "issues": {
+      "type": "object",
+      "description": "Each issue's id to its verdict, for every issue.",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "verdict",
+          "reason"
+        ],
+        "properties": {
+          "verdict": {
+            "enum": [
+              "confirm",
+              "dismiss"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}

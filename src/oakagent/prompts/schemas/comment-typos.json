@@ -1,0 +1,39 @@
+{
+  "type": "object",
+  "required": [
+    "typos"
+  ],
+  "properties": {
+    "typos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "file",
+          "line",
+          "quote",
+          "fix"
+        ],
+        "properties": {
+          "file": {
+            "type": "string",
+            "minLength": 1
+          },
+          "line": {
+            "type": "integer"
+          },
+          "quote": {
+            "type": "string",
+            "minLength": 1,
+            "description": "One line."
+          },
+          "fix": {
+            "type": "string",
+            "minLength": 1,
+            "description": "One line."
+          }
+        }
+      }
+    }
+  }
+}

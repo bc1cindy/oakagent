@@ -1,0 +1,1 @@
+Read comments.json (comments-trusted.json when only trusted people's words are given), then/, final/ and changes.diff. Decide implemented (evidence: path:line in final/, and quote: that line word for word), rejected (quote: the reply's words, word for word), unrelated or unclear, give a reason, and write result.json.

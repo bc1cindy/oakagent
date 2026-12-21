@@ -1,0 +1,1 @@
+Read request.json, context.json (context-trusted.json when only trusted people's words are given), criteria.json, diff.patch, results.json, history.txt, repo/ and answers.json when present, find what is wrong with the change, and write result.json with the defects and your scores.

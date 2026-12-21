@@ -1,0 +1,1 @@
+Read findings.json and repo/. For every finding decide, from the code alone, fixed (evidence path:line where the head does it right), present (evidence path:line that still has it, reason) or inconclusive, and write result.json with verdicts.

@@ -1,0 +1,90 @@
+{
+  "type": "object",
+  "required": [
+    "kind"
+  ],
+  "properties": {
+    "kind": {
+      "enum": [
+        "question",
+        "dispute",
+        "request",
+        "acknowledgement",
+        "out-of-scope",
+        "unsure"
+      ]
+    },
+    "reply": {
+      "description": "At most 1500 characters; only for a question, a dispute or a request."
+    },
+    "stance": {
+      "description": "concede or hold for a dispute, answer otherwise."
+    },
+    "claims": {
+      "description": "For an answer: the claims it makes, each with says and either evidence (path:line in repo/, or run:<id> with a quote of that experiment's output) or a quote of the conversation."
+    },
+    "experiments": {
+      "description": "Only when lab.json is present: experiments to run before the reply is written.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "patch",
+          "steps",
+          "expects"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20,
+            "description": "a lowercase letter, then lowercase letters, digits or hyphens, such as run1"
+          },
+          "patch": {
+            "type": "string"
+          },
+          "steps": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 6,
+            "items": {
+              "type": "object",
+              "required": [
+                "argv"
+              ],
+              "properties": {
+                "argv": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "description": "a program and its arguments, never a shell"
+                },
+                "may_fail": {
+                  "type": "boolean",
+                  "description": "true to go on past a nonzero exit"
+                }
+              }
+            }
+          },
+          "files": {
+            "type": "array",
+            "maxItems": 4,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "paths in the tree whose end the log shows after the steps"
+          },
+          "expects": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}

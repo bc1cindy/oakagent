@@ -1,0 +1,34 @@
+{
+  "type": "object",
+  "required": [
+    "pairs"
+  ],
+  "properties": {
+    "pairs": {
+      "type": "array",
+      "description": "Exactly one verdict per pair ID.",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "verdict"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "verdict": {
+            "enum": [
+              "same",
+              "different",
+              "inconclusive"
+            ]
+          },
+          "reason": {
+            "description": "Specific evidence."
+          }
+        }
+      }
+    }
+  }
+}

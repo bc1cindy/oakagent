@@ -1,0 +1,1 @@
+Read request.json, context.json (context-trusted.json when only trusted people's words are given), criteria.json, asks.json and answers.json when present, repo/, history.txt and since-request.patch when present, and write result.json saying whether the criteria are exactly the request.

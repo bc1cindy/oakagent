@@ -1,0 +1,27 @@
+{
+  "type": "object",
+  "required": [
+    "covers",
+    "reason"
+  ],
+  "properties": {
+    "covers": {
+      "type": "boolean"
+    },
+    "missing": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "extra": {
+      "type": "array",
+      "description": "Ids of criteria asking for more."
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

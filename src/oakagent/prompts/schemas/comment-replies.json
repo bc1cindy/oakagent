@@ -1,0 +1,33 @@
+{
+  "type": "object",
+  "required": [
+    "comments"
+  ],
+  "properties": {
+    "comments": {
+      "type": "object",
+      "description": "Each comment's id to its verdict, for every comment.",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "verdict"
+        ],
+        "properties": {
+          "verdict": {
+            "enum": [
+              "accepts",
+              "rejects",
+              "unclear"
+            ]
+          },
+          "reply": {
+            "description": "The id of the deciding reply."
+          },
+          "quote": {
+            "description": "The deciding words, copied word for word."
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "type": "object",
+  "required": [
+    "verdicts"
+  ],
+  "properties": {
+    "verdicts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "verdict"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "verdict": {
+            "enum": [
+              "fixed",
+              "present",
+              "inconclusive"
+            ]
+          },
+          "evidence": {
+            "description": "path:line in the head."
+          },
+          "reason": {
+            "type": "string"
+          },
+          "left": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

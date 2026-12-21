@@ -1,0 +1,65 @@
+{
+  "type": "object",
+  "required": [
+    "claims"
+  ],
+  "properties": {
+    "claims": {
+      "type": "array",
+      "description": "Exactly one claim per finding ID.",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "ground",
+          "reason"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "ground": {
+            "enum": [
+              "unreached",
+              "covered",
+              "intended",
+              "duplicate",
+              "none"
+            ]
+          },
+          "via": {
+            "enum": [
+              "expect",
+              "feature",
+              "cfg-test"
+            ]
+          },
+          "evidence": {
+            "type": "string",
+            "description": "For unreached, path:line in repo/ of the attribute."
+          },
+          "feature": {
+            "type": "string"
+          },
+          "live_when": {
+            "type": "string"
+          },
+          "comment": {
+            "type": "integer"
+          },
+          "quote": {
+            "type": "string"
+          },
+          "other": {
+            "type": "string",
+            "description": "For intended, path:line in repo/ of the text the behavior disagrees with."
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}

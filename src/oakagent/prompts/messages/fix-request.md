@@ -1,0 +1,1 @@
+Read request.json, context.json (context-trusted.json when only trusted people's words are given), repo/, history.txt, and diff.patch and since-request.patch when present (criteria.json, asks.json, answers.json and objection.json too, when present), and write result.json with the acceptance criteria of the request, or the one question that settles it.

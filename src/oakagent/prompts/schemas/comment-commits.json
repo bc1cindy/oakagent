@@ -1,0 +1,35 @@
+{
+  "type": "object",
+  "required": [
+    "issues"
+  ],
+  "properties": {
+    "issues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "quote",
+          "problem",
+          "evidence"
+        ],
+        "properties": {
+          "quote": {
+            "type": "string",
+            "minLength": 1
+          },
+          "problem": {
+            "type": "string",
+            "minLength": 1,
+            "description": "At most two lines."
+          },
+          "evidence": {
+            "type": "string",
+            "minLength": 1,
+            "description": "path:line in repo/"
+          }
+        }
+      }
+    }
+  }
+}

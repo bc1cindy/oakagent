@@ -1,0 +1,39 @@
+{
+  "type": "object",
+  "required": [
+    "verdicts"
+  ],
+  "properties": {
+    "verdicts": {
+      "type": "array",
+      "description": "Exactly one verdict per ID.",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "verdict",
+          "reason"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "verdict": {
+            "enum": [
+              "confirm",
+              "dismiss",
+              "inconclusive"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "as_written": {
+            "description": "For a confirmation, {supported, reason}."
+          }
+        }
+      }
+    }
+  }
+}

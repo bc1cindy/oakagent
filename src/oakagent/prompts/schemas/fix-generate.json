@@ -1,0 +1,52 @@
+{
+  "type": "object",
+  "required": [
+    "evidence"
+  ],
+  "properties": {
+    "summary": {},
+    "evidence": {
+      "type": "object",
+      "description": "Criterion ids to the evidence for each.",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "enum": [
+                "test",
+                "command",
+                "diff"
+              ]
+            },
+            "test": {
+              "type": "string"
+            },
+            "argv": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "path": {
+              "type": "string"
+            },
+            "line": {
+              "type": "integer"
+            },
+            "side": {
+              "enum": [
+                "added",
+                "removed"
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

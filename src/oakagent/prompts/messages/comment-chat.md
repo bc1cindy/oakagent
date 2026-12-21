@@ -1,0 +1,1 @@
+Read message.json, context.json (context-trusted.json when only trusted people's words are given), trees.json, repo/ and sources/, and write result.json with what kind of message it is and, when it asks $bot something, the facts with their quotes and any reasoning.
