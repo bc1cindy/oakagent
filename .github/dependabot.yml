@@ -1,0 +1,24 @@
+# One pull request a month for each group. Security fixes come as soon as they are published.
+version: 2
+updates:
+  - package-ecosystem: uv
+    directory: /
+    schedule: {interval: monthly}
+    cooldown: {default-days: 7}
+    commit-message: {prefix: deps}
+    groups:
+      python: {patterns: ["*"]}
+  - package-ecosystem: cargo
+    directory: /desktop
+    schedule: {interval: monthly}
+    cooldown: {default-days: 7}
+    commit-message: {prefix: deps}
+    groups:
+      desktop: {patterns: ["*"]}
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: {interval: monthly}
+    cooldown: {default-days: 7}
+    commit-message: {prefix: deps}
+    groups:
+      actions: {patterns: ["*"]}

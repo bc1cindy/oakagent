@@ -1,0 +1,192 @@
+name: CI
+
+# Pull requests and pushes to main and develop run on Linux. Started by hand, it checks the
+# dashboard on macOS; oakagent itself runs only on Linux.
+on:
+  pull_request:
+  push:
+    branches: [main, develop]
+  workflow_dispatch:
+  # A release runs these checks on its tag before it builds anything.
+  workflow_call:
+
+permissions:
+  contents: read
+
+# A new push to a pull request ends the run of the push before it; a run on main is never ended.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  check:
+    if: github.event_name != 'workflow_dispatch'
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.12", "3.13"]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # The runner's cached Python can predate the tarfile fixes oakagent requires.
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+          check-latest: true
+      - name: Install cmark-gfm
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmark-gfm
+      # The platform's own package holds the program, so no install script runs.
+      - name: Install OpenCode
+        run: |
+          npm install --ignore-scripts --prefix "$RUNNER_TEMP/opencode" opencode-linux-x64@1.19.6
+          echo "$RUNNER_TEMP/opencode/node_modules/opencode-linux-x64/bin" >> "$GITHUB_PATH"
+      - run: pip install uv==0.9.27
+      - run: uv sync --locked --extra dev --python ${{ matrix.python }}
+      - run: uv run ruff format --check
+      - run: uv run ruff check
+      - run: uv run pyright
+      - run: uv run pytest -q
+      # The distribution a release uploads builds from this tree.
+      - run: uv build
+      - name: Lint the workflows
+        run: |
+          pip install actionlint-py==1.7.12.25
+          actionlint .github/workflows/*.yml
+
+  changes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      desktop: ${{ steps.diff.outputs.desktop }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Check whether the dashboard or the contract it reads changed
+        id: diff
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          paths=(desktop .github/workflows/ci.yml src/oakagent/cli.py
+            src/oakagent/runtimes/health.py src/oakagent/fix/report.py
+            src/oakagent/basis/audit.py src/oakagent/basis/events.py
+            src/oakagent/stages.py
+            src/oakagent/runtimes/logs.py src/oakagent/runtimes/reviewed.py
+            src/oakagent/runtimes/pull.py src/oakagent/runtimes/configured.py
+            src/oakagent/runtimes/traced.py src/oakagent/runtimes/operation.py
+            src/oakagent/runtimes/history.py src/oakagent/runtimes/commented.py
+            src/oakagent/runtimes/accepted.py src/oakagent/runtimes/rejudge.py
+            src/oakagent/feedback/acceptance.py tests/test_dashboard.py tests/test_traced.py
+            tests/chained.py)
+          if git cat-file -e "$BASE^{commit}" 2>/dev/null && git diff --quiet "$BASE" HEAD -- "${paths[@]}"; then
+            echo "desktop=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "desktop=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  desktop:
+    needs: changes
+    if: needs.changes.outputs.desktop == 'true'
+    strategy:
+      fail-fast: false
+      matrix:
+        os: ${{ github.event_name == 'workflow_dispatch' && fromJSON('["macos-latest"]') || fromJSON('["ubuntu-latest"]') }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: desktop
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: rustup toolchain install
+      - run: cargo fmt --check
+      - run: cargo clippy --locked --all-targets -- -D warnings
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          check-latest: true
+      # The commands print their outputs to a folder, where the Rust tests read them.
+      - name: Print what the dashboard reads
+        working-directory: .
+        env:
+          OAKDASH_CONTRACT: ${{ runner.temp }}/contract
+        run: |
+          pip install uv==0.9.27
+          uv sync --locked --extra dev --python 3.12
+          uv run pytest -q tests/test_dashboard.py
+      - run: cargo test --locked
+        env:
+          OAKDASH_CONTRACT: ${{ runner.temp }}/contract
+      # The dependency check reads the lock file alone, so one platform is enough.
+      - if: runner.os == 'Linux'
+        run: cargo install cargo-deny --locked --version 0.20.2
+      - if: runner.os == 'Linux'
+        run: cargo deny --locked check
+
+  # The contract's property tests again with many more cases than the default run tries.
+  proptest:
+    needs: changes
+    if: needs.changes.outputs.desktop == 'true' && github.event_name != 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: desktop
+    env:
+      PROPTEST_CASES: "4096"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: rustup toolchain install
+      - run: cargo test --locked -p oakdash-core --release
+
+  commits:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: pip install uv==0.9.27
+      # A commit that changes no Python file and neither pyproject.toml nor uv.lock has the Python
+      # tree of its parent, which was checked before it, so it is skipped.
+      - name: Check every commit of the pull request
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -euo pipefail
+          commits=$(git rev-list --reverse --no-merges "$BASE..HEAD")
+          test -n "$commits"
+          synced=""
+          for commit in $commits; do
+            if git diff --quiet "$commit^" "$commit" -- '*.py' pyproject.toml uv.lock; then
+              echo "skipped, no Python change: $(git log -1 --format='%h %s' "$commit")"
+              continue
+            fi
+            echo "::group::$(git log -1 --format='%h %s' "$commit")"
+            git checkout -q "$commit"
+            locked=$(git rev-parse "$commit:pyproject.toml" "$commit:uv.lock")
+            if [ "$locked" != "$synced" ]; then
+              uv sync --locked --extra dev --python 3.12
+              synced=$locked
+            fi
+            uv run ruff format --check
+            uv run ruff check
+            uv run pyright
+            echo "::endgroup::"
+          done
