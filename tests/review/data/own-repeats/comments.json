@@ -1,0 +1,30 @@
+{
+  "inline": [
+    {
+      "id": 1001,
+      "user": {
+        "login": "reviewer-bot"
+      },
+      "path": "src/parse.rs",
+      "line": 40,
+      "original_line": 40,
+      "side": "RIGHT",
+      "diff_hunk": "+pub fn field(input: &[u8], start: usize, end: usize) -> Result<&[u8], ParseError> {\n+    assert!(end <= input.len());\n+    let bytes = &input[start..end];",
+      "body": "**Bounds check lets a reversed range panic**\n\n`field` checks `end <= input.len()` but never compares `start` with `end` before slicing, so a header whose start offset is past its end panics in `input[start..end]` instead of returning `ParseError::Range`. Check `start <= end` before the slice.\n\n<sub><code>bot · automated · 1a2b3c4</code></sub>"
+    },
+    {
+      "id": 1002,
+      "user": {
+        "login": "reviewer-bot"
+      },
+      "path": "docs/usage.md",
+      "line": 13,
+      "original_line": 13,
+      "side": "RIGHT",
+      "diff_hunk": "+\n+```rust\n+let widget = widget::parse(\"size=0x10\")?;",
+      "body": "**Usage example passes a hex size the parser rejects**\n\n`widget::parse` reads sizes as decimal only, so `size=0x10` from the example returns `ParseError::Number` instead of a widget of size 16; the example should use `size=16`, or the parser must accept hex.\n\n<sub><code>bot · automated · 1a2b3c4</code></sub>"
+    }
+  ],
+  "conversation": [],
+  "reviews": []
+}
