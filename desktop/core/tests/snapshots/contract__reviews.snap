@@ -1,0 +1,342 @@
+---
+source: core/tests/contract.rs
+expression: "parse::<Reviews>(REVIEWS).unwrap()"
+---
+Reviews {
+    schema_version: 1,
+    reviews: [
+        Review {
+            repo: Some(
+                "acme/widget",
+            ),
+            number: Some(
+                PrNumber(
+                    2,
+                ),
+            ),
+            head: Some(
+                "2222222222222222222222222222222222222222",
+            ),
+            status: Some(
+                Published,
+            ),
+            reviewed_at: Some(
+                Timestamp(
+                    "2026-11-02T10:00:00+00:00",
+                ),
+            ),
+            posted: Some(
+                3,
+            ),
+            ack: None,
+            ack_wait: Some(
+                AckWait {
+                    head: Some(
+                        "2222222222222222222222222222222222222222",
+                    ),
+                    reasons: [
+                        "the review has findings or failed",
+                        "head not quiet yet",
+                    ],
+                    party: {
+                        "head not quiet yet": Time,
+                        "the review has findings or failed": Author,
+                    },
+                },
+            ),
+        },
+        Review {
+            repo: Some(
+                "acme/widget",
+            ),
+            number: Some(
+                PrNumber(
+                    1,
+                ),
+            ),
+            head: Some(
+                "1111111111111111111111111111111111111111",
+            ),
+            status: Some(
+                Clean,
+            ),
+            reviewed_at: Some(
+                Timestamp(
+                    "2026-11-01T10:00:00+00:00",
+                ),
+            ),
+            posted: None,
+            ack: Some(
+                Ack {
+                    kind: Some(
+                        "ACK",
+                    ),
+                    head: Some(
+                        "1111111111111111111111111111111111111111",
+                    ),
+                    posted: true,
+                },
+            ),
+            ack_wait: None,
+        },
+        Review {
+            repo: Some(
+                "acme/gadget",
+            ),
+            number: Some(
+                PrNumber(
+                    5,
+                ),
+            ),
+            head: Some(
+                "5555555555555555555555555555555555555555",
+            ),
+            status: Some(
+                Failed,
+            ),
+            reviewed_at: Some(
+                Timestamp(
+                    "2026-10-30T10:00:00+00:00",
+                ),
+            ),
+            posted: None,
+            ack: None,
+            ack_wait: None,
+        },
+    ],
+    queue: [
+        Queued {
+            repo: Some(
+                "acme/widget",
+            ),
+            number: Some(
+                PrNumber(
+                    4,
+                ),
+            ),
+            draft: true,
+            author: Some(
+                "alice",
+            ),
+            reason: Some(
+                Settling,
+            ),
+            retry_after: None,
+        },
+        Queued {
+            repo: Some(
+                "acme/gadget",
+            ),
+            number: Some(
+                PrNumber(
+                    5,
+                ),
+            ),
+            draft: false,
+            author: Some(
+                "bob",
+            ),
+            reason: Some(
+                Backoff,
+            ),
+            retry_after: Some(
+                Timestamp(
+                    "2026-11-03T14:30:00+00:00",
+                ),
+            ),
+        },
+        Queued {
+            repo: Some(
+                "acme/gadget",
+            ),
+            number: Some(
+                PrNumber(
+                    6,
+                ),
+            ),
+            draft: false,
+            author: None,
+            reason: Some(
+                Unknown,
+            ),
+            retry_after: None,
+        },
+        Queued {
+            repo: Some(
+                "acme/widget",
+            ),
+            number: Some(
+                PrNumber(
+                    7,
+                ),
+            ),
+            draft: false,
+            author: Some(
+                "carol",
+            ),
+            reason: Some(
+                Other,
+            ),
+            retry_after: None,
+        },
+        Queued {
+            repo: Some(
+                "acme/widget",
+            ),
+            number: Some(
+                PrNumber(
+                    2,
+                ),
+            ),
+            draft: false,
+            author: Some(
+                "alice",
+            ),
+            reason: Some(
+                PendingPost,
+            ),
+            retry_after: None,
+        },
+        Queued {
+            repo: Some(
+                "acme/widget",
+            ),
+            number: Some(
+                PrNumber(
+                    8,
+                ),
+            ),
+            draft: false,
+            author: None,
+            reason: None,
+            retry_after: None,
+        },
+        Queued {
+            repo: Some(
+                "acme/widget",
+            ),
+            number: Some(
+                PrNumber(
+                    9,
+                ),
+            ),
+            draft: false,
+            author: Some(
+                "dave",
+            ),
+            reason: Some(
+                New,
+            ),
+            retry_after: None,
+        },
+        Queued {
+            repo: Some(
+                "acme/widget",
+            ),
+            number: Some(
+                PrNumber(
+                    1,
+                ),
+            ),
+            draft: false,
+            author: Some(
+                "alice",
+            ),
+            reason: Some(
+                NewHead,
+            ),
+            retry_after: None,
+        },
+        Queued {
+            repo: Some(
+                "acme/gadget",
+            ),
+            number: Some(
+                PrNumber(
+                    3,
+                ),
+            ),
+            draft: false,
+            author: Some(
+                "erin",
+            ),
+            reason: Some(
+                Reviewed,
+            ),
+            retry_after: None,
+        },
+        Queued {
+            repo: Some(
+                "acme/gadget",
+            ),
+            number: Some(
+                PrNumber(
+                    11,
+                ),
+            ),
+            draft: false,
+            author: Some(
+                "frank",
+            ),
+            reason: Some(
+                Due,
+            ),
+            retry_after: None,
+        },
+    ],
+    open: Some(
+        Open {
+            at: Some(
+                Timestamp(
+                    "2026-11-03T12:30:00+00:00",
+                ),
+            ),
+        },
+    ),
+    ack_waits: Some(
+        [
+            Waiting {
+                repo: Some(
+                    "acme/widget",
+                ),
+                number: Some(
+                    PrNumber(
+                        2,
+                    ),
+                ),
+                head: Some(
+                    "2222222222222222222222222222222222222222",
+                ),
+                current: Some(
+                    true,
+                ),
+                reasons: [
+                    "head not quiet yet",
+                ],
+                party: {
+                    "head not quiet yet": Time,
+                },
+            },
+            Waiting {
+                repo: Some(
+                    "acme/gadget",
+                ),
+                number: Some(
+                    PrNumber(
+                        9,
+                    ),
+                ),
+                head: Some(
+                    "9999999999999999999999999999999999999999",
+                ),
+                current: Some(
+                    false,
+                ),
+                reasons: [
+                    "1 review point open",
+                ],
+                party: {},
+            },
+        ],
+    ),
+}

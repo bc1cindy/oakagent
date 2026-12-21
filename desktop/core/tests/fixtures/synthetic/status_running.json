@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "healthy": false,
+  "problems": [
+    "the running tick's heartbeat stopped 12 minutes ago",
+    "the running tick began 190 minutes ago"
+  ],
+  "last_tick": null,
+  "tick_lock_held": true,
+  "running_since": "2026-11-25T07:00:00+00:00",
+  "heartbeat_at": "2026-11-25T09:58:00+00:00",
+  "free_gb": 30.8,
+  "min_free_gb": 5,
+  "stale_after_secs": 1200,
+  "exhausted": [],
+  "spent": {},
+  "wishes": []
+}

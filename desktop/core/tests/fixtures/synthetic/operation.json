@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "window_days": 7,
+  "since": "2026-12-11T12:00:00+00:00",
+  "oldest": "2026-12-01T00:00:00+00:00",
+  "stages": [
+    {"stage": "review-commit", "attempts": 5, "outcomes": {"ok": 3, "failed": 1, "cut": 1}, "ok_secs": {"p50": 200, "p90": 300, "max": 300}, "queued_secs": {"p50": 30, "p90": 50, "max": 50}, "models": {"model-a": 5}, "billed": 400, "tokens": {"p50": 100, "p90": 300, "max": 300}},
+    {"stage": "review-entry", "attempts": 1, "outcomes": {"cut": 1}, "ok_secs": null, "queued_secs": {"p50": 0, "p90": 0, "max": 0}, "models": {"model-a": 1}}
+  ],
+  "hours": [
+    {"hour": "2026-12-17T10:00:00+00:00", "busy_secs": 4200, "most": 2, "waiting": 1},
+    {"hour": "2026-12-17T11:00:00+00:00", "busy_secs": 600, "most": 1, "waiting": 0}
+  ],
+  "days": [
+    {"day": "2026-12-16", "outcomes": {"clean": 1, "posted": 1}},
+    {"day": "2026-12-17", "outcomes": {"clean": 1}}
+  ]
+}

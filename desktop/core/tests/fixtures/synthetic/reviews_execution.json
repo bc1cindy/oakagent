@@ -1,0 +1,314 @@
+{
+  "schema_version": 1,
+  "reviews": [
+    {
+      "repo": "acme/widget",
+      "number": 2,
+      "head": "2222222222222222222222222222222222222222",
+      "status": "published",
+      "reviewed_at": "2026-11-02T10:00:00+00:00",
+      "dry_run": false,
+      "posted": 3,
+      "failures": 0,
+      "ack": null,
+      "ack_wait": {
+        "head": "2222222222222222222222222222222222222222",
+        "at": "2026-11-02T11:00:00+00:00",
+        "reasons": [
+          "the review has findings or failed",
+          "head not quiet yet"
+        ]
+      }
+    },
+    {
+      "repo": "acme/widget",
+      "number": 1,
+      "head": "1111111111111111111111111111111111111111",
+      "status": "clean",
+      "reviewed_at": "2026-11-01T10:00:00+00:00",
+      "dry_run": false,
+      "posted": null,
+      "failures": 0,
+      "ack": {
+        "kind": "ACK",
+        "head": "1111111111111111111111111111111111111111",
+        "at": "2026-11-01T10:01:00+00:00",
+        "posted": true
+      }
+    },
+    {
+      "repo": "acme/gadget",
+      "number": 5,
+      "head": "5555555555555555555555555555555555555555",
+      "status": "failed",
+      "reviewed_at": "2026-10-30T10:00:00+00:00",
+      "dry_run": false,
+      "posted": null,
+      "failures": 2,
+      "ack": null
+    }
+  ],
+  "total": 3,
+  "queue": [
+    {
+      "repo": "acme/gadget",
+      "number": 11,
+      "draft": false,
+      "head": "1111111111111111111111111111111111111100",
+      "author": "frank",
+      "created_at": "2026-10-26T09:00:00+00:00",
+      "reason": "due",
+      "retry_after": null
+    },
+    {
+      "repo": "acme/gadget",
+      "number": 3,
+      "draft": false,
+      "head": "3333333333333333333333333333333333333333",
+      "author": "erin",
+      "created_at": "2026-10-27T09:00:00+00:00",
+      "reason": "reviewed",
+      "retry_after": null
+    },
+    {
+      "repo": "acme/widget",
+      "number": 1,
+      "draft": false,
+      "head": "1010101010101010101010101010101010101010",
+      "author": "alice",
+      "created_at": "2026-10-28T09:00:00+00:00",
+      "reason": "new-head",
+      "retry_after": null
+    },
+    {
+      "repo": "acme/widget",
+      "number": 9,
+      "draft": false,
+      "head": "9999999999999999999999999999999999999999",
+      "author": "dave",
+      "created_at": "2026-11-03T09:00:00+00:00",
+      "reason": "new",
+      "retry_after": null
+    },
+    {
+      "repo": "acme/widget",
+      "number": 8,
+      "draft": false
+    },
+    {
+      "repo": "acme/widget",
+      "number": 2,
+      "draft": false,
+      "head": "2222222222222222222222222222222222222222",
+      "author": "alice",
+      "created_at": "2026-10-31T10:00:00+00:00",
+      "reason": "pending-post",
+      "retry_after": null
+    },
+    {
+      "repo": "acme/widget",
+      "number": 7,
+      "draft": false,
+      "head": "7777777777777777777777777777777777777777",
+      "author": "carol",
+      "created_at": "2026-11-02T12:00:00+00:00",
+      "reason": "lunar-eclipse",
+      "retry_after": null
+    },
+    {
+      "repo": "acme/gadget",
+      "number": 6,
+      "draft": false,
+      "head": null,
+      "author": null,
+      "created_at": null,
+      "reason": "unknown",
+      "retry_after": null
+    },
+    {
+      "repo": "acme/gadget",
+      "number": 5,
+      "draft": false,
+      "head": "5555555555555555555555555555555555555555",
+      "author": "bob",
+      "created_at": "2026-10-29T09:30:00+00:00",
+      "reason": "backoff",
+      "retry_after": "2026-11-03T14:30:00+00:00"
+    },
+    {
+      "repo": "acme/widget",
+      "number": 4,
+      "draft": true,
+      "head": "4444444444444444444444444444444444444444",
+      "author": "alice",
+      "created_at": "2026-11-01T08:00:00+00:00",
+      "reason": "settling",
+      "retry_after": null
+    }
+  ],
+  "queue_order": "execution",
+  "open": {
+    "at": "2026-11-03T12:30:00+00:00",
+    "total": 13,
+    "reviewed": 1,
+    "needs_review": 9,
+    "skipped": 3,
+    "by_reason": {
+      "reviewed": 1,
+      "new": 1,
+      "new-head": 1,
+      "pending-post": 1,
+      "backoff": 1,
+      "exhausted": 0,
+      "cut": 0,
+      "budget": 0,
+      "recipe-cap": 0,
+      "settling": 1,
+      "coverage-owed": 0,
+      "unknown": 1,
+      "lunar-eclipse": 1,
+      "due": 1
+    },
+    "skipped_by": {
+      "skip-author": 2,
+      "untrusted": 0,
+      "excluded-repo": 0,
+      "private": 0,
+      "fork": 1
+    },
+    "actionable": 6,
+    "waiting": 3
+  },
+  "skipped": [
+    {
+      "repo": "acme/widget",
+      "number": 58,
+      "head": "5858585858585858585858585858585858585858",
+      "author": "dependabot[bot]",
+      "draft": false,
+      "created_at": "2026-11-02T06:00:00+00:00",
+      "reason": "skip-author"
+    },
+    {
+      "repo": "acme/gadget",
+      "number": 12,
+      "head": null,
+      "author": "renovate[bot]",
+      "draft": true,
+      "created_at": null,
+      "reason": "skip-author"
+    },
+    {
+      "repo": "acme/gadget",
+      "number": 13,
+      "head": null,
+      "author": null,
+      "draft": false,
+      "created_at": null,
+      "reason": "fork"
+    }
+  ],
+  "acceptance": {
+    "level": 0.9,
+    "generated": "2026-11-03T12:00:00+00:00",
+    "groups": [
+      {
+        "repo": "acme/widget",
+        "category": "uncategorized",
+        "total": 40,
+        "decided": 12,
+        "positive": 9,
+        "acceptance": 0.75,
+        "acceptance_interval": [
+          0.41,
+          0.93
+        ],
+        "prs": 5,
+        "settled": 10,
+        "settled_accepted": 8,
+        "settled_acceptance": 0.8,
+        "settled_interval": [
+          0.45,
+          0.96
+        ],
+        "weeks": {
+          "2026-W44": {
+            "positive": 4,
+            "decided": 5,
+            "acceptance": 0.8,
+            "interval": [
+              0.31,
+              0.99
+            ],
+            "prs": 2
+          },
+          "2026-W45": {
+            "positive": 5,
+            "decided": 7,
+            "acceptance": 0.7142857142857143,
+            "interval": [
+              0.3,
+              0.95
+            ],
+            "prs": 3
+          }
+        }
+      },
+      {
+        "repo": "acme/gadget",
+        "category": "uncategorized",
+        "total": 7,
+        "decided": 2,
+        "positive": 1,
+        "acceptance": 0.5,
+        "acceptance_interval": null,
+        "prs": 1,
+        "settled": 0,
+        "settled_accepted": 0,
+        "settled_acceptance": null,
+        "settled_interval": null,
+        "weeks": {
+          "2026-W44": {
+            "positive": 1,
+            "decided": 2,
+            "acceptance": 0.5,
+            "interval": null,
+            "prs": 1
+          }
+        }
+      }
+    ]
+  },
+  "ack_waits": [
+    {
+      "repo": "acme/widget",
+      "number": 2,
+      "head": "2222222222222222222222222222222222222222",
+      "at": "2026-11-23T03:40:00+00:00",
+      "reasons": [
+        "head not quiet yet"
+      ],
+      "draft": false,
+      "current": true
+    },
+    {
+      "repo": "acme/gadget",
+      "number": 9,
+      "head": "9999999999999999999999999999999999999999",
+      "at": "2026-11-22T10:00:00+00:00",
+      "reasons": [
+        "1 review point open"
+      ],
+      "draft": true,
+      "current": false
+    }
+  ],
+  "day": {
+    "reviews": 4,
+    "published": 2,
+    "comments": 5,
+    "acks": 1,
+    "failed": 1,
+    "deferred": 2
+  }
+}

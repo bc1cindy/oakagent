@@ -1,0 +1,85 @@
+---
+source: core/tests/contract.rs
+expression: "parse::<Fixes>(RUNNING).unwrap()"
+---
+Fixes {
+    schema_version: 1,
+    fixes: [
+        FixRun {
+            repo: Some(
+                "acme/widget",
+            ),
+            number: Some(
+                PrNumber(
+                    12,
+                ),
+            ),
+            request: Some(
+                RequestId(
+                    "5550001",
+                ),
+            ),
+            run: RunId(
+                "0a1b2c",
+            ),
+            path: "/home/user/.local/share/oakagent/runs/fix/acme-widget-pr12/0a1b2c",
+            state: Running,
+            stage: Some(
+                "fix-request-check-2",
+            ),
+            rounds: 3,
+            live: None,
+        },
+        FixRun {
+            repo: Some(
+                "acme/gadget",
+            ),
+            number: Some(
+                PrNumber(
+                    3,
+                ),
+            ),
+            request: Some(
+                RequestId(
+                    "5550002",
+                ),
+            ),
+            run: RunId(
+                "00ff00",
+            ),
+            path: "/home/user/.local/share/oakagent/runs/fix/acme-gadget-pr3/00ff00",
+            state: Ended {
+                decision: "error",
+                stop: None,
+                error: Some(
+                    "the clone failed",
+                ),
+            },
+            stage: None,
+            rounds: 0,
+            live: Some(
+                Live {
+                    state: Some(
+                        Done,
+                    ),
+                    pr: Some(
+                        LivePull {
+                            repo: Some(
+                                "acme/widget",
+                            ),
+                            number: Some(
+                                PrNumber(
+                                    23,
+                                ),
+                            ),
+                            url: Some(
+                                "https://github.com/acme/widget/pull/23",
+                            ),
+                        },
+                    ),
+                    reply_url: None,
+                },
+            ),
+        },
+    ],
+}

@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "level": 0.9,
+  "since": "2026-11-20T11:12:02+00:00",
+  "seed": 1,
+  "steps": [
+    {"step": "curator", "sampled": 15, "judged": 12, "confirmed": 3, "open": 1, "interval": [0.061, 0.549]},
+    {"step": "control", "sampled": 10, "judged": 10, "confirmed": 9, "open": 0, "interval": null}
+  ]
+}

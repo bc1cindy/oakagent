@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "events": [
+    {
+      "seq": 1,
+      "at": "2026-11-23T03:31:04+00:00",
+      "kind": "tick-started"
+    },
+    {
+      "seq": 2,
+      "at": "2026-11-23T03:31:04+00:00",
+      "kind": "stage-started",
+      "stage": "review-curate",
+      "model": "model-a",
+      "repo": "acme/widget",
+      "attempt": 1,
+      "run": "runs/acme-widget-pr12/0001/review-curate-1"
+    },
+    {
+      "seq": 3,
+      "at": "2026-11-23T03:31:04+00:00",
+      "kind": "stage-ended",
+      "stage": "review-curate",
+      "model": "model-a",
+      "repo": "acme/widget",
+      "attempt": 1,
+      "run": "runs/acme-widget-pr12/0001/review-curate-1",
+      "outcome": "ok",
+      "secs": 184.2
+    },
+    {
+      "seq": 4,
+      "at": "2026-11-23T03:31:04+00:00",
+      "kind": "stage-started",
+      "stage": "commit",
+      "model": null,
+      "repo": null,
+      "attempt": 2,
+      "run": null
+    },
+    {
+      "seq": 5,
+      "at": "2026-11-23T03:31:04+00:00",
+      "kind": "stage-ended",
+      "stage": "commit",
+      "model": null,
+      "repo": null,
+      "attempt": 2,
+      "run": null,
+      "outcome": "cut",
+      "secs": 600.0
+    },
+    {
+      "seq": 6,
+      "at": "2026-11-23T03:31:04+00:00",
+      "kind": "github-write",
+      "method": "POST",
+      "path": "/repos/acme/widget/pulls/12/reviews",
+      "outcome": "sent",
+      "record": "4c9a14eb6e2aaaae8afb67df333ac4c45e99972dc2ee5c0050ee88de1ad263f9"
+    },
+    {
+      "seq": 7,
+      "at": "2026-11-23T03:31:04+00:00",
+      "kind": "github-write",
+      "method": "POST",
+      "path": "/repos/acme/widget/issues/12/comments",
+      "outcome": "sent",
+      "record": "697113debe9e21fa5049806e8aa534ba937e34742d147c14deea70250987a87e"
+    },
+    {
+      "seq": 8,
+      "at": "2026-11-23T03:31:04+00:00",
+      "kind": "github-write",
+      "method": "PATCH",
+      "path": "/repos/acme/widget/issues/comments/901",
+      "outcome": "failed",
+      "record": "9bb84441eff92b5d81f5b89178462df17daa64ee6a2763196b795ee1c5589032"
+    },
+    {
+      "seq": 9,
+      "at": "2026-11-23T03:31:04+00:00",
+      "kind": "github-write",
+      "method": "POST",
+      "path": "/repos/acme/gadget/pulls",
+      "outcome": "sent",
+      "record": "bfb2110044b2908468b46db592298c68b5d73295c7ddd4be7545f54df2f93451"
+    },
+    {
+      "seq": 10,
+      "at": "2026-11-23T03:31:04+00:00",
+      "kind": "github-write",
+      "method": "DELETE",
+      "path": "/repos/acme/gadget/issues/comments/77/reactions/5",
+      "outcome": "sent",
+      "record": "467652fac02a7f0c34fae70dc7f809e8570d3b66bb6cbaccb1386697be165510"
+    },
+    {
+      "seq": 11,
+      "at": "2026-11-23T03:31:04+00:00",
+      "kind": "fix-round",
+      "repo": "acme/widget",
+      "number": 12,
+      "request": "5550001",
+      "run": "0a1b2c",
+      "round": 1,
+      "lowest": 6,
+      "passed": false
+    },
+    {
+      "seq": 12,
+      "at": "2026-11-23T03:31:04+00:00",
+      "kind": "fix-round",
+      "repo": "acme/widget",
+      "number": 12,
+      "request": "5550001",
+      "run": "0a1b2c",
+      "round": 2,
+      "lowest": null,
+      "passed": false
+    },
+    {
+      "seq": 13,
+      "at": "2026-11-23T03:31:04+00:00",
+      "kind": "tick-ended",
+      "outcome": "ok",
+      "counts": {
+        "queued": 4,
+        "attempted": 1,
+        "reviewed": 1,
+        "failed": 0,
+        "posted": 1,
+        "cut": 0,
+        "waiting": 0,
+        "crashed": 0
+      }
+    },
+    {
+      "seq": 14,
+      "at": "2026-11-23T03:31:04+00:00",
+      "kind": "tick-started"
+    },
+    {
+      "seq": 15,
+      "at": "2026-11-23T03:31:04+00:00",
+      "kind": "tick-ended",
+      "outcome": "failed",
+      "counts": null
+    }
+  ],
+  "next": 15,
+  "lost": false
+}

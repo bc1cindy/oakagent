@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=oakdash
+Comment=Watches an oakagent home
+Exec=oakdash
+Icon=oakdash
+Terminal=false
+Categories=Development;Monitor;

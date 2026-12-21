@@ -1,0 +1,13 @@
+oakdash contains the Rust crates below. Each licence is preceded by the crates it covers, with the
+authors and the repository their manifests name.
+{{#each licenses}}
+
+================================================================================
+{{{name}}}
+
+{{#each used_by}}
+{{{crate.name}}} {{{crate.version}}}{{#each crate.authors}}{{#if @first}} by {{else}}, {{/if}}{{{this}}}{{/each}}{{#if crate.repository}} <{{{crate.repository}}}>{{/if}}
+{{/each}}
+
+{{{text}}}
+{{/each}}

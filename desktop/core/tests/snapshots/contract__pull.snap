@@ -1,0 +1,49 @@
+---
+source: core/tests/contract.rs
+expression: "parse::<Pull>(PULL).unwrap()"
+---
+Pull {
+    schema_version: 1,
+    repo: "acme/widget",
+    number: PrNumber(
+        1,
+    ),
+    review: Some(
+        PullReview {
+            head: Some(
+                "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            ),
+            identity: [
+                "commit aaaaaaa by carol is not signed, though every earlier one was",
+            ],
+            posted: [
+                Posted {
+                    id: Some(
+                        "f1",
+                    ),
+                    title: Some(
+                        "Off by one in the window",
+                    ),
+                    path: Some(
+                        "src/window.rs",
+                    ),
+                    line: Some(
+                        42,
+                    ),
+                },
+            ],
+        },
+    ),
+    ack: Some(
+        Ack {
+            kind: Some(
+                "ACK",
+            ),
+            head: Some(
+                "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            ),
+            posted: true,
+        },
+    ),
+    fixes: [],
+}

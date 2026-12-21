@@ -1,0 +1,43 @@
+---
+source: core/tests/contract.rs
+expression: "parse::<Status>(STATUS).unwrap()"
+---
+Status {
+    schema_version: 1,
+    health: Healthy,
+    last_tick: Some(
+        LastTick {
+            started_at: Timestamp(
+                "2026-01-05T12:00:00+00:00",
+            ),
+            ended_at: Timestamp(
+                "2026-01-05T12:05:00+00:00",
+            ),
+            outcome: Ok,
+            counts: Some(
+                Counts {
+                    queued: 20,
+                    attempted: 0,
+                    reviewed: 0,
+                    failed: 0,
+                    posted: 0,
+                    cut: 0,
+                    waiting: 0,
+                    crashed: 0,
+                },
+            ),
+            consecutive_failures: 0,
+            starved_ticks: 0,
+            failing_ticks: 0,
+            crashing_ticks: 0,
+            skipped: [],
+            unharvested_ticks: 0,
+            skipping_ticks: 0,
+        },
+    ),
+    lock: Free,
+    free_gb: 50.0,
+    min_free_gb: 10.0,
+    stale_after_secs: 14400,
+    exhausted: [],
+}

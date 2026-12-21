@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "since": "2026-11-10T00:00:00+00:00",
+  "repo": null,
+  "runs": 2,
+  "repos": [
+    "acme/gadget",
+    "acme/widget"
+  ],
+  "order": [
+    "samples",
+    "curator",
+    "final"
+  ],
+  "steps": [
+    {
+      "step": "samples",
+      "reached": 6,
+      "dropped": []
+    },
+    {
+      "step": "curator",
+      "reached": 6,
+      "dropped": [
+        {
+          "cause": "duplicate",
+          "count": 1,
+          "examples": [
+            {
+              "run": "runs/acme-widget-pr5/r3",
+              "id": "r3-2",
+              "title": "Title r3-2"
+            }
+          ]
+        },
+        {
+          "cause": "unstated",
+          "count": 0,
+          "examples": []
+        }
+      ]
+    },
+    {
+      "step": "final",
+      "reached": 5,
+      "dropped": []
+    }
+  ],
+  "joined": 0,
+  "recipes": [
+    {
+      "recipe": "111111111111",
+      "since": "2026-11-11T00:00:00+00:00",
+      "runs": 1,
+      "reached": {"samples": 3, "curator": 3, "final": 1},
+      "posted": 1
+    },
+    {
+      "recipe": "222222222222",
+      "since": "2026-11-12T00:00:00+00:00",
+      "runs": 1,
+      "reached": {"samples": 3, "curator": 3, "final": 2},
+      "dropped_at": {"curator": 1},
+      "posted": 2
+    }
+  ],
+  "posted": {
+    "count": 5,
+    "outcomes": [
+      {
+        "outcome": "unread",
+        "count": 4,
+        "examples": []
+      },
+      {
+        "outcome": "resolved",
+        "count": 1,
+        "examples": [
+          {
+            "run": "runs/acme-widget-pr5/r3",
+            "id": "r3-0",
+            "title": null
+          }
+        ]
+      }
+    ]
+  }
+}

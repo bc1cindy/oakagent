@@ -1,0 +1,254 @@
+{
+  "schema_version": 1,
+  "config": {
+    "identity": {
+      "login": "reviewer-bot"
+    },
+    "github": {
+      "owner": "acme",
+      "repos": [],
+      "api": "https://api.github.com",
+      "private_repos": [],
+      "skip_private": true,
+      "skip_drafts": false,
+      "skip_authors": [],
+      "skip_prs": [],
+      "trusted_authors": [],
+      "review_associations": [
+        "OWNER",
+        "MEMBER",
+        "COLLABORATOR"
+      ],
+      "no_post_authors": [],
+      "context_repos": [],
+      "context_refs": {},
+      "updated_within_days": null
+    },
+    "models": {
+      "review": "test/model-a",
+      "verify": "test/model-b",
+      "stages": {},
+      "checkers": null,
+      "crosscheck": null,
+      "crosscheck_reasoning": "high",
+      "crosscheck_fallback": "claude",
+      "crosscheck_fallback_model": null,
+      "names": {}
+    },
+    "review": {
+      "samples": 2,
+      "max_commits_per_pr": 6,
+      "agent_concurrency": 2,
+      "rebase_gate": true,
+      "challenger": false,
+      "max_findings_per_review": 5,
+      "max_findings_per_pr": null,
+      "coverage": false,
+      "coverage_chunk_files": 10,
+      "coverage_chunks": 1,
+      "coverage_max_findings_per_pr": null,
+      "rewrite_wording": true,
+      "retitle": false,
+      "show_failing_tests": false,
+      "show_citations": false,
+      "ocr": true,
+      "private_references": true,
+      "team_corpus": null,
+      "refuted_memory": false,
+      "gap_rounds": 0
+    },
+    "agents": {
+      "runtime": "opencode",
+      "binary": "opencode",
+      "provider": {
+        "id": "",
+        "npm": "",
+        "base_url": "",
+        "api_key_env": "",
+        "options": {}
+      },
+      "alternates": {},
+      "tool_paths": [],
+      "retries": 1,
+      "timeout_secs": 3600,
+      "decision_timeout_secs": 1800,
+      "hang_secs": 900,
+      "context_windows": {},
+      "temperatures": {}
+    },
+    "sandbox": {
+      "kind": "auto",
+      "hidden": [],
+      "local_servers": [],
+      "private_egress": [
+        "crates.io",
+        "index.crates.io",
+        "static.crates.io",
+        "github.com",
+        "codeload.github.com"
+      ],
+      "nix_daemon": false
+    },
+    "limits": {
+      "max_process_mb": 4096,
+      "max_agent_mb": null,
+      "max_stage_mb": 6144,
+      "shed_below_memory_pct": 10,
+      "min_free_gb": 5,
+      "min_free_memory_pct": 25,
+      "nix_gc_below_gb": 0,
+      "nix_gc_target_gb": 30,
+      "max_session_requests": 2500,
+      "max_tokens_per_day": 0,
+      "keep_closed_days": 30,
+      "keep_runs_per_pr": 3
+    },
+    "tick": {
+      "max_prs": 5,
+      "max_posts": 5,
+      "max_findings": 15,
+      "max_recipe_reviews_per_day": 0,
+      "settle_minutes": 0,
+      "review_concurrency": 1,
+      "review_cap_secs": 6000,
+      "after_reviews_secs": 900,
+      "interval_secs": 900,
+      "run_timeout_secs": 3600,
+      "skip_heads_reviewed_elsewhere": false,
+      "queue_refresh_secs": 0
+    },
+    "crosscheck": {
+      "timeout_secs": 900,
+      "codex_auth_file": "~/.codex/auth.json",
+      "claude_token_file": null,
+      "codex_hosts": [
+        "chatgpt.com",
+        "auth.openai.com",
+        "api.openai.com"
+      ],
+      "claude_hosts": [
+        "api.anthropic.com"
+      ]
+    },
+    "runners": {
+      "cargo_jobs": 2,
+      "proof_secs": 1800,
+      "repos": {}
+    },
+    "ack": {
+      "run": "off",
+      "quiet_hours": 12,
+      "per_tick": 3,
+      "per_day": 3,
+      "max_wrong_rate": 0.2,
+      "min_judged": 5,
+      "window": 20,
+      "window_days": 90
+    },
+    "followup": {
+      "per_tick": 3,
+      "resolve": "off",
+      "reviewers_resolve": false
+    },
+    "outcomes": {
+      "run": "off",
+      "per_tick": 10
+    },
+    "typos": {
+      "run": "off",
+      "repos": [],
+      "per_tick": 3,
+      "max_lines": 350
+    },
+    "docs": {
+      "run": "off",
+      "repos": [],
+      "per_tick": 3,
+      "max_blocks": 60,
+      "max_items": 5
+    },
+    "description": {
+      "run": "off",
+      "repos": [
+        "*"
+      ],
+      "per_tick": 3
+    },
+    "commit_messages": {
+      "run": "off",
+      "repos": [
+        "*"
+      ],
+      "per_tick": 6
+    },
+    "decisions": {
+      "run": "off",
+      "repos": [
+        "*"
+      ],
+      "per_tick": 3,
+      "paths": [
+        "docs/adr/*.md",
+        "docs/adrs/*.md",
+        "docs/decisions/*.md",
+        "doc/adr/*.md",
+        "adr/*.md",
+        "decisions/*.md"
+      ]
+    },
+    "conversations": {
+      "run": "off",
+      "per_tick": 3,
+      "per_week": 5,
+      "max_age_days": 30,
+      "fresh_hours": 72
+    },
+    "fix": {
+      "run": "off",
+      "per_tick": 1,
+      "stall_rounds": 3,
+      "max_rounds": 20,
+      "retry_hours": 0.0,
+      "max_patch_lines": 400,
+      "check_secs": 1800,
+      "run_timeout_secs": null,
+      "nix_daemon": false,
+      "checks": {},
+      "detect": null,
+      "request": null,
+      "request_check": null,
+      "generate": null,
+      "judges": [],
+      "adversary": null,
+      "judge_fallback": null
+    },
+    "ask": {
+      "people": {},
+      "per_week": 3
+    },
+    "chat": {
+      "run": "off",
+      "per_tick": 3,
+      "per_person_day": 10,
+      "max_age_days": 7,
+      "sources": [],
+      "categories": [],
+      "modes": {},
+      "verify_mode": null
+    },
+    "corpora": {},
+    "metrics": {
+      "exclude_prs": []
+    },
+    "mentions": {
+      "run": "off"
+    },
+    "signature": {
+      "footer": "oakagent · automated"
+    },
+    "prompts": {
+      "dir": null
+    },
+    "mode": "dry"
+  }
+}

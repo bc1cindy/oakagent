@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "mentions": [
+    {
+      "repo": "acme/widget",
+      "number": 12,
+      "kind": "comment",
+      "author": "alice",
+      "at": "2026-11-30T20:34:53Z",
+      "url": "https://github.com/acme/widget/pull/12#issuecomment-5550001",
+      "said": "@bot fix",
+      "read": true,
+      "fix": {
+        "state": "running",
+        "rounds": 2,
+        "stop": null,
+        "error": null,
+        "live": null,
+        "pr_url": null,
+        "reply_url": null
+      }
+    },
+    {
+      "repo": "acme/widget",
+      "number": 14,
+      "kind": "review",
+      "author": "bob",
+      "at": "2026-11-30T19:02:10Z",
+      "url": "https://github.com/acme/widget/pull/14#discussion_r5550002",
+      "said": "@bot fix",
+      "read": true,
+      "fix": {
+        "state": "would open a draft PR",
+        "rounds": 4,
+        "stop": "ready",
+        "error": null,
+        "live": "done",
+        "pr_url": "https://github.com/acme/widget/pull/15",
+        "reply_url": null
+      }
+    },
+    {
+      "repo": "acme/gadget",
+      "number": 3,
+      "kind": "comment",
+      "author": "bob",
+      "at": "2026-11-30T18:40:00Z",
+      "url": "https://github.com/acme/gadget/issues/3#issuecomment-5550003",
+      "said": "@bot fix",
+      "read": true,
+      "fix": {
+        "state": "untrusted",
+        "rounds": 0
+      }
+    },
+    {
+      "repo": "acme/widget",
+      "number": 9,
+      "kind": "comment",
+      "author": "alice",
+      "at": "2026-11-30T17:15:21Z",
+      "url": "https://github.com/acme/widget/pull/9#issuecomment-5550004",
+      "said": "@bot please look at the parser change before Friday",
+      "read": false,
+      "fix": null
+    }
+  ]
+}

@@ -1,0 +1,286 @@
+---
+source: core/tests/contract.rs
+expression: "parse::<Events>(EVENTS).unwrap()"
+---
+Events {
+    schema_version: 1,
+    events: [
+        Event {
+            seq: Cursor(
+                1,
+            ),
+            at: Timestamp(
+                "2026-11-23T03:31:04+00:00",
+            ),
+            kind: TickStarted,
+        },
+        Event {
+            seq: Cursor(
+                2,
+            ),
+            at: Timestamp(
+                "2026-11-23T03:31:04+00:00",
+            ),
+            kind: StageStarted(
+                Attempt {
+                    stage: "review-curate",
+                    model: Some(
+                        "model-a",
+                    ),
+                    repo: Some(
+                        "acme/widget",
+                    ),
+                    attempt: 1,
+                    run: Some(
+                        "runs/acme-widget-pr12/0001/review-curate-1",
+                    ),
+                },
+            ),
+        },
+        Event {
+            seq: Cursor(
+                3,
+            ),
+            at: Timestamp(
+                "2026-11-23T03:31:04+00:00",
+            ),
+            kind: StageEnded {
+                attempt: Attempt {
+                    stage: "review-curate",
+                    model: Some(
+                        "model-a",
+                    ),
+                    repo: Some(
+                        "acme/widget",
+                    ),
+                    attempt: 1,
+                    run: Some(
+                        "runs/acme-widget-pr12/0001/review-curate-1",
+                    ),
+                },
+                outcome: Ok,
+                secs: 184.2,
+                queued_secs: None,
+                phases: {},
+            },
+        },
+        Event {
+            seq: Cursor(
+                4,
+            ),
+            at: Timestamp(
+                "2026-11-23T03:31:04+00:00",
+            ),
+            kind: StageStarted(
+                Attempt {
+                    stage: "commit",
+                    model: None,
+                    repo: None,
+                    attempt: 2,
+                    run: None,
+                },
+            ),
+        },
+        Event {
+            seq: Cursor(
+                5,
+            ),
+            at: Timestamp(
+                "2026-11-23T03:31:04+00:00",
+            ),
+            kind: StageEnded {
+                attempt: Attempt {
+                    stage: "commit",
+                    model: None,
+                    repo: None,
+                    attempt: 2,
+                    run: None,
+                },
+                outcome: Cut,
+                secs: 600.0,
+                queued_secs: None,
+                phases: {},
+            },
+        },
+        Event {
+            seq: Cursor(
+                6,
+            ),
+            at: Timestamp(
+                "2026-11-23T03:31:04+00:00",
+            ),
+            kind: GithubWrite {
+                method: "POST",
+                path: "/repos/acme/widget/pulls/12/reviews",
+                outcome: Sent,
+                record: ChainHash(
+                    "4c9a14eb6e2aaaae8afb67df333ac4c45e99972dc2ee5c0050ee88de1ad263f9",
+                ),
+            },
+        },
+        Event {
+            seq: Cursor(
+                7,
+            ),
+            at: Timestamp(
+                "2026-11-23T03:31:04+00:00",
+            ),
+            kind: GithubWrite {
+                method: "POST",
+                path: "/repos/acme/widget/issues/12/comments",
+                outcome: Sent,
+                record: ChainHash(
+                    "697113debe9e21fa5049806e8aa534ba937e34742d147c14deea70250987a87e",
+                ),
+            },
+        },
+        Event {
+            seq: Cursor(
+                8,
+            ),
+            at: Timestamp(
+                "2026-11-23T03:31:04+00:00",
+            ),
+            kind: GithubWrite {
+                method: "PATCH",
+                path: "/repos/acme/widget/issues/comments/901",
+                outcome: Failed,
+                record: ChainHash(
+                    "9bb84441eff92b5d81f5b89178462df17daa64ee6a2763196b795ee1c5589032",
+                ),
+            },
+        },
+        Event {
+            seq: Cursor(
+                9,
+            ),
+            at: Timestamp(
+                "2026-11-23T03:31:04+00:00",
+            ),
+            kind: GithubWrite {
+                method: "POST",
+                path: "/repos/acme/gadget/pulls",
+                outcome: Sent,
+                record: ChainHash(
+                    "bfb2110044b2908468b46db592298c68b5d73295c7ddd4be7545f54df2f93451",
+                ),
+            },
+        },
+        Event {
+            seq: Cursor(
+                10,
+            ),
+            at: Timestamp(
+                "2026-11-23T03:31:04+00:00",
+            ),
+            kind: GithubWrite {
+                method: "DELETE",
+                path: "/repos/acme/gadget/issues/comments/77/reactions/5",
+                outcome: Sent,
+                record: ChainHash(
+                    "467652fac02a7f0c34fae70dc7f809e8570d3b66bb6cbaccb1386697be165510",
+                ),
+            },
+        },
+        Event {
+            seq: Cursor(
+                11,
+            ),
+            at: Timestamp(
+                "2026-11-23T03:31:04+00:00",
+            ),
+            kind: FixRound {
+                repo: "acme/widget",
+                number: PrNumber(
+                    12,
+                ),
+                request: RequestId(
+                    "5550001",
+                ),
+                run: RunId(
+                    "0a1b2c",
+                ),
+                round: 1,
+                lowest: Some(
+                    Score(
+                        6.0,
+                    ),
+                ),
+                passed: false,
+            },
+        },
+        Event {
+            seq: Cursor(
+                12,
+            ),
+            at: Timestamp(
+                "2026-11-23T03:31:04+00:00",
+            ),
+            kind: FixRound {
+                repo: "acme/widget",
+                number: PrNumber(
+                    12,
+                ),
+                request: RequestId(
+                    "5550001",
+                ),
+                run: RunId(
+                    "0a1b2c",
+                ),
+                round: 2,
+                lowest: None,
+                passed: false,
+            },
+        },
+        Event {
+            seq: Cursor(
+                13,
+            ),
+            at: Timestamp(
+                "2026-11-23T03:31:04+00:00",
+            ),
+            kind: TickEnded {
+                outcome: Ok,
+                counts: Some(
+                    Counts {
+                        queued: 4,
+                        attempted: 1,
+                        reviewed: 1,
+                        failed: 0,
+                        posted: 1,
+                        cut: 0,
+                        waiting: 0,
+                        crashed: 0,
+                    },
+                ),
+            },
+        },
+        Event {
+            seq: Cursor(
+                14,
+            ),
+            at: Timestamp(
+                "2026-11-23T03:31:04+00:00",
+            ),
+            kind: TickStarted,
+        },
+        Event {
+            seq: Cursor(
+                15,
+            ),
+            at: Timestamp(
+                "2026-11-23T03:31:04+00:00",
+            ),
+            kind: TickEnded {
+                outcome: Failed {
+                    error: None,
+                },
+                counts: None,
+            },
+        },
+    ],
+    next: Cursor(
+        15,
+    ),
+    lost: false,
+}

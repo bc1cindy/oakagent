@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "files": [
+    {
+      "name": "daemon.log",
+      "lines": [
+        "[oakagent] tick: 4 queued",
+        "[oakagent] review acme/widget#12: posted  1 comment",
+        "[oakagent] tick: done"
+      ]
+    },
+    {
+      "name": "fix.log",
+      "lines": [
+        "[oakagent] fix acme/widget#12: round 2 judged"
+      ]
+    }
+  ]
+}

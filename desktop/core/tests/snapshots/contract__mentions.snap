@@ -1,0 +1,163 @@
+---
+source: core/tests/contract.rs
+expression: "parse::<Mentions>(MENTIONS).unwrap()"
+---
+Mentions {
+    schema_version: 1,
+    mentions: [
+        Mention {
+            repo: Some(
+                "acme/widget",
+            ),
+            number: Some(
+                PrNumber(
+                    12,
+                ),
+            ),
+            kind: Some(
+                "comment",
+            ),
+            author: Some(
+                "alice",
+            ),
+            at: Some(
+                Timestamp(
+                    "2026-11-30T20:34:53Z",
+                ),
+            ),
+            url: Some(
+                "https://github.com/acme/widget/pull/12#issuecomment-5550001",
+            ),
+            said: Some(
+                "@bot fix",
+            ),
+            read: true,
+            fix: Some(
+                MentionFix {
+                    state: Running,
+                    rounds: 2,
+                    stop: None,
+                    error: None,
+                    live: None,
+                    pr_url: None,
+                    reply_url: None,
+                },
+            ),
+        },
+        Mention {
+            repo: Some(
+                "acme/widget",
+            ),
+            number: Some(
+                PrNumber(
+                    14,
+                ),
+            ),
+            kind: Some(
+                "review",
+            ),
+            author: Some(
+                "bob",
+            ),
+            at: Some(
+                Timestamp(
+                    "2026-11-30T19:02:10Z",
+                ),
+            ),
+            url: Some(
+                "https://github.com/acme/widget/pull/14#discussion_r5550002",
+            ),
+            said: Some(
+                "@bot fix",
+            ),
+            read: true,
+            fix: Some(
+                MentionFix {
+                    state: Decided(
+                        "would open a draft PR",
+                    ),
+                    rounds: 4,
+                    stop: Some(
+                        "ready",
+                    ),
+                    error: None,
+                    live: Some(
+                        Done,
+                    ),
+                    pr_url: Some(
+                        "https://github.com/acme/widget/pull/15",
+                    ),
+                    reply_url: None,
+                },
+            ),
+        },
+        Mention {
+            repo: Some(
+                "acme/gadget",
+            ),
+            number: Some(
+                PrNumber(
+                    3,
+                ),
+            ),
+            kind: Some(
+                "comment",
+            ),
+            author: Some(
+                "bob",
+            ),
+            at: Some(
+                Timestamp(
+                    "2026-11-30T18:40:00Z",
+                ),
+            ),
+            url: Some(
+                "https://github.com/acme/gadget/issues/3#issuecomment-5550003",
+            ),
+            said: Some(
+                "@bot fix",
+            ),
+            read: true,
+            fix: Some(
+                MentionFix {
+                    state: Untrusted,
+                    rounds: 0,
+                    stop: None,
+                    error: None,
+                    live: None,
+                    pr_url: None,
+                    reply_url: None,
+                },
+            ),
+        },
+        Mention {
+            repo: Some(
+                "acme/widget",
+            ),
+            number: Some(
+                PrNumber(
+                    9,
+                ),
+            ),
+            kind: Some(
+                "comment",
+            ),
+            author: Some(
+                "alice",
+            ),
+            at: Some(
+                Timestamp(
+                    "2026-11-30T17:15:21Z",
+                ),
+            ),
+            url: Some(
+                "https://github.com/acme/widget/pull/9#issuecomment-5550004",
+            ),
+            said: Some(
+                "@bot please look at the parser change before Friday",
+            ),
+            read: false,
+            fix: None,
+        },
+    ],
+}

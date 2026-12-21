@@ -1,0 +1,478 @@
+{
+  "schema_version": 1,
+  "fixes": [
+    {
+      "repo": "acme/docs",
+      "number": 10,
+      "request": "5550101",
+      "run": "0a0b0c0d0a0b0c0d0a0b0c0d00000005",
+      "path": "/home/user/.local/share/oakagent/runs/fix/acme-docs-pr10/0a0b0c0d0a0b0c0d0a0b0c0d00000005",
+      "state": "not ready",
+      "stop": "ceiling",
+      "error": null,
+      "rounds": 20,
+      "best": {
+        "round": 7,
+        "failed": [],
+        "met": [
+          "C1",
+          "C10",
+          "C11",
+          "C12",
+          "C2",
+          "C3",
+          "C4",
+          "C5",
+          "C6",
+          "C7",
+          "C8",
+          "C9"
+        ],
+        "passed": false,
+        "lowest": 8,
+        "judges": [
+          {
+            "stage": "fix-judge",
+            "model": "model-a",
+            "lowest": 8,
+            "scores": {
+              "correctness": 10,
+              "completeness": 8,
+              "alignment": 9
+            }
+          },
+          {
+            "stage": "fix-judge",
+            "model": "model-b",
+            "lowest": 8,
+            "scores": {
+              "correctness": 10,
+              "completeness": 8,
+              "alignment": 9
+            }
+          },
+          {
+            "stage": "cross",
+            "model": "model-x",
+            "lowest": 8,
+            "scores": {
+              "correctness": 8,
+              "completeness": 8,
+              "alignment": 8
+            }
+          }
+        ]
+      },
+      "recent": [
+        {
+          "round": 18,
+          "failed": [
+            "scope"
+          ],
+          "met": [
+            "C1",
+            "C10",
+            "C11",
+            "C12",
+            "C2",
+            "C3",
+            "C4",
+            "C5",
+            "C6",
+            "C7",
+            "C8",
+            "C9"
+          ],
+          "passed": false,
+          "lowest": null,
+          "judges": []
+        },
+        {
+          "round": 19,
+          "failed": [
+            "scope"
+          ],
+          "met": [
+            "C1",
+            "C10",
+            "C11",
+            "C12",
+            "C2",
+            "C3",
+            "C4",
+            "C5",
+            "C6",
+            "C7",
+            "C8",
+            "C9"
+          ],
+          "passed": false,
+          "lowest": null,
+          "judges": []
+        },
+        {
+          "round": 20,
+          "failed": [],
+          "met": [
+            "C1",
+            "C10",
+            "C11",
+            "C12",
+            "C2",
+            "C3",
+            "C4",
+            "C5",
+            "C6",
+            "C7",
+            "C8",
+            "C9"
+          ],
+          "passed": false,
+          "lowest": 6,
+          "judges": [
+            {
+              "stage": "fix-judge",
+              "model": "model-a",
+              "lowest": 10,
+              "scores": {
+                "correctness": 10,
+                "completeness": 10,
+                "alignment": 10
+              }
+            },
+            {
+              "stage": "fix-judge",
+              "model": "model-b",
+              "lowest": 8,
+              "scores": {
+                "correctness": 8,
+                "completeness": 9,
+                "alignment": 9
+              }
+            },
+            {
+              "stage": "cross",
+              "model": "model-x",
+              "lowest": 6,
+              "scores": {
+                "correctness": 6,
+                "completeness": 8,
+                "alignment": 7
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "acme/widget",
+      "number": 20,
+      "request": "5550102",
+      "run": "0a0b0c0d0a0b0c0d0a0b0c0d00000004",
+      "path": "/home/user/.local/share/oakagent/runs/fix/acme-widget-pr20/0a0b0c0d0a0b0c0d0a0b0c0d00000004",
+      "state": "would open a draft PR",
+      "stop": "ready",
+      "error": null,
+      "rounds": 1,
+      "best": {
+        "round": 1,
+        "failed": [],
+        "met": [
+          "C1"
+        ],
+        "passed": true,
+        "lowest": 10,
+        "judges": [
+          {
+            "stage": "fix-judge",
+            "model": "model-a",
+            "lowest": 10,
+            "scores": {
+              "correctness": 10,
+              "completeness": 10,
+              "alignment": 10
+            }
+          },
+          {
+            "stage": "fix-judge",
+            "model": "model-b",
+            "lowest": 10,
+            "scores": {
+              "correctness": 10,
+              "completeness": 10,
+              "alignment": 10
+            }
+          },
+          {
+            "stage": "cross",
+            "model": "model-x",
+            "lowest": 10,
+            "scores": {
+              "correctness": 10,
+              "completeness": 10,
+              "alignment": 10
+            }
+          }
+        ]
+      },
+      "recent": [
+        {
+          "round": 1,
+          "failed": [],
+          "met": [
+            "C1"
+          ],
+          "passed": true,
+          "lowest": 10,
+          "judges": [
+            {
+              "stage": "fix-judge",
+              "model": "model-a",
+              "lowest": 10,
+              "scores": {
+                "correctness": 10,
+                "completeness": 10,
+                "alignment": 10
+              }
+            },
+            {
+              "stage": "fix-judge",
+              "model": "model-b",
+              "lowest": 10,
+              "scores": {
+                "correctness": 10,
+                "completeness": 10,
+                "alignment": 10
+              }
+            },
+            {
+              "stage": "cross",
+              "model": "model-x",
+              "lowest": 10,
+              "scores": {
+                "correctness": 10,
+                "completeness": 10,
+                "alignment": 10
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "acme/widget",
+      "number": 30,
+      "request": "5550103",
+      "run": "0a0b0c0d0a0b0c0d0a0b0c0d00000003",
+      "path": "/home/user/.local/share/oakagent/runs/fix/acme-widget-pr30/0a0b0c0d0a0b0c0d0a0b0c0d00000003",
+      "state": "would open a draft PR",
+      "stop": "ready",
+      "error": null,
+      "rounds": 52,
+      "best": {
+        "round": 52,
+        "failed": [],
+        "met": [
+          "C1",
+          "C2",
+          "C3",
+          "C4"
+        ],
+        "passed": true,
+        "lowest": 9,
+        "judges": [
+          {
+            "stage": "fix-judge",
+            "model": "model-a",
+            "lowest": 10,
+            "scores": {
+              "correctness": 10,
+              "completeness": 10,
+              "alignment": 10
+            }
+          },
+          {
+            "stage": "fix-judge",
+            "model": "model-b",
+            "lowest": 10,
+            "scores": {
+              "correctness": 10,
+              "completeness": 10,
+              "alignment": 10
+            }
+          },
+          {
+            "stage": "cross",
+            "model": "model-x",
+            "lowest": 9,
+            "scores": {
+              "correctness": 10,
+              "completeness": 9,
+              "alignment": 10
+            }
+          }
+        ]
+      },
+      "recent": [
+        {
+          "round": 50,
+          "failed": [],
+          "met": [
+            "C1",
+            "C2",
+            "C3",
+            "C4"
+          ],
+          "passed": false,
+          "lowest": 8,
+          "judges": [
+            {
+              "stage": "fix-judge",
+              "model": "model-a",
+              "lowest": 10,
+              "scores": {
+                "correctness": 10,
+                "completeness": 10,
+                "alignment": 10
+              }
+            },
+            {
+              "stage": "fix-judge",
+              "model": "model-b",
+              "lowest": 10,
+              "scores": {
+                "correctness": 10,
+                "completeness": 10,
+                "alignment": 10
+              }
+            },
+            {
+              "stage": "cross",
+              "model": "model-x",
+              "lowest": 8,
+              "scores": {
+                "correctness": 8,
+                "completeness": 8,
+                "alignment": 8
+              }
+            }
+          ]
+        },
+        {
+          "round": 51,
+          "failed": [],
+          "met": [
+            "C1",
+            "C2",
+            "C3",
+            "C4"
+          ],
+          "passed": false,
+          "lowest": 8,
+          "judges": [
+            {
+              "stage": "fix-judge",
+              "model": "model-a",
+              "lowest": 9,
+              "scores": {
+                "correctness": 10,
+                "completeness": 10,
+                "alignment": 9
+              }
+            },
+            {
+              "stage": "fix-judge",
+              "model": "model-b",
+              "lowest": 9,
+              "scores": {
+                "correctness": 10,
+                "completeness": 9,
+                "alignment": 9
+              }
+            },
+            {
+              "stage": "cross",
+              "model": "model-x",
+              "lowest": 8,
+              "scores": {
+                "correctness": 8,
+                "completeness": 8,
+                "alignment": 8
+              }
+            }
+          ]
+        },
+        {
+          "round": 52,
+          "failed": [],
+          "met": [
+            "C1",
+            "C2",
+            "C3",
+            "C4"
+          ],
+          "passed": true,
+          "lowest": 9,
+          "judges": [
+            {
+              "stage": "fix-judge",
+              "model": "model-a",
+              "lowest": 10,
+              "scores": {
+                "correctness": 10,
+                "completeness": 10,
+                "alignment": 10
+              }
+            },
+            {
+              "stage": "fix-judge",
+              "model": "model-b",
+              "lowest": 10,
+              "scores": {
+                "correctness": 10,
+                "completeness": 10,
+                "alignment": 10
+              }
+            },
+            {
+              "stage": "cross",
+              "model": "model-x",
+              "lowest": 9,
+              "scores": {
+                "correctness": 10,
+                "completeness": 9,
+                "alignment": 10
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "acme/gadget",
+      "number": 40,
+      "request": "5550104",
+      "run": "0a0b0c0d0a0b0c0d0a0b0c0d00000002",
+      "path": "/home/user/.local/share/oakagent/runs/fix/acme-gadget-pr40/0a0b0c0d0a0b0c0d0a0b0c0d00000002",
+      "state": "nothing to fix",
+      "stop": null,
+      "error": null,
+      "rounds": 0,
+      "best": null,
+      "recent": []
+    },
+    {
+      "repo": "acme/gadget",
+      "number": 50,
+      "request": "5550105",
+      "run": "0a0b0c0d0a0b0c0d0a0b0c0d00000001",
+      "path": "/home/user/.local/share/oakagent/runs/fix/acme-gadget-pr50/0a0b0c0d0a0b0c0d0a0b0c0d00000001",
+      "state": "nothing to fix",
+      "stop": null,
+      "error": null,
+      "rounds": 0,
+      "best": null,
+      "recent": []
+    }
+  ]
+}

@@ -1,0 +1,150 @@
+---
+source: core/tests/contract.rs
+expression: "parse::<Fixes>(FIXES).unwrap()"
+---
+Fixes {
+    schema_version: 1,
+    fixes: [
+        FixRun {
+            repo: Some(
+                "acme/docs",
+            ),
+            number: Some(
+                PrNumber(
+                    10,
+                ),
+            ),
+            request: Some(
+                RequestId(
+                    "5550101",
+                ),
+            ),
+            run: RunId(
+                "0a0b0c0d0a0b0c0d0a0b0c0d00000005",
+            ),
+            path: "/home/user/.local/share/oakagent/runs/fix/acme-docs-pr10/0a0b0c0d0a0b0c0d0a0b0c0d00000005",
+            state: Ended {
+                decision: "not ready",
+                stop: Some(
+                    "ceiling",
+                ),
+                error: None,
+            },
+            stage: None,
+            rounds: 20,
+            live: None,
+        },
+        FixRun {
+            repo: Some(
+                "acme/widget",
+            ),
+            number: Some(
+                PrNumber(
+                    20,
+                ),
+            ),
+            request: Some(
+                RequestId(
+                    "5550102",
+                ),
+            ),
+            run: RunId(
+                "0a0b0c0d0a0b0c0d0a0b0c0d00000004",
+            ),
+            path: "/home/user/.local/share/oakagent/runs/fix/acme-widget-pr20/0a0b0c0d0a0b0c0d0a0b0c0d00000004",
+            state: Ended {
+                decision: "would open a draft PR",
+                stop: Some(
+                    "ready",
+                ),
+                error: None,
+            },
+            stage: None,
+            rounds: 1,
+            live: None,
+        },
+        FixRun {
+            repo: Some(
+                "acme/widget",
+            ),
+            number: Some(
+                PrNumber(
+                    30,
+                ),
+            ),
+            request: Some(
+                RequestId(
+                    "5550103",
+                ),
+            ),
+            run: RunId(
+                "0a0b0c0d0a0b0c0d0a0b0c0d00000003",
+            ),
+            path: "/home/user/.local/share/oakagent/runs/fix/acme-widget-pr30/0a0b0c0d0a0b0c0d0a0b0c0d00000003",
+            state: Ended {
+                decision: "would open a draft PR",
+                stop: Some(
+                    "ready",
+                ),
+                error: None,
+            },
+            stage: None,
+            rounds: 52,
+            live: None,
+        },
+        FixRun {
+            repo: Some(
+                "acme/gadget",
+            ),
+            number: Some(
+                PrNumber(
+                    40,
+                ),
+            ),
+            request: Some(
+                RequestId(
+                    "5550104",
+                ),
+            ),
+            run: RunId(
+                "0a0b0c0d0a0b0c0d0a0b0c0d00000002",
+            ),
+            path: "/home/user/.local/share/oakagent/runs/fix/acme-gadget-pr40/0a0b0c0d0a0b0c0d0a0b0c0d00000002",
+            state: Ended {
+                decision: "nothing to fix",
+                stop: None,
+                error: None,
+            },
+            stage: None,
+            rounds: 0,
+            live: None,
+        },
+        FixRun {
+            repo: Some(
+                "acme/gadget",
+            ),
+            number: Some(
+                PrNumber(
+                    50,
+                ),
+            ),
+            request: Some(
+                RequestId(
+                    "5550105",
+                ),
+            ),
+            run: RunId(
+                "0a0b0c0d0a0b0c0d0a0b0c0d00000001",
+            ),
+            path: "/home/user/.local/share/oakagent/runs/fix/acme-gadget-pr50/0a0b0c0d0a0b0c0d0a0b0c0d00000001",
+            state: Ended {
+                decision: "nothing to fix",
+                stop: None,
+                error: None,
+            },
+            stage: None,
+            rounds: 0,
+            live: None,
+        },
+    ],
+}
