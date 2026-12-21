@@ -1,0 +1,160 @@
+name: Release
+
+# A tag such as v0.3.0 builds the dashboard's packages and attaches them to that tag's release,
+# which it creates as a draft when the tag has none yet, and uploads the Python distribution to
+# PyPI. Nothing is built until the tag matches every version and the checks pass. PyPI never takes
+# a version twice, so it comes after every build, and the release goes public once PyPI has it.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  version:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      notes: ${{ steps.notes.outputs.notes }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check that the tag names the version of every package
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          python3 - <<'EOF'
+          import os, pathlib, sys, tomllib
+
+          def read(path):
+              return tomllib.loads(pathlib.Path(path).read_text())
+
+          found = {
+              "pyproject.toml": read("pyproject.toml")["project"]["version"],
+              "desktop/Cargo.toml": read("desktop/Cargo.toml")["workspace"]["package"]["version"],
+          }
+          wrong = [f"{path} is {v}" for path, v in found.items() if f"v{v}" != os.environ["TAG"]]
+          if wrong:
+              sys.exit(f"{os.environ['TAG']}: {', '.join(wrong)}")
+          EOF
+      # The API returns a signed tag's message with its signature. A tag with no message fails here.
+      - name: Read the release notes from the tag's message
+        id: notes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          sha=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$TAG" --jq .object.sha)
+          notes=$(gh api "repos/$GITHUB_REPOSITORY/git/tags/$sha" --jq '.message | split("-----BEGIN ")[0]')
+          printf 'notes<<END_OF_NOTES\n%s\nEND_OF_NOTES\n' "$notes" >> "$GITHUB_OUTPUT"
+
+  checks:
+    uses: ./.github/workflows/ci.yml
+
+  linux:
+    needs: [version, checks]
+    # The glibc of this image is the oldest the packages run on; desktop/README.md names it.
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    defaults:
+      run:
+        working-directory: desktop
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: rustup toolchain install
+      - run: cargo install cargo-about --locked --features cli --version 0.9.3
+      - run: ./notices.sh
+      - run: cargo install cargo-deb --locked --version 3.8.0
+      - run: cargo deb --locked -p oakdash
+      - name: Pack the binary with the licences
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          mkdir pack && cp target/release/oakdash target/notices/* pack/
+          (cd pack && tar -czf "../oakdash-$TAG-x86_64-linux.tar.gz" -- *)
+      - name: Attach the packages to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+          NOTES: ${{ needs.version.outputs.notes }}
+        run: |
+          gh release view "$TAG" >/dev/null 2>&1 ||
+            gh release create "$TAG" --draft --verify-tag --title "$TAG" --notes "$NOTES"
+          gh release upload "$TAG" --clobber target/debian/*.deb "oakdash-$TAG-x86_64-linux.tar.gz"
+
+  macos:
+    needs: linux
+    runs-on: macos-latest
+    permissions:
+      contents: write
+    defaults:
+      run:
+        working-directory: desktop
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: rustup toolchain install
+      - run: cargo install cargo-about --locked --features cli --version 0.9.3
+      - run: ./notices.sh
+      - run: cargo install cargo-bundle --locked --version 0.12.0
+      # Run from the crate, which is where cargo-bundle resolves the icon's path.
+      - run: cargo bundle --release
+        working-directory: desktop/app
+      - name: Finish and pack the application in a disk image
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          app/finish-macos.sh target/release/bundle/osx/oakdash.app
+          hdiutil create -volname oakdash -srcfolder target/release/bundle/osx/oakdash.app \
+            -ov -format UDZO "oakdash-$TAG-aarch64-macos.dmg"
+          mkdir pack && cp target/release/oakdash target/notices/* pack/
+          (cd pack && tar -czf "../oakdash-$TAG-aarch64-macos.tar.gz" -- *)
+      - name: Attach the packages to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          gh release upload "$TAG" --clobber "oakdash-$TAG-aarch64-macos.dmg" \
+            "oakdash-$TAG-aarch64-macos.tar.gz"
+
+  # Uploads with trusted publishing: PyPI takes the workflow's identity, so no token is stored.
+  # docs/releasing.md says how the publisher and the environment are registered.
+  pypi:
+    needs: macos
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: pip install uv==0.9.27
+      - run: uv build
+      - run: uv publish --trusted-publishing always
+
+  publish:
+    needs: pypi
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - name: Make the draft release public
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: gh release edit "$TAG" --draft=false

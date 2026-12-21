@@ -1,0 +1,60 @@
+name: Image
+
+# Builds the image of oak's sessions from examples/capsem and publishes it, with its prebuilt root
+# and catalog, as ghcr.io/OWNER/oakagent/agent:TAG. Started by hand, from main.
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: The image's tag, such as 2026-12-24. A published tag is refused.
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: image
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      packages: write
+    env:
+      IMAGE: ghcr.io/${{ github.repository }}/agent:${{ inputs.tag }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install oras
+        run: |
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/oras.tar.gz" \
+            https://github.com/oras-project/oras/releases/download/v1.5.0/oras_1.5.0_linux_amd64.tar.gz
+          echo "a3f9600ede822fa0eacc1160cb27243c1253f62cf2ddada7bebe203c551e6bb6  $RUNNER_TEMP/oras.tar.gz" \
+            | sha256sum -c -
+          mkdir "$RUNNER_TEMP/bin"
+          tar xzf "$RUNNER_TEMP/oras.tar.gz" -C "$RUNNER_TEMP/bin" oras
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+      - name: Log in to the registry
+        env:
+          TOKEN: ${{ github.token }}
+        run: docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin <<< "$TOKEN"
+      - name: Refuse a published tag
+        run: |
+          if oras manifest fetch --descriptor "$IMAGE"; then
+            echo "$IMAGE is already published" >&2
+            exit 1
+          fi
+      # Without provenance the tag names the image's own manifest, not an index: the catalog binds
+      # that manifest's digest to the root.
+      - name: Build the image
+        run: docker build --provenance=false -t "$IMAGE" examples/capsem
+      - name: Run each toolchain without a network
+        run: docker run --rm --network none -u 1000:1000 -e HOME=/tmp/home -i "$IMAGE" bash -s < examples/capsem/try-image.sh
+      - name: Publish the image, its root and its catalog
+        run: |
+          docker push "$IMAGE"
+          examples/capsem/publish-rootfs.sh "$IMAGE"
