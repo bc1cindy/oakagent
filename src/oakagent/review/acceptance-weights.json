@@ -1,0 +1,6 @@
+{
+  "default": 1.0,
+  "range": "0.5 - 2.0",
+  "weights": {},
+  "note": "Neutral weights. A person's own go in state/eval/acceptance-weights.json."
+}
