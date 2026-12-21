@@ -1,0 +1,20 @@
+# Capsem settings of oak's Capsem service: no automatic updates, plain HTTP only to port 80 (the
+# box router), oak's rules enforced, images only from the registry that holds oak's, and the
+# catalog publish-rootfs.sh pushes, which gives oak's image its prebuilt root.
+[settings."app.auto_update"]
+value = false
+modified = "2026-12-23T00:00:00Z"
+
+[settings."security.web.http_upstream_ports"]
+value = [80]
+modified = "2026-12-23T00:00:00Z"
+
+[rule_files]
+enforcement = "/var/lib/oakagent/capsem/rules.toml"
+
+[images]
+sources = ["ghcr.io"]
+admit = ["ghcr.io/bc1cindy/oakagent/**"]
+catalog = "ghcr.io/bc1cindy/oakagent/catalog:stable"
+# The registry's CA, when it has a private one.
+# catalog_ca = "/var/lib/oakagent/capsem/registry-ca.pem"
