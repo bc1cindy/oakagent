@@ -1,0 +1,20 @@
+[
+  {
+    "path": "docs/usage.md",
+    "line": 13,
+    "side": "RIGHT",
+    "quote": "let widget = widget::parse(\"size=0x10\")?;",
+    "title": "Usage example uses a hex size the parser rejects",
+    "body": "The example passes `size=0x10`, but `widget::parse` reads decimal sizes only and returns `ParseError::Number` for it, so code copied from the example fails instead of building a widget of size 16.",
+    "category": "spec-consistency"
+  },
+  {
+    "path": "src/parse.rs",
+    "line": 42,
+    "side": "RIGHT",
+    "quote": "    let bytes = &input[start..end];",
+    "title": "Reversed range panics before the bounds check",
+    "body": "`field` slices `input[start..end]` without comparing `start` with `end`, so a header whose start offset is past its end panics instead of returning `ParseError::Range`. Compare the offsets before the slice.",
+    "category": "correctness"
+  }
+]
