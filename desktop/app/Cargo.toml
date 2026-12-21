@@ -1,0 +1,46 @@
+[package]
+name = "oakdash"
+description = "A desktop dashboard that watches an oakagent home"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+anyhow = "1.0.100"
+iced = { version = "0.14.0", default-features = false, features = ["canvas", "svg", "tiny-skia", "x11", "wayland", "thread-pool", "linux-theme-detection", "crisp"] }
+oakdash-core = { path = "../core" }
+
+[dev-dependencies]
+serde_json = "1.0.154"
+
+[lints]
+workspace = true
+
+# `cargo deb -p oakdash`, after `notices.sh`, builds the Debian package. `$auto` finds only
+# what the binary links, libc. The other libraries are the window system's, which it opens at run
+# time. It draws in software and opens no graphics driver.
+[package.metadata.deb]
+maintainer = "oakagent contributors"
+copyright = "2026 bc1cindy"
+section = "utils"
+depends = "$auto, libwayland-client0, libx11-6, libx11-xcb1, libxcursor1, libxi6, libxkbcommon0, libxkbcommon-x11-0"
+# `ssh` reads a home on another machine, `kill` stops a reading that hangs, `xdg-open` opens links.
+recommends = "openssh-client, procps, xdg-utils"
+license-file = ["../../LICENSE", "0"]
+assets = [
+    ["target/release/oakdash", "usr/bin/", "755"],
+    ["assets/oakdash.desktop", "usr/share/applications/", "644"],
+    ["assets/icon/oakdash.png", "usr/share/icons/hicolor/256x256/apps/", "644"],
+    ["../target/notices/*", "usr/share/doc/oakdash/", "644"],
+]
+extended-description = "Watches an oakagent home on this machine or over SSH, from the JSON its commands print, and writes to it only through oakagent commands, on request."
+
+# `cargo bundle --release`, run in this directory, builds the macOS application bundle.
+[package.metadata.bundle]
+name = "oakdash"
+identifier = "io.github.oakagent.oakdash"
+category = "public.app-category.developer-tools"
+short_description = "A desktop dashboard that watches an oakagent home"
+icon = ["assets/icon/oakdash.icns"]

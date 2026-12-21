@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "repo": null,
+  "repos": [
+    "acme/gadget",
+    "acme/widget"
+  ],
+  "weeks": [
+    {
+      "week": "2026-11-09",
+      "posted": 2,
+      "outcomes": {
+        "pushback": 1,
+        "resolved": 1
+      },
+      "young": false
+    },
+    {
+      "week": "2026-11-16",
+      "posted": 0,
+      "outcomes": {},
+      "young": false
+    },
+    {
+      "week": "2026-11-23",
+      "posted": 1,
+      "outcomes": {
+        "unread": 1
+      },
+      "young": true
+    }
+  ],
+  "recipes": [
+    {
+      "recipe": "aaaaaaaaaaaa",
+      "since": "2026-11-01T00:00:00+00:00"
+    },
+    {
+      "recipe": "bbbbbbbbbbbb",
+      "since": "2026-11-18T00:00:00+00:00"
+    }
+  ],
+  "areas": [
+    {
+      "repo": "acme/widget",
+      "area": "crates/net",
+      "outcomes": {
+        "pushback": 1,
+        "resolved": 1
+      }
+    },
+    {
+      "repo": "acme/widget",
+      "area": "(root)",
+      "outcomes": {
+        "unread": 1
+      }
+    }
+  ],
+  "stale_days": 14
+}

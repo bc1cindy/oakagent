@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "events": [
+    {"seq": 40, "at": "2026-11-25T10:00:00+00:00", "kind": "tick-started"},
+    {"seq": 41, "at": "2026-11-25T10:00:01+00:00", "kind": "review-started", "repo": "acme/widget", "number": 12, "head": "1111111aaaa"},
+    {"seq": 42, "at": "2026-11-25T10:00:02+00:00", "kind": "stage-started", "stage": "review-curate", "model": "model-a", "repo": "acme/widget", "attempt": 1, "run": "runs/acme-widget-pr12/0002/review-curate-1"},
+    {"seq": 43, "at": "2026-11-25T10:00:03+00:00", "kind": "slot-waiting", "stage": "review-curate", "model": "model-a", "repo": "acme/widget", "attempt": 1, "run": "runs/acme-widget-pr12/0002/review-curate-1"},
+    {"seq": 44, "at": "2026-11-25T10:05:00+00:00", "kind": "stage-ended", "stage": "review-curate", "model": "model-a", "repo": "acme/widget", "attempt": 1, "run": "runs/acme-widget-pr12/0002/review-curate-1", "outcome": "ok", "secs": 240.0, "queued_secs": 58.0, "phases": {"create": 6.0, "upload": 2.5, "teardown": 4.0}},
+    {"seq": 45, "at": "2026-11-25T10:05:01+00:00", "kind": "lock-held", "repo": "acme/gadget", "number": 3},
+    {"seq": 46, "at": "2026-11-25T10:05:02+00:00", "kind": "memory-shed", "free_pct": 7.5, "width": 1},
+    {"seq": 47, "at": "2026-11-25T10:05:03+00:00", "kind": "budget-hit", "stage": "review-verify"},
+    {"seq": 48, "at": "2026-11-25T10:05:04+00:00", "kind": "budget-hit", "repo": "acme/docs", "number": 9},
+    {"seq": 49, "at": "2026-11-25T10:05:05+00:00", "kind": "disk-floor", "free_gb": 9.4},
+    {"seq": 50, "at": "2026-11-25T10:06:00+00:00", "kind": "review-ended", "repo": "acme/widget", "number": 12, "outcome": "deferred", "secs": 359.0},
+    {"seq": 51, "at": "2026-11-25T10:06:01+00:00", "kind": "review-started", "repo": "acme/widget", "number": 14, "head": "2222222bbbb"},
+    {"seq": 52, "at": "2026-11-25T10:06:02+00:00", "kind": "review-ended", "repo": "acme/widget", "number": 13, "outcome": "moon-phase", "secs": 1.0}
+  ],
+  "next": 52,
+  "lost": false
+}

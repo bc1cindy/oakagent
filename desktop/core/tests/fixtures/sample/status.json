@@ -1,0 +1,221 @@
+{
+  "schema_version": 1,
+  "healthy": true,
+  "problems": [],
+  "last_tick": {
+    "started_at": "2026-01-05T12:00:00+00:00",
+    "ended_at": "2026-01-05T12:05:00+00:00",
+    "outcome": "ok",
+    "error": null,
+    "counts": {
+      "queued": 20,
+      "attempted": 0,
+      "reviewed": 0,
+      "failed": 0,
+      "posted": 0,
+      "cut": 0,
+      "waiting": 0,
+      "crashed": 0
+    },
+    "consecutive_failures": 0,
+    "starved_ticks": 0,
+    "failing_ticks": 0,
+    "crashing_ticks": 0,
+    "skipped": [],
+    "unharvested_ticks": 0,
+    "skipping_ticks": 0
+  },
+  "tick_lock_held": false,
+  "running_since": null,
+  "free_gb": 50.0,
+  "min_free_gb": 10,
+  "stale_after_secs": 14400,
+  "exhausted": [],
+  "spent": {
+    "commit": {
+      "attempts": 105,
+      "input_tokens": 2100000,
+      "cache_read_tokens": 21000000,
+      "cache_write_tokens": 0,
+      "output_tokens": 210000,
+      "cost_usd": 5.25
+    },
+    "fix-judge": {
+      "attempts": 100,
+      "input_tokens": 2000000,
+      "cache_read_tokens": 20000000,
+      "cache_write_tokens": 0,
+      "output_tokens": 200000,
+      "cost_usd": 5.0
+    },
+    "fix-adversary": {
+      "attempts": 95,
+      "input_tokens": 1900000,
+      "cache_read_tokens": 19000000,
+      "cache_write_tokens": 0,
+      "output_tokens": 190000,
+      "cost_usd": 4.75
+    },
+    "fix-generate": {
+      "attempts": 90,
+      "input_tokens": 1800000,
+      "cache_read_tokens": 18000000,
+      "cache_write_tokens": 0,
+      "output_tokens": 180000,
+      "cost_usd": 4.5
+    },
+    "review-curate": {
+      "attempts": 85,
+      "input_tokens": 1700000,
+      "cache_read_tokens": 17000000,
+      "cache_write_tokens": 0,
+      "output_tokens": 170000,
+      "cost_usd": 4.25
+    },
+    "review-challenge": {
+      "attempts": 80,
+      "input_tokens": 1600000,
+      "cache_read_tokens": 16000000,
+      "cache_write_tokens": 0,
+      "output_tokens": 160000,
+      "cost_usd": 4.0
+    },
+    "review-verify": {
+      "attempts": 75,
+      "input_tokens": 1500000,
+      "cache_read_tokens": 15000000,
+      "cache_write_tokens": 0,
+      "output_tokens": 150000,
+      "cost_usd": 3.75
+    },
+    "comment-commits": {
+      "attempts": 70,
+      "input_tokens": 1400000,
+      "cache_read_tokens": 14000000,
+      "cache_write_tokens": 0,
+      "output_tokens": 140000,
+      "cost_usd": 3.5
+    },
+    "fix-request": {
+      "attempts": 65,
+      "input_tokens": 1300000,
+      "cache_read_tokens": 13000000,
+      "cache_write_tokens": 0,
+      "output_tokens": 130000,
+      "cost_usd": 3.25
+    },
+    "comment-typos": {
+      "attempts": 60,
+      "input_tokens": 1200000,
+      "cache_read_tokens": 12000000,
+      "cache_write_tokens": 0,
+      "output_tokens": 120000,
+      "cost_usd": 3.0
+    },
+    "comment-description": {
+      "attempts": 55,
+      "input_tokens": 1100000,
+      "cache_read_tokens": 11000000,
+      "cache_write_tokens": 0,
+      "output_tokens": 110000,
+      "cost_usd": 2.75
+    },
+    "fix-request-check": {
+      "attempts": 50,
+      "input_tokens": 1000000,
+      "cache_read_tokens": 10000000,
+      "cache_write_tokens": 0,
+      "output_tokens": 100000,
+      "cost_usd": 2.5
+    },
+    "followup-threads": {
+      "attempts": 45,
+      "input_tokens": 900000,
+      "cache_read_tokens": 9000000,
+      "cache_write_tokens": 0,
+      "output_tokens": 90000,
+      "cost_usd": 2.25
+    },
+    "comment-description-verify": {
+      "attempts": 40,
+      "input_tokens": 800000,
+      "cache_read_tokens": 8000000,
+      "cache_write_tokens": 0,
+      "output_tokens": 80000,
+      "cost_usd": 2.0
+    },
+    "comment-commits-verify": {
+      "attempts": 35,
+      "input_tokens": 700000,
+      "cache_read_tokens": 7000000,
+      "cache_write_tokens": 0,
+      "output_tokens": 70000,
+      "cost_usd": 1.75
+    },
+    "fix-describe": {
+      "attempts": 30,
+      "input_tokens": 600000,
+      "cache_read_tokens": 6000000,
+      "cache_write_tokens": 0,
+      "output_tokens": 60000,
+      "cost_usd": 1.5
+    },
+    "fix-detect": {
+      "attempts": 25,
+      "input_tokens": 500000,
+      "cache_read_tokens": 5000000,
+      "cache_write_tokens": 0,
+      "output_tokens": 50000,
+      "cost_usd": 1.25
+    },
+    "comment-replies": {
+      "attempts": 20,
+      "input_tokens": 400000,
+      "cache_read_tokens": 4000000,
+      "cache_write_tokens": 0,
+      "output_tokens": 40000,
+      "cost_usd": 1.0
+    },
+    "review-rewrite": {
+      "attempts": 15,
+      "input_tokens": 300000,
+      "cache_read_tokens": 3000000,
+      "cache_write_tokens": 0,
+      "output_tokens": 30000,
+      "cost_usd": 0.75
+    },
+    "comment-converse": {
+      "attempts": 10,
+      "input_tokens": 200000,
+      "cache_read_tokens": 2000000,
+      "cache_write_tokens": 0,
+      "output_tokens": 20000,
+      "cost_usd": 0.5
+    },
+    "comment-said": {
+      "attempts": 5,
+      "input_tokens": 100000,
+      "cache_read_tokens": 1000000,
+      "cache_write_tokens": 0,
+      "output_tokens": 10000,
+      "cost_usd": 0.25
+    }
+  },
+  "wishes": [
+    {
+      "kind": "toolchain",
+      "need": "clippy component for the stable toolchain",
+      "times": 6
+    },
+    {
+      "kind": "toolchain",
+      "need": "rustfmt component for the stable toolchain",
+      "times": 4
+    },
+    {
+      "kind": "toolchain",
+      "need": "shellcheck",
+      "times": 2
+    }
+  ]
+}

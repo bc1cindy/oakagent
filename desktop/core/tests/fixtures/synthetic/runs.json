@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "runs": [
+    {"run": "runs/acme-widget-pr5/r2", "head": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "created_at": "2026-11-02T00:00:00+00:00", "posted": 2, "suppressed": 1, "failed": false, "stages": 4},
+    {"run": "runs/acme-widget-pr5/r1", "head": null, "created_at": "2026-11-01T00:00:00+00:00", "posted": null, "suppressed": null, "failed": true, "stages": 0}
+  ]
+}

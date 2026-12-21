@@ -1,0 +1,116 @@
+---
+source: core/tests/contract.rs
+expression: "parse::<Comments>(COMMENTS).unwrap()"
+---
+Comments {
+    schema_version: 1,
+    comments: [
+        Comment {
+            key: "acme/widget#2:c3003",
+            repo: "acme/widget",
+            number: PrNumber(
+                2,
+            ),
+            finding: Some(
+                "f2b",
+            ),
+            path: Some(
+                "src/parse.rs",
+            ),
+            line: Some(
+                88,
+            ),
+            outcome: Some(
+                Pushback,
+            ),
+            resolved: Some(
+                false,
+            ),
+            replies: Some(
+                2,
+            ),
+            last_reply: Some(
+                Reply {
+                    user: Some(
+                        "alice",
+                    ),
+                    body: Some(
+                        "The caller already checks the length, see read_frame.",
+                    ),
+                },
+            ),
+        },
+        Comment {
+            key: "acme/widget#2:c3002",
+            repo: "acme/widget",
+            number: PrNumber(
+                2,
+            ),
+            finding: Some(
+                "f2a",
+            ),
+            path: Some(
+                "src/lib.rs",
+            ),
+            line: Some(
+                12,
+            ),
+            outcome: Some(
+                Resolved,
+            ),
+            resolved: Some(
+                true,
+            ),
+            replies: Some(
+                0,
+            ),
+            last_reply: None,
+        },
+        Comment {
+            key: "acme/gadget#5:c2001",
+            repo: "acme/gadget",
+            number: PrNumber(
+                5,
+            ),
+            finding: None,
+            path: Some(
+                "README.md",
+            ),
+            line: Some(
+                4,
+            ),
+            outcome: None,
+            resolved: None,
+            replies: Some(
+                0,
+            ),
+            last_reply: None,
+        },
+        Comment {
+            key: "acme/gadget#3:c1001",
+            repo: "acme/gadget",
+            number: PrNumber(
+                3,
+            ),
+            finding: Some(
+                "f3a",
+            ),
+            path: Some(
+                "src/main.rs",
+            ),
+            line: Some(
+                40,
+            ),
+            outcome: Some(
+                StaleUnanswered,
+            ),
+            resolved: Some(
+                false,
+            ),
+            replies: Some(
+                0,
+            ),
+            last_reply: None,
+        },
+    ],
+}

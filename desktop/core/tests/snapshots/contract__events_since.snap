@@ -1,0 +1,61 @@
+---
+source: core/tests/contract.rs
+expression: "parse::<Events>(EVENTS_SINCE).unwrap()"
+---
+Events {
+    schema_version: 1,
+    events: [
+        Event {
+            seq: Cursor(
+                6,
+            ),
+            at: Timestamp(
+                "2026-11-23T03:31:04+00:00",
+            ),
+            kind: GithubWrite {
+                method: "POST",
+                path: "/repos/acme/widget/pulls/12/reviews",
+                outcome: Sent,
+                record: ChainHash(
+                    "4c9a14eb6e2aaaae8afb67df333ac4c45e99972dc2ee5c0050ee88de1ad263f9",
+                ),
+            },
+        },
+        Event {
+            seq: Cursor(
+                7,
+            ),
+            at: Timestamp(
+                "2026-11-23T03:31:04+00:00",
+            ),
+            kind: GithubWrite {
+                method: "POST",
+                path: "/repos/acme/widget/issues/12/comments",
+                outcome: Sent,
+                record: ChainHash(
+                    "697113debe9e21fa5049806e8aa534ba937e34742d147c14deea70250987a87e",
+                ),
+            },
+        },
+        Event {
+            seq: Cursor(
+                8,
+            ),
+            at: Timestamp(
+                "2026-11-23T03:31:04+00:00",
+            ),
+            kind: GithubWrite {
+                method: "PATCH",
+                path: "/repos/acme/widget/issues/comments/901",
+                outcome: Failed,
+                record: ChainHash(
+                    "9bb84441eff92b5d81f5b89178462df17daa64ee6a2763196b795ee1c5589032",
+                ),
+            },
+        },
+    ],
+    next: Cursor(
+        8,
+    ),
+    lost: false,
+}

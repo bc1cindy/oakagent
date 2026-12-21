@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "healthy": false,
+  "problems": [
+    "no tick has run"
+  ],
+  "last_tick": null,
+  "tick_lock_held": false,
+  "running_since": null,
+  "free_gb": 30.8,
+  "min_free_gb": 5,
+  "stale_after_secs": 13200,
+  "exhausted": [],
+  "spent": {},
+  "wishes": []
+}

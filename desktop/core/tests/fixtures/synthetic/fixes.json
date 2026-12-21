@@ -1,0 +1,191 @@
+{
+  "schema_version": 1,
+  "fixes": [
+    {
+      "repo": "acme/widget",
+      "number": 12,
+      "request": "5550001",
+      "run": "0a1b2c",
+      "path": "/home/user/.local/share/oakagent/runs/fix/acme-widget-pr12/0a1b2c",
+      "state": "running",
+      "stop": null,
+      "error": null,
+      "stage": "fix-request-check-2",
+      "rounds": 3,
+      "best": {
+        "round": 2,
+        "failed": [],
+        "met": [
+          "C1",
+          "C2"
+        ],
+        "passed": false,
+        "lowest": 8,
+        "judges": [
+          {
+            "stage": "fix-judge",
+            "model": "model-c",
+            "lowest": 9,
+            "scores": {
+              "correctness": 9,
+              "completeness": 9
+            },
+            "cut_off": 2,
+            "fallback": true
+          },
+          {
+            "stage": "fix-adversary",
+            "model": "model-b",
+            "lowest": 8,
+            "scores": {
+              "correctness": 9,
+              "completeness": 8
+            },
+            "unjudged": 1
+          },
+          {
+            "stage": "cross",
+            "model": "model-x",
+            "lowest": 8,
+            "scores": {
+              "correctness": 8,
+              "completeness": 9
+            }
+          }
+        ]
+      },
+      "recent": [
+        {
+          "round": 1,
+          "failed": [],
+          "met": [
+            "C1",
+            "C2"
+          ],
+          "passed": false,
+          "lowest": 6,
+          "judges": [
+            {
+              "stage": "fix-judge",
+              "model": "model-a",
+              "lowest": 6,
+              "scores": {
+                "correctness": 6,
+                "completeness": 7
+              }
+            },
+            {
+              "stage": "fix-adversary",
+              "model": "model-b",
+              "lowest": 6,
+              "scores": {
+                "correctness": 6,
+                "completeness": 7
+              }
+            },
+            {
+              "stage": "cross",
+              "model": "model-x",
+              "lowest": 6,
+              "scores": {
+                "correctness": 6,
+                "completeness": 7
+              }
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "failed": [],
+          "met": [
+            "C1",
+            "C2"
+          ],
+          "passed": false,
+          "lowest": 8,
+          "judges": [
+            {
+              "stage": "fix-judge",
+              "model": "model-c",
+              "lowest": 9,
+              "scores": {
+                "correctness": 9,
+                "completeness": 9
+              },
+              "cut_off": 2,
+              "fallback": true
+            },
+            {
+              "stage": "fix-adversary",
+              "model": "model-b",
+              "lowest": 8,
+              "scores": {
+                "correctness": 9,
+                "completeness": 8
+              },
+              "unjudged": 1
+            },
+            {
+              "stage": "cross",
+              "model": "model-x",
+              "lowest": 8,
+              "scores": {
+                "correctness": 8,
+                "completeness": 9
+              }
+            }
+          ]
+        },
+        {
+          "round": 3,
+          "failed": [
+            "tests"
+          ],
+          "met": [],
+          "passed": false,
+          "lowest": null,
+          "judges": []
+        }
+      ],
+      "live": null
+    },
+    {
+      "repo": "acme/gadget",
+      "number": 3,
+      "request": "5550002",
+      "run": "00ff00",
+      "path": "/home/user/.local/share/oakagent/runs/fix/acme-gadget-pr3/00ff00",
+      "state": "error",
+      "stop": null,
+      "error": "the clone failed",
+      "stage": null,
+      "rounds": 0,
+      "best": null,
+      "recent": [],
+      "live": {
+        "state": "done",
+        "action": "amend",
+        "pushed": "3333333333333333333333333333333333333333",
+        "pushed_at": "2026-11-23T04:00:00+00:00",
+        "pr": {
+          "repo": "acme/widget",
+          "number": 23,
+          "url": "https://github.com/acme/widget/pull/23"
+        },
+        "reply_url": null,
+        "checks": {
+          "state": "failed",
+          "failed": [
+            {
+              "name": "range-diff",
+              "notes": [
+                "the range-diff changed a commit not asked for"
+              ]
+            }
+          ],
+          "notice_sent": true
+        }
+      }
+    }
+  ]
+}

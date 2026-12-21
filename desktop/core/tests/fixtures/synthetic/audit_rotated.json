@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "records": 9,
+  "intact": true,
+  "broken_at": null,
+  "head": "6bb5be2fb6a0f826cbd79327cde5695a0957641366b338e4094f36c30ced6126",
+  "rotated": {
+    "records": 6,
+    "head": "81dc536c93af7d51770f42e077cbeaa875a760897cfd024cddc6ed2b51ed5014",
+    "link": "kept"
+  },
+  "state": "intact",
+  "pending": 0
+}

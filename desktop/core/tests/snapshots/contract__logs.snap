@@ -1,0 +1,23 @@
+---
+source: core/tests/contract.rs
+expression: "parse::<Logs>(LOGS).unwrap()"
+---
+Logs {
+    schema_version: 1,
+    files: [
+        LogTail {
+            name: "daemon.log",
+            lines: [
+                "[oakagent] tick: 4 queued",
+                "[oakagent] review acme/widget#12: posted  1 comment",
+                "[oakagent] tick: done",
+            ],
+        },
+        LogTail {
+            name: "fix.log",
+            lines: [
+                "[oakagent] fix acme/widget#12: round 2 judged",
+            ],
+        },
+    ],
+}

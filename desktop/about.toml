@@ -1,0 +1,20 @@
+# How `cargo about` gathers the notices of the crates linked into the dashboard.
+
+# The licences deny.toml allows, preferred in this order when a crate offers several.
+accepted = [
+    "MIT",
+    "Apache-2.0",
+    "Apache-2.0 WITH LLVM-exception",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "BSL-1.0",
+    "ISC",
+    "Unicode-3.0",
+    "Unlicense",
+    "Zlib",
+]
+# Only what the binary contains: neither build tools nor tests.
+ignore-build-dependencies = true
+ignore-dev-dependencies = true
+# The dashboard's own crates are under the repository's LICENSE.
+private = { ignore = true }

@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "run": "runs/acme-widget-pr5/r2",
+  "repo": "acme/widget",
+  "number": 5,
+  "head": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "created_at": "2026-11-02T00:00:00+00:00",
+  "recipe": "rrrr",
+  "chain": [{"step": "samples", "out": 4}, {"step": "curator", "in": 4, "out": 3}, {"step": "final", "out": 2}],
+  "flow": [
+    {"id": "f1", "title": "Title f1", "from": "samples", "samples": [1, 2], "reached": ["samples", "curator", "verify", "crosscheck", "rewrite", "final"], "posted": true, "dropped": null, "reworded": {"at": "crosscheck", "rechecked": ["verify", "crosscheck"]}, "outcome": "resolved"},
+    {"id": "f2", "title": "Title f2", "from": "samples", "samples": [2], "reached": ["samples", "curator", "verify", "crosscheck"], "posted": false, "dropped": {"step": "crosscheck", "cause": "refuted", "reason": "wrong"}},
+    {"id": "f4", "title": null, "from": "samples", "samples": [2], "reached": ["samples", "curator"], "posted": false, "dropped": {"step": "curator", "cause": null, "reason": null}},
+    {"id": "g1", "title": "Build step reaches beyond the build", "from": "guard", "samples": [], "reached": ["final"], "posted": true, "dropped": null}
+  ],
+  "stages": [],
+  "final": null
+}

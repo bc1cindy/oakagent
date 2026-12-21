@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "repo": "acme/widget",
+  "number": 1,
+  "review": {
+    "repo": "acme/widget",
+    "number": 1,
+    "head": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "status": "published",
+    "reviewed_at": "2026-11-23T00:00:00+00:00",
+    "dry_run": false,
+    "posted": [
+      {
+        "id": "f1",
+        "title": "Off by one in the window",
+        "body": "The loop stops one short, so the last item is never read.",
+        "path": "src/window.rs",
+        "line": 42,
+        "category": "correctness",
+        "scope": "inline",
+        "verify": "confirm",
+        "crosscheck": "confirm"
+      }
+    ],
+    "failures": 0,
+    "run": "r1",
+    "deep": true,
+    "triage": "logic change",
+    "commits": 2,
+    "diff_lines": 5,
+    "identity": [
+      "commit aaaaaaa by carol is not signed, though every earlier one was"
+    ],
+    "set_aside": [
+      {
+        "finding": "Unused import",
+        "why": "style, not a defect"
+      },
+      {
+        "finding": "Panics on empty input",
+        "why": "refuted"
+      }
+    ],
+    "verdicts": {
+      "verify": {
+        "confirm": 1
+      },
+      "crosscheck": {
+        "confirm": 1
+      }
+    },
+    "stages": [
+      {
+        "stage": "crosscheck",
+        "attempt": "claude",
+        "outcome": "ok",
+        "model": "model-b",
+        "tokens": {
+          "input_tokens": 8,
+          "cache_read_tokens": 30000,
+          "output_tokens": 2100
+        }
+      },
+      {
+        "stage": "curator",
+        "attempt": "1",
+        "outcome": "ok",
+        "model": "model-a",
+        "tokens": {
+          "input_tokens": 1200,
+          "cache_read_tokens": 40000,
+          "output_tokens": 800
+        }
+      }
+    ],
+    "diff": "--- a/src/window.rs\n+++ b/src/window.rs\n@@ -40,3 +40,3 @@\n-for i in 0..n {\n+for i in 0..n - 1 {\n"
+  },
+  "ack": {
+    "kind": "ACK",
+    "head": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "at": "2026-11-20T00:00:00+00:00",
+    "posted": true
+  },
+  "fixes": []
+}
