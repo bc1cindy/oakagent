@@ -23,7 +23,12 @@ else `~/.local/state`. Deleting the pin accepts a log reset.
 
 ## Run
 
-You need [Rust](https://rustup.rs), and oakagent [set up](../docs/getting-started.md) where it runs.
+You need oakagent [set up](../docs/getting-started.md) where it runs. The
+[releases](https://github.com/bc1cindy/oakagent/releases) have a `.dmg` for Macs with Apple silicon,
+and a `.deb` and a `.tar.gz` for x86-64 Linux. The Mac application is not notarised by Apple, so
+macOS blocks it the first time: allow it in System Settings, Privacy & Security, Open Anyway.
+
+To build it instead, with [Rust](https://rustup.rs):
 
 ```sh
 cd desktop
