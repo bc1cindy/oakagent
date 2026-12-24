@@ -39,6 +39,10 @@ oakagent mode live
 oakagent service install               # a review pass about every 15 minutes
 ```
 
+It reads your repository's `AGENTS.md`, and
+[other context](https://github.com/bc1cindy/oakagent/blob/main/docs/configuration.md#context-for-the-reviewer)
+you give it.
+
 It can also check typos, Rust doc comments and commit messages, answer trusted people in its
 threads, and make the changes they ask for; each is off until you turn it on.
 

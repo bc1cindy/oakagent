@@ -68,6 +68,11 @@ The [service](running.md) looks for work about every 15 minutes.
 
 ## Optional
 
+- **Your project's rules.** The reviewer reads the repository's `AGENTS.md`. It can also read a
+  specification or your team's notes: [context](configuration.md#context-for-the-reviewer).
+- **Hints on where to look**, from [Open Code Review](https://github.com/alibaba/open-code-review):
+  `npm install -g @alibaba-group/open-code-review`. The samples read them once its `ocr` command is
+  on the `PATH` of the service; `review.ocr` set to `false` turns them off.
 - **A second opinion.** Codex: `CODEX_HOME=<home>/codex codex login`, as the user oakagent runs as.
   Claude: give the token from `claude setup-token` to `oakagent secret set claude-token`, then run
   `oakagent config set models.crosscheck_fallback_model opus`.

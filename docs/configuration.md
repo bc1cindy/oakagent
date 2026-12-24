@@ -432,6 +432,23 @@ tried first, then Claude, then the main provider when its model is not the verif
 in `src/oakagent/prompts/`. A relative path is read from the home. Editing the prompt of
 a review stage or a language guide changes the recipe.
 
+## Context for the reviewer
+
+From the simplest to the most detailed:
+
+| To give it | Do this | Read by |
+|---|---|---|
+| the repository's rules | keep an `AGENTS.md` in any folder, or at the root a `REVIEW.md`, `CONTRIBUTING.md` or `.github/copilot-instructions.md` | the samples |
+| other repositories, such as a specification | list them in [`github.context_repos`](#pull-requests-and-authors) | the samples, the curator and the challenger |
+| notes kept in the repository | add `.oakagent/corpora/<name>/` ([below](#corpora)) | the stages you name |
+| notes kept on this machine | set `corpora` ([below](#corpora)) | the stages you name |
+
+The files of the reviewed repository are read from the pull request's base, so an author cannot
+change the rules of their own review.
+
+The samples also read hints on where to look from [Open Code Review](capsem.md#optional-tools), when
+its `ocr` command is installed. A hint is never evidence of a bug.
+
 ## Corpora
 
 `corpora` gives agents local material beyond the code, such as a style guide or a record of
@@ -464,6 +481,13 @@ under `.oakagent/corpora/<name>/`, read from the pull request's base; there `pub
     "public": true
   }
 }
+```
+
+In a repository, the same corpus is a folder whose text files are under `source/`, with an optional
+`SKILL.md` and a `corpus.json`, which takes `description`, `stages`, `public` and `when_files`:
+
+```json
+{ "description": "how this project handles errors", "stages": ["review-verify"] }
 ```
 
 `oakagent team-export ~/corpora/team --before YYYY-MM-DD` fills the `team` folder from the home's
