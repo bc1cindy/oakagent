@@ -18,6 +18,7 @@ Only trusted authors' pull requests are reviewed automatically.
 ## Remaining risks
 
 - The model provider sees everything an agent reads, private code included.
+- With `chat.web` on, the chat's sessions over public code reach every public host.
 - An allowed host, GitHub included, can receive what a session read. Keep
   [`egress.allow`](docs/configuration.md#network) short.
 - A steered agent can post a misleading comment, miss a bug or, with `fix.run` live, push a bad

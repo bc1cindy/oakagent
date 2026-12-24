@@ -9,7 +9,7 @@ import checking
 from checking import Bench
 from oakagent.basis import disk, markdown
 from oakagent.basis.privacy import Visibility
-from oakagent.chat import answer
+from oakagent.chat import answer, pages
 from oakagent.chat.answer import Case
 from oakagent.config import ChatMode
 from oakagent.review import crosscheck
@@ -27,6 +27,11 @@ SOURCE = {
     "says": "The guide covers plans",
     "evidence": "sources/acme/docs/guide.md:1",
     "quote": "# Plans and queues",
+}
+PAGE = {
+    "says": "Plans are drained first",
+    "evidence": "https://plans.example/spec",
+    "quote": "drained before a new one",
 }
 OTHER = "test/model-c"
 
@@ -51,6 +56,7 @@ class Agent:
             "draft": disk.read(inputs / "draft.json", None),
             "holds": kw["holds"],
             "references": kw["with_references"],
+            "prompt": prompt,
         }
         if stage == "comment-chat":
             if self.tamper:
@@ -317,6 +323,55 @@ def test_render_links_to_the_enterprise_host() -> None:
     trees = {"repo/": {"repo": "acme/widget", "sha": SHA}}
     reply = answer.render([GOOD], None, trees, web="https://git.example.com")
     assert f"](https://git.example.com/acme/widget/blob/{SHA}/src/plan.rs#L1)" in reply
+
+
+@pytest.fixture
+def read(monkeypatch: pytest.MonkeyPatch) -> list[str]:
+    asked: list[str] = []
+
+    def fetch(urls: Any) -> dict[str, str]:
+        found = [url for url in urls if pages.cited(url)]
+        asked.extend(found)
+        return dict.fromkeys(found, "A plan is drained before a new one starts.")
+
+    monkeypatch.setattr(pages, "fetch", fetch)
+    return asked
+
+
+def test_a_page_that_holds_the_quote_is_a_source(world: World, read: list[str]) -> None:
+    lacking = PAGE | {"evidence": "https://plans.example/other", "quote": "never drained at all"}
+    written = {"kind": "answer", "facts": [PAGE, lacking], "reasoning": None}
+    done = world.answer(written, chat={"web": True})
+    assert (done["facts"], done["cut"]) == ([PAGE], [lacking])
+    assert "[1](https://plans.example/spec)" in (done["body"] or "")
+    for seen in world.agents[None].seen.values():
+        assert "web.md" in seen["files"] and "public web" in seen["prompt"]
+
+
+def test_no_page_is_read_unless_the_web_is_on(world: World, read: list[str]) -> None:
+    done = world.answer({"kind": "answer", "facts": [PAGE], "reasoning": None})
+    assert (done["cut"], done["answered"], read) == ([PAGE], False, [])
+    assert "web.md" not in world.agents[None].seen["comment-chat"]["files"]
+
+
+def test_a_private_case_reads_no_page(world: World, read: list[str]) -> None:
+    PRIVATE.add("acme/widget")
+    done = world.answer({"kind": "answer", "facts": [PAGE], "reasoning": None}, chat={"web": True})
+    assert (done["cut"], read) == ([PAGE], [])
+    assert "web.md" not in world.agents[None].seen["comment-chat"]["files"]
+
+
+def test_a_view_never_opens_by_saying_no_source_was_found(world: World) -> None:
+    done = world.answer({"kind": "view", "facts": [], "reasoning": "Split it."})
+    assert (done["kind"], done["answered"]) == ("view", False)
+    assert done["body"] == "**Reasoning (not from a source)**\n\n> Split it."
+    done = world.answer({"kind": "view", "facts": [GOOD], "reasoning": "Split it."})
+    assert (done["body"] or "").startswith("**From the sources**")
+
+
+def test_an_empty_view_says_no_source_was_found(world: World) -> None:
+    done = world.answer({"kind": "view", "facts": [BAD], "reasoning": None})
+    assert done["body"] == answer.NO_SOURCE
 
 
 def test_a_public_case_leaves_a_private_source_out(world: World) -> None:

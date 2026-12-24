@@ -7,10 +7,11 @@ default branches of the sources, named in `trees.json`. `draft.json` is the
 answer another writer prepared: its `kind`, its `facts`, each with the line it
 cites (`evidence`) and the words found there (`quote`), its `reasoning`, and the
 `reply` that would be posted, built from them alone. A `kind` of `answer` claims
-the facts settle what was asked; `unsure` says no source does, and the reply
+the facts settle what was asked; `view` gives an opinion or advice in the
+reasoning, resting on its facts; `unsure` says no source does, and the reply
 lists its facts only as related.
 
-Every quote was already found at its cited line. Decide from scratch whether
+Every quote was already found where its fact cites it. Decide from scratch whether
 the answer may be posted:
 
 - `post` when the message asks something, each fact's `says` is shown by its

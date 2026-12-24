@@ -1397,6 +1397,38 @@ def test_a_session_reaches_the_hosts_egress_gives_its_stage(
     assert ("reaches no host" in told) is (allowed == [])
 
 
+@pytest.mark.parametrize(
+    ("stage", "holds", "allowed", "told"),
+    [
+        ("comment-chat", Visibility.PUBLIC, ["*"], "every public host"),
+        ("comment-chat", Visibility.PRIVATE, [], "reaches no host"),
+        ("review-verify", Visibility.PUBLIC, ["github.com"], "`github.com`"),
+    ],
+)
+def test_only_a_browsing_stage_over_public_data_reaches_every_public_host(
+    home: store.Disk,
+    unconfined: sandbox.Sandbox,
+    stage: str,
+    holds: Visibility,
+    allowed: list[str],
+    told: str,
+) -> None:
+    runtime = fakes.FakeRuntime({"*": [{"verdicts": []}]})
+    settings = config.parse(
+        {
+            **MINIMAL,
+            "agents": {"retries": 0},
+            "egress": {"allow": ["github.com"]},
+            "chat": {"web": True},
+        }
+    )
+    _, work = build(home, runtime, unconfined, settings).run(
+        stage_inputs(home, {"repo": "acme/widget"}), stage, "x", lambda v, w: v, holds=holds
+    )
+    assert disk.read(work.with_name(f"{work.name}.isolation.json"))["allowed"] == allowed
+    assert told in runtime.calls[0].contract
+
+
 def test_an_allowlist_refuses_a_public_host_it_does_not_name(
     home: store.Disk, unconfined: sandbox.Sandbox, monkeypatch: pytest.MonkeyPatch
 ) -> None:

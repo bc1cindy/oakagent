@@ -60,13 +60,15 @@ REACHABLE = (
 )
 
 
-def reachable(reach: egress.NoHosts | egress.Hosts) -> str:
+def reachable(reach: egress.Egress) -> str:
     """Returns the contract section that names the hosts the session's proxy lets through."""
     match reach:
         case egress.NoHosts():
             return "\n\n## Network\n\nThis session reaches no host; do not try a fetch.\n"
         case egress.Hosts(names=names):
             return REACHABLE.format(hosts=", ".join(f"`{h}`" for h in names))
+        case egress.PublicHosts():
+            return "\n\n## Network\n\nThis session reaches every public host over https.\n"
         case _:
             assert_never(reach)
 
@@ -458,23 +460,28 @@ def withheld(
     return ""
 
 
-def allowlist(reach: egress.NoHosts | egress.Hosts) -> list[str]:
-    """Returns the hosts `reach` lets through, as `isolation.json` records them."""
+def allowlist(reach: egress.Egress) -> list[str]:
+    """Returns the hosts `reach` lets through, as `isolation.json` records them, `*` for every
+    public one."""
     match reach:
         case egress.NoHosts():
             return []
         case egress.Hosts(names=names):
             return list(names)
+        case egress.PublicHosts():
+            return ["*"]
         case _:
             assert_never(reach)
 
 
-def session_egress(holds: Visibility, hosts: Sequence[str]) -> egress.NoHosts | egress.Hosts:
+def session_egress(
+    holds: Visibility, hosts: Sequence[str], *, browsing: bool = False
+) -> egress.Egress:
     """Returns no host for a session holding private data, whose crates are fetched before it
-    starts, and the allowlist `hosts` for any other."""
+    starts, and for any other the allowlist `hosts`, or every public host when `browsing`."""
     if holds is Visibility.PRIVATE:
         return egress.NoHosts()
-    return egress.hosts(hosts)
+    return egress.PublicHosts() if browsing else egress.hosts(hosts)
 
 
 def fetch_egress(holds: Visibility, allowlist: Sequence[str]) -> egress.Egress:
@@ -645,6 +652,11 @@ class Agent:
         private = any(not entry.get("public") for entry in selected.values())
         return self.repository | (Visibility.PRIVATE if private else Visibility.PUBLIC)
 
+    def reach(self, holds: Visibility, stage: str) -> egress.Egress:
+        """Returns the hosts a session of `stage` holding such data reaches."""
+        browsing = stage in self.settings.browsing
+        return session_egress(holds, self.settings.egress.hosts(stage), browsing=browsing)
+
     def contract(self, stage: str, languages: Sequence[str]) -> str:
         """Returns the contract of `stage` addressed to the bot's login, followed by the guidance
         for each of `languages`."""
@@ -703,7 +715,7 @@ class Agent:
             contract += references.instructions(selected)
         if told := withheld(inputs, untrusted):
             contract = contract.rstrip() + told
-        if told := reachable(session_egress(holds, self.settings.egress.hosts(stage))):
+        if told := reachable(self.reach(holds, stage)):
             contract = contract.rstrip() + told
         contract = contract.rstrip() + WISHES.format(kinds="|".join(WISH_KINDS))
         temperature = self.settings.temperature_for(stage)
@@ -979,9 +991,9 @@ class Agent:
         cargo, cache = self.cargo(run.holds, crates.roots(work))
         bound = [*bound, *cache]
         hidden = self.hidden()
-        # Loopback is the only way out of the sandbox. This proxy reaches the stage's allowlist,
-        # and no host for a session holding private data, whose crates were fetched before it began.
-        reach = session_egress(run.holds, self.settings.egress.hosts(run.stage))
+        # Loopback is the only way out of the sandbox. This proxy reaches the stage's hosts, and
+        # none for a session holding private data, whose crates were fetched before it began.
+        reach = self.reach(run.holds, run.stage)
         record = {
             "isolated": run.holds is Visibility.PRIVATE,
             "allowed": allowlist(reach),

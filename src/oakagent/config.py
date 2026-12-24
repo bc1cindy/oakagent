@@ -105,6 +105,9 @@ READING = frozenset(stages.named(lambda stage: stage.reads))
 DECIDING = frozenset(stages.named(lambda stage: stage.decides))
 VERIFYING = frozenset(stages.named(lambda stage: stage.verifies))
 
+# The stages `chat.web` opens the web to.
+CHATTING = frozenset({"comment-chat", "comment-chat-verify"})
+
 
 def _contracts() -> set[str]:
     return {n for n in prompts.names() if not n.startswith(MESSAGES)}
@@ -628,7 +631,8 @@ class ChatMode:
 @dataclasses.dataclass(frozen=True, slots=True)
 class Chat:
     """The answers to mentions of the bot in issues and Discussions. It reads issue mentions from
-    the `mentions` check, so it needs `mentions.run` too. `verify_mode`, when set, must be a key of
+    the `mentions` check, so it needs `mentions.run` too. With `web`, a question asked in a public
+    repository is answered from web pages as well. `verify_mode`, when set, must be a key of
     `modes`."""
 
     run: Running = Running.OFF
@@ -637,6 +641,7 @@ class Chat:
     max_age_days: int = 7
     sources: tuple[str, ...] = ()
     categories: tuple[str, ...] = ()
+    web: bool = False
     modes: Mapping[str, ChatMode] = dataclasses.field(default_factory=dict)
     verify_mode: str | None = None
 
@@ -976,6 +981,7 @@ def stage_settings(config: Config) -> coreconfig.StageSettings:
         egress=config.egress,
         temperatures={"review-commit": 0.8},
         deciding=DECIDING,
+        browsing=CHATTING if config.chat.web else frozenset(),
         unchanged=REVIEWED,
         untrusted=UNTRUSTED,
     )

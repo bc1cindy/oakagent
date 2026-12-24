@@ -328,9 +328,10 @@ class Crosscheck:
 @dataclasses.dataclass(frozen=True, slots=True)
 class StageSettings:
     """The settings every stage reads, and the ones the caller gives named stages apart from the
-    rest: `deciding` stages run under the shorter decision timeout, and `unchanged` names the
-    workspace folders an agent must leave as they were. `untrusted` names the input files a session
-    holding private data must never receive."""
+    rest: `deciding` stages run under the shorter decision timeout, `browsing` stages reach every
+    public host over public data, and `unchanged` names the workspace folders an agent must leave as
+    they were. `untrusted` names the input files a session holding private data must never
+    receive."""
 
     agents: Agents
     sandbox: Sandbox
@@ -341,6 +342,7 @@ class StageSettings:
     egress: Egress = dataclasses.field(default_factory=Egress)
     temperatures: Mapping[str, float] = dataclasses.field(default_factory=dict)
     deciding: frozenset[str] = frozenset()
+    browsing: frozenset[str] = frozenset()
     unchanged: tuple[str, ...] = ()
     untrusted: tuple[str, ...] = ()
 

@@ -177,6 +177,8 @@ def test_every_existing_key_still_parses(raw, parsed, behavior):
     # The Discussion the bot opens came later, recorded by default and outside the recipe.
     opening = plain.pop("opening")
     assert opening == {"run": "dry", "repo": "", "category": "General"}
+    # The web as a source of chat answers came later, off by default and outside the recipe.
+    assert plain["chat"].pop("web") is False
     # The conversations answered during the reviews came later, outside the recipe.
     assert plain["tick"].pop("converse_secs") == 300
     # The guard's keys came later too, and are the only part of the recipe that changed.
@@ -730,6 +732,8 @@ ALTERNATE = {"provider": {"id": "other"}, "alternates": {"other": {"id": "other"
 def test_chat_is_off_by_default():
     settings = config.parse(MINIMAL)
     assert settings.chat.run is config.Running.OFF
+    assert settings.chat.web is False
+    assert config.stage_settings(settings).browsing == frozenset()
     assert settings.agents.alternates == {}
 
 
@@ -740,6 +744,11 @@ def test_chat_parses_every_key():
     assert chat.modes["deep"] == config.ChatMode("test/model-c", "other")
     assert chat.modes["plain"].runtime is None
     assert chat.verify_mode == "plain"
+
+
+def test_the_web_opens_to_the_chat_stages_alone():
+    settings = config.parse({**MINIMAL, "chat": {"web": True}})
+    assert config.stage_settings(settings).browsing == {"comment-chat", "comment-chat-verify"}
 
 
 def test_a_mode_names_an_alternate_runtime():

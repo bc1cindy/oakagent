@@ -361,6 +361,8 @@ is live.
 - `chat.max_age_days` (7): mentions older than this are not answered.
 - `chat.sources` (`[]`): `owner/name` repositories whose default-branch tree a reply may cite.
 - `chat.categories` (`[]`): Discussion categories read.
+- `chat.web` (`false`): search and cite web pages to answer in public repositories. The two chat
+  sessions then reach every public host, whatever `egress` says.
 - `chat.modes` (`{}`): command words, each `{"model": ..., "runtime": ...}`; `runtime` names an
   `agents.alternates` entry.
 - `chat.verify_mode` (none): a key of `chat.modes` whose model verifies answers written in the
