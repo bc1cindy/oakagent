@@ -3,7 +3,9 @@ name: Release
 # A tag such as v0.3.0 builds the dashboard's packages and attaches them to that tag's release,
 # which it creates as a draft when the tag has none yet, and uploads the Python distribution to
 # PyPI. Nothing is built until the tag matches every version and the checks pass. PyPI never takes
-# a version twice, so it comes after every build, and the release goes public once PyPI has it.
+# a version twice, so it comes after the Linux build, and the release goes public once PyPI has it.
+# The macOS packages can wait hours for a machine, so nothing waits for them: they are attached
+# when they are built, even to a public release.
 on:
   push:
     tags: ["v*"]
@@ -128,7 +130,7 @@ jobs:
   # Uploads with trusted publishing: PyPI takes the workflow's identity, so no token is stored.
   # docs/releasing.md says how the publisher and the environment are registered.
   pypi:
-    needs: macos
+    needs: linux
     runs-on: ubuntu-latest
     environment: pypi
     permissions:

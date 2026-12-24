@@ -31,15 +31,15 @@ write your version in its place.
    link breaks.
 4. Check that the default model ids in `ANTHROPIC_MODELS` (`src/oakagent/setup/wizard.py`) still
    exist; `oakagent init` writes them for Anthropic.
-5. Commit, push the branch by name, and start the dashboard's checks on macOS,
-   which a push does not:
+5. Commit and push the branch by name. When `desktop/` changed since the last release, also start
+   the dashboard's checks on macOS, which a push does not:
 
    ```sh
    git push origin main
    gh workflow run ci.yml --ref main
    ```
 
-6. Wait until both runs are green: `gh run list --workflow ci.yml --branch main`.
+6. Wait until every run is green: `gh run list --workflow ci.yml --branch main`.
 
 ## The tag
 
@@ -53,10 +53,11 @@ git push origin v0.1.0
 ```
 
 The tag starts `release.yml`. It stops when the tag differs from the version in `pyproject.toml` or
-`desktop/Cargo.toml`, when the tag has no message, or when the checks of `ci.yml` fail.
-It then attaches the dashboard's Linux and macOS packages to a draft
-release and waits at the `pypi` job. Open the run under Actions, choose Review deployments, and
-approve `pypi`. It uploads to PyPI with trusted publishing and makes the release public last.
+`desktop/Cargo.toml`, when the tag has no message, or when the checks of `ci.yml` fail. It then
+attaches the dashboard's Linux packages to a draft release and waits at the `pypi` job. Open the run
+under Actions, choose Review deployments, and approve `pypi`. It uploads to PyPI with trusted
+publishing, then makes the release public. The macOS packages are attached when GitHub has a machine
+to build them, before or after that.
 
 Then check the package in a fresh environment:
 
@@ -66,9 +67,10 @@ uvx --python '>=3.13.4,<3.14' --from oakagent-bot==0.1.0 oakagent --help
 
 ## When a run fails
 
-For a passing fault, such as a lost connection, run the failed jobs again:
-`gh run rerun RUN --failed`. For a fault in the code before the upload to PyPI, fix it on `main`,
-delete the tag here and on GitHub, and start again from "Before each tag":
+For a passing fault, such as a lost connection, run the failed jobs again: `gh run rerun RUN
+--failed`. GitHub cancels the `macos` job when it finds no machine; the same command runs it again.
+For a fault in the code before the upload to PyPI, fix it on `main`, delete the tag here and on
+GitHub, and start again from "Before each tag":
 
 ```sh
 git tag -d v0.1.0
