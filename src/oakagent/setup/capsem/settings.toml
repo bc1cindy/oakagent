@@ -10,11 +10,11 @@ value = [80]
 modified = "2026-12-23T00:00:00Z"
 
 [rule_files]
-enforcement = "/var/lib/oakagent/capsem/rules.toml"
+enforcement = "$home/rules.toml"
 
 [images]
 sources = ["ghcr.io"]
 admit = ["ghcr.io/bc1cindy/oakagent/**"]
 catalog = "ghcr.io/bc1cindy/oakagent/catalog:stable"
 # The registry's CA, when it has a private one.
-# catalog_ca = "/var/lib/oakagent/capsem/registry-ca.pem"
+# catalog_ca = "$home/registry-ca.pem"

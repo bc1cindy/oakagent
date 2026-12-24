@@ -15,7 +15,7 @@
 # for config.example.json's. `oakagent secret set model-key` stores it in the home instead.
 # The GitHub token goes in /var/lib/oakagent/github-token (init asks for it) or in that env file
 # as `OAKAGENT_GITHUB_TOKEN=...`.
-# Each session runs in a Capsem VM: set up Capsem first, as docs/capsem.md says.
+# Each session runs in a Capsem VM: run `oakagent vm install` first (docs/capsem.md).
 
 [Unit]
 Description=oakagent pull request reviewer

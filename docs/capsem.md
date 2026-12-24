@@ -6,26 +6,39 @@ container image and deleted when the session ends. Capsem needs KVM. oakagent ru
 
 ## Set it up
 
-The steps need root once. The files are in [examples/capsem](../examples/capsem).
+On x86-64 Debian or Ubuntu with systemd, KVM and Linux 6.12 or later, as the user oakagent runs as:
 
-1. Install Capsem and add the service user to the `kvm` group.
-2. Run the box router on `127.0.0.1:80` with
-   [boxrouter.service](../examples/capsem/boxrouter.service). It runs
-   `src/oakagent/basis/sandbox/boxrouter.py`. Set `--allow` to the service user's uid.
-3. Run a Capsem service for the service user with
-   [capsem-oakagent.service](../examples/capsem/capsem-oakagent.service),
-   [settings.toml](../examples/capsem/settings.toml) and
-   [rules.toml](../examples/capsem/rules.toml), which refuse every host but the router.
-4. Name the image in `config.json`:
+```sh
+oakagent vm install
+```
 
-   ```json
-   "sandbox": {
-     "capsem_image": "ghcr.io/bc1cindy/oakagent/agent:2026-12-24",
-     "capsem_home": "/var/lib/oakagent/capsem"
-   }
-   ```
+Debian 13 and Ubuntu 26.04 have such a kernel. Ubuntu 24.04 needs the package
+`linux-generic-hwe-24.04` and a restart.
 
-   It is public, for x86-64, and has Rust, Go, Node.js, Python and a C and C++ compiler.
+It:
+
+1. downloads Capsem and its kernel, checks them against the digests oakagent pins, and unpacks them
+   in the home's `capsem` folder;
+2. runs one script as root, which installs two systemd units: the box router, on `127.0.0.1:80`, and
+   a Capsem service that runs as this user and refuses its VMs every host but the router;
+3. starts a test VM, checks that it reaches no public address, and passes a file through it;
+4. sets `sandbox.capsem_home` and `sandbox.capsem_image` in `config.json`. The image,
+   `ghcr.io/bc1cindy/oakagent/agent:2026-12-24`, is public and has Rust, Go, Node.js, Python and a C
+   and C++ compiler.
+
+`--print-root` prints the script and changes nothing. When the user cannot become root, step 2 stops
+the command: run the printed script as root, then run `oakagent vm install` again.
+
+Run it again after you update oakagent or change `review.agent_concurrency` or
+`sandbox.vm_memory_mb`. It asks for root only when a unit changes, and restarting one ends the
+sessions that are running.
+
+A machine has one box router and one such Capsem service. To let the Capsem of another user share the
+router, add `--allow UID --capsem FOLDER` to the `ExecStart` of `boxrouter.service`, with the folder
+of its programs.
+
+To remove it, run `systemctl disable --now boxrouter capsem-oakagent` as root, and delete the two
+units in `/etc/systemd/system`, `/usr/local/lib/boxrouter` and the `capsem` folder.
 
 [configuration.md](configuration.md#agents-and-the-sandbox) lists the other `sandbox` keys.
 
@@ -35,11 +48,12 @@ Build one when the reviewed repositories need other tools: start `FROM` the publ
 from its [Dockerfile](../examples/capsem/Dockerfile). It needs uid and gid 1000, Python 3 and GNU
 tar.
 
-1. Push it to a registry, and put that registry in the `[images]` section of `settings.toml`.
+1. Push it to a registry, and put that registry in the `[images]` section of `settings.toml`, in the
+   `capsem` folder. Then restart `capsem-oakagent`.
 2. Run [publish-rootfs.sh](../examples/capsem/publish-rootfs.sh) for each new image. It publishes
    the image's root as EROFS and the catalog that `settings.toml` names. Without it, each VM
    unpacks the whole image, which Capsem 0.7.2 allows 90 seconds.
-3. Name it in `sandbox.capsem_image`. In `sandbox.capsem_provided`, list the host's tool folders
+3. Run `oakagent vm install --image IMAGE`, which tries it and names it in the config. In `sandbox.capsem_provided`, list the host's tool folders
    that the image holds at the same place, such as `~/.rustup`.
 
 [try-image.sh](../examples/capsem/try-image.sh) reads every file and runs a test with each toolchain
@@ -54,8 +68,8 @@ day, so a new image pushed under the same tag can take a day to be used; a new t
 
 oakagent asks each VM it creates from the image for a public address, by HTTP and HTTPS, before that
 VM is used or copied. The copies are not asked again. If anything but
-Capsem's refusal answers, the run stops: the service lacks the rules of
-[rules.toml](../examples/capsem/rules.toml).
+Capsem's refusal answers, the run stops: the service lacks the rules in the `capsem` folder's
+`rules.toml`.
 
 ## Crates
 

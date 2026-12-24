@@ -61,7 +61,7 @@ def run(
         *github_items(home, settings, connecting or connect, services=services, env=env),
         *_provider(home, settings, fetch or provider.fetch, services, env),
         *_crosscheck(home, settings),
-        *_tools(settings),
+        *_tools(home, settings),
         item("mode", True, f"{settings.mode.value}: {_MODES[settings.mode]}"),
         _token_cap(home, settings),
         _egress(settings),
@@ -289,8 +289,8 @@ def _crosscheck(home: Path, settings: config.Config) -> list[Item]:
     return found
 
 
-def _tools(settings: config.Config) -> list[Item]:
-    found = [_capsem(settings)]
+def _tools(home: Path, settings: config.Config) -> list[Item]:
+    found = [_capsem(home, settings)]
     binary = settings.agents.binary
     where = shutil.which(binary)
     found.append(
@@ -306,13 +306,11 @@ def _tools(settings: config.Config) -> list[Item]:
     return found
 
 
-def _capsem(settings: config.Config) -> Item:
+def _capsem(home: Path, settings: config.Config) -> Item:
     try:
         capsem.check(capsem.options(settings.sandbox))
     except errors.ConfigError as error:
-        return item(
-            "capsem", False, str(error), "Set up Capsem and the box router: docs/capsem.md."
-        )
+        return item("capsem", False, str(error), f"Run {command(home, 'vm install')}.")
     return item("capsem", True, "the Capsem service and the box router answer")
 
 

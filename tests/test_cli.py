@@ -685,6 +685,7 @@ def test_research_commands_wait_under_their_group() -> None:
         *("config", "comments", "quality", "secret", "check", "repos", "people", "models"),
         "compare",
         "entry",
+        "vm",
     }
     assert set(commands(top["research"]).choices) == {
         *("eval", "eval-capture", "eval-replay", "annotate-template", "annotate"),

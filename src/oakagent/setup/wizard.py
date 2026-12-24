@@ -292,7 +292,7 @@ def run(
         f"- give the model key: paste it into oakagent{where} secret set model-key, or set "
         f"{provider['api_key_env']} in the environment that runs oakagent"
     )
-    print("- set up Capsem, whose VMs pull request code runs in (docs/capsem.md)")
+    print(f"- set up the VM that pull request code runs in: oakagent{where} vm install")
     tried = f"oakagent{where} --dry run-one {owner}/<repo> <pr>"
     print(f"- review one pull request without posting: {tried}")
     print(f"- when it looks right: oakagent{where} mode live, then oakagent{where} service install")

@@ -72,6 +72,7 @@ import hashlib
 import hmac
 import json
 import os
+import re
 import secrets
 import shlex
 import shutil
@@ -91,8 +92,8 @@ from oakagent.basis import config, disk, errors, log, process
 from oakagent.basis.sandbox import Network, Proxied, boxrouter, capsem_guest, landing, slots
 
 NEEDS_IMAGE = (
-    "every session runs in a Capsem VM: set up Capsem and set sandbox.capsem_image to its image "
-    "(docs/capsem.md)"
+    "every session runs in a Capsem VM: run `oakagent vm install`, or set sandbox.capsem_image to "
+    "the image of a Capsem you set up (docs/capsem.md)"
 )
 LAUNCH = "launch.json"
 ARGV = "argv.json"
@@ -182,11 +183,15 @@ def options(settings: config.Sandbox, *, slots: int = 0, locks: Path | None = No
     def path(value: str) -> Path | None:
         return Path(value).expanduser() if value else None
 
+    # `oakagent vm install` puts Capsem's programs in its home; a system package, in /usr/bin.
+    home = path(settings.capsem_home)
+    own = home / "bin/capsem" if home else Options.capsem
     return Options(
         image=settings.capsem_image,
+        capsem=own if own.exists() else Options.capsem,
         router=Path(settings.capsem_router).expanduser(),
         router_port=settings.capsem_router_port,
-        home=path(settings.capsem_home),
+        home=home,
         registry_ca=path(settings.capsem_registry_ca),
         ram_gb=max(1, -(-settings.vm_memory_mb // 1024)),
         cpus=settings.vm_cpus,
@@ -199,9 +204,9 @@ def options(settings: config.Sandbox, *, slots: int = 0, locks: Path | None = No
 
 def check(options: Options) -> None:
     """Raises `ConfigError` unless the box router lets this user register a session and takes
-    connections on `router_port`, and `capsem status` reports the service ok; then deletes the
-    VMs earlier sessions left behind. It does not check that the image exists: a session whose
-    image is missing fails to create its VM."""
+    connections on `router_port`, and `capsem status` reports the service and its gateway ok;
+    then deletes the VMs earlier sessions left behind. It does not check that the image exists: a
+    session whose image is missing fails to create its VM."""
     sandbox = Capsem(options)
     try:
         with registered(options.router, {"probe": 9}):
@@ -210,10 +215,11 @@ def check(options: Options) -> None:
     except (errors.Error, OSError) as e:
         raise errors.ConfigError(f"sandbox.capsem: the box router does not answer: {e}") from None
     done = sandbox._capsem("status", timeout=60)
-    if "Service:   ok" not in done.stdout:
-        raise errors.ConfigError(
-            f"sandbox.capsem: the Capsem service is not running: {done.stdout[-300:]}"
-        )
+    for part in ("Service", "Gateway"):
+        if not re.search(rf"^{part}: +ok\b", done.stdout, re.MULTILINE):
+            raise errors.ConfigError(
+                f"sandbox.capsem: the Capsem {part.lower()} is not running: {done.stdout[:300]}"
+            )
     sandbox.collect_garbage(force=True)
 
 
@@ -385,7 +391,7 @@ class Capsem:
 
     def _confined(self, name: str) -> None:
         """Raises `ConfigError` unless Capsem refuses the VM `name` a public address, as its
-        rules for oakagent do (`examples/capsem/rules.toml`)."""
+        rules for oakagent do (`setup/capsem/rules.toml`)."""
         done = self._capsem("exec", name, f"python3 -c {shlex.quote(PROBE)}", timeout=60)
         *answers, last = done.stdout.splitlines() or [""]
         if last != "probed":
@@ -393,8 +399,8 @@ class Capsem:
         # Capsem's refusal names no server.
         if any(" 403 " not in a[:20] or "\\r\\nserver:" in a.lower() for a in answers):
             raise errors.ConfigError(
-                "sandbox.capsem: a VM reaches the internet without the box router; give the "
-                "Capsem service the rules of examples/capsem"
+                "sandbox.capsem: a VM reaches the internet without the box router; run "
+                "`oakagent vm install`"
             )
 
     def _keep_base(self, name: str) -> None:

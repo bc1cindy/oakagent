@@ -1,7 +1,7 @@
 # Getting started
 
-You need Linux, or Windows with WSL2, with KVM and [Capsem](capsem.md); Python 3.12.11, 3.13.4 or
-later; git; [OpenCode](https://opencode.ai); and a GitHub account for the bot.
+You need Linux 6.12 or later, or Windows with WSL2, with KVM; Python 3.12.11, 3.13.4 or later; git;
+[OpenCode](https://opencode.ai); and a GitHub account for the bot.
 
 ## 1. Install
 
@@ -36,11 +36,14 @@ By default oakagent reviews pull requests by the owner and by members of the org
 
 ## 4. Set up the sandbox
 
-Pull request code runs in a virtual machine. [Set up Capsem](capsem.md), then name the image:
+Pull request code runs in a virtual machine. This installs it on Debian or Ubuntu, asks for root
+once, and runs a test:
 
 ```sh
-oakagent config set sandbox.capsem_image ghcr.io/bc1cindy/oakagent/agent:2026-12-24
+oakagent vm install
 ```
+
+[capsem.md](capsem.md) says what it does.
 
 ## 5. Try it
 

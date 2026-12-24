@@ -1,0 +1,19 @@
+# Written by `oakagent vm install` for $home.
+# Capsem $version. The gateway port differs from the one a Capsem of the user's own takes.
+
+[Unit]
+Description=Capsem service of oakagent's session VMs
+After=network.target boxrouter.service
+
+[Service]
+User=$user
+SupplementaryGroups=kvm
+Environment=CAPSEM_HOME=$home
+ExecStart=$home/bin/capsem-service --foreground --assets-dir $home/assets --process-binary $home/bin/capsem-process --ledger-binary $home/bin/capsem-ledger --proxy-binary $home/bin/capsem-proxy --gateway-binary $home/bin/capsem-gateway --gateway-port 19224
+# review.agent_concurrency sessions of sandbox.vm_memory_mb each, and the service itself.
+MemoryMax=${memory}M
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

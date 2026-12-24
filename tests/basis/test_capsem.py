@@ -669,12 +669,27 @@ def test_the_volume_lives_in_the_work_folder_and_is_bounded_by_its_disk(tmp_path
 
 def test_the_check_refuses_a_router_that_does_not_answer(tmp_path):
     tool = tmp_path / "capsem"
-    tool.write_text("#!/bin/sh\necho 'Service:   ok'\n")
+    tool.write_text("#!/bin/sh\nprintf 'Service:   ok (v1)\\nGateway:   ok (port 1)\\n'\n")
     tool.chmod(0o755)
     router = tmp_path / "router.sock"
     router.touch()
     with pytest.raises(errors.ConfigError, match="box router"):
         capsem.check(capsem.Options(image="i", router=router, capsem=tool))
+
+
+def test_the_check_refuses_a_service_whose_gateway_is_down(tmp_path, monkeypatch):
+    tool = tmp_path / "capsem"
+    tool.write_text("#!/bin/sh\nprintf 'Service:   ok (v1)\\nGateway:   DOWN (port  not ok)\\n'\n")
+    tool.chmod(0o755)
+    router = tmp_path / "router.sock"
+    router.touch()
+    monkeypatch.setattr(capsem, "registered", lambda *a: contextlib.nullcontext())
+    with socket.create_server(("127.0.0.1", 0)) as server:
+        given = capsem.Options(
+            image="i", router=router, router_port=server.getsockname()[1], capsem=tool
+        )
+        with pytest.raises(errors.ConfigError, match="the Capsem gateway is not running"):
+            capsem.check(given)
 
 
 def test_a_session_path_inside_a_hidden_folder_is_still_sent(tmp_path):

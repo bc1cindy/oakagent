@@ -300,7 +300,7 @@ def test_yes_takes_the_anthropic_defaults_with_one_key(
         and f"oakagent --home {tmp_path} mode live" in out
     )
     # The steps it prints lead to live mode in their order.
-    assert out.index("docs/capsem.md") < out.index("mode live")
+    assert out.index("vm install") < out.index("mode live")
     configured.assign(tmp_path, "sandbox.capsem_image", "oak", recipe_ok=False)
     wizard.set_mode(tmp_path, "live")
     assert config.load(path).mode is config.Mode.LIVE

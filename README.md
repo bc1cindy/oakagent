@@ -19,11 +19,11 @@ An example from the
 reviews by [@oakagent](https://github.com/oakagent), the bot this project runs. Yours posts from the
 GitHub account you give it.
 
-It runs on Linux, or on Windows in WSL2, and needs Python 3.12.11, 3.13.4 or later, git, KVM,
-[OpenCode](https://opencode.ai) and
-[Capsem](https://github.com/bc1cindy/oakagent/blob/main/docs/capsem.md), which runs each session in
-a virtual machine. The first line below gets a Python that fits when the machine has none. The
-dashboard also runs on macOS.
+It runs on Linux 6.12 or later, or on Windows in WSL2, and needs Python 3.12.11, 3.13.4 or later,
+git, KVM and [OpenCode](https://opencode.ai). Each session runs in a
+[virtual machine](https://github.com/bc1cindy/oakagent/blob/main/docs/capsem.md), which one command
+sets up on x86-64 Debian and Ubuntu. The first line below gets a Python that fits when the machine
+has none. The dashboard also runs on macOS.
 
 OpenCode runs the reviews with the model you choose, such as Claude or GPT. Claude Code and Codex
 are optional, for a second opinion.
@@ -32,7 +32,7 @@ are optional, for a second opinion.
 uv tool install --python '>=3.13.4,<3.14' git+https://github.com/bc1cindy/oakagent
 oakagent init                          # asks for the owner, the bot's token and the model
 oakagent secret set model-key < key.txt
-oakagent config set sandbox.capsem_image ghcr.io/bc1cindy/oakagent/agent:2026-12-24
+oakagent vm install                    # sets up the sandbox; asks for root once
 oakagent check
 oakagent run-one acme/widget 42        # dry: posts nothing, prints the run folder
 oakagent mode live

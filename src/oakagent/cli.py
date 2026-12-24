@@ -53,7 +53,7 @@ from oakagent.runtimes import (
     traced,
     upkeep,
 )
-from oakagent.setup import checkup, connect, secret, service, wizard
+from oakagent.setup import checkup, connect, secret, service, vm, wizard
 from oakagent.snapshot import Snapshot
 from oakagent.threads import mentions
 
@@ -342,6 +342,19 @@ def parser() -> argparse.ArgumentParser:
     installed.add_argument("--dry-run", action="store_true", help="print what it would do")
     installed.add_argument(
         "--force", action="store_true", help="replace files that were changed or written by others"
+    )
+    machine = commands.add_parser("vm", help="set up the VM that sessions run in")
+    machine = machine.add_subparsers(dest="sub", required=True).add_parser(
+        "install",
+        help="install Capsem and its services, and run a test VM",
+        description=(
+            "Downloads Capsem, asks for root once to install two systemd units, runs a test VM and "
+            "names its image in the config. Run it again to update."
+        ),
+    )
+    machine.add_argument("--image", default="", help="an image of your own (docs/capsem.md)")
+    machine.add_argument(
+        "--print-root", action="store_true", help="print the script root runs, and change nothing"
     )
     _research(commands.add_parser("research", help="measure the reviewer; posts nothing"))
     _anywhere(p)
@@ -1053,6 +1066,9 @@ def _setup(args: argparse.Namespace, home: Path) -> int | None:
         return _github(home, args)
     if args.command == "service install":
         service.install(home, dry_run=args.dry_run, force=args.force)
+        return 0
+    if args.command == "vm install":
+        vm.install(home, image=args.image, print_root=args.print_root)
         return 0
     return None
 
