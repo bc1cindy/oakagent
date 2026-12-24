@@ -327,6 +327,42 @@ def test_the_crosschecker_objection_is_reworded_and_checked_by_it_again(
     assert (agent.world.run.root / "crosscheck-rewrite.json").is_file()
 
 
+def test_a_second_round_runs_after_a_third_checker_answered_the_first(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    agent = overreaching(tmp_path)
+
+    def fails(candidates: list[dict[str, Any]]) -> Any:
+        raise errors.Error("no answer")
+
+    def confirms(candidates: list[dict[str, Any]]) -> Any:
+        return {
+            "verdicts": [
+                {
+                    "id": c["id"],
+                    "verdict": "confirm",
+                    "reason": "compiler probe reproduces it",
+                    "as_written": {
+                        "supported": c["body"] not in ("bad result", ADDED),
+                        "reason": "the empty set needs no Ord",
+                    },
+                }
+                for c in candidates
+            ]
+        }
+
+    agent.objects_to = lambda c: False
+    team = [
+        crosscheck.Checker(Checking(tool, answer), tool, None)
+        for tool, answer in (("codex", fails), ("claude", fails), ("other", confirms))
+    ]
+    monkeypatch.setattr(crosscheck.shutil, "which", lambda name, path=None: f"/fixture/{name}")
+    monkeypatch.setattr(crosscheck, "configured", lambda settings: team)
+    final = agent.review()
+    assert [c["body"] for c in final["post"]] == ["corrected: bad result."]
+    assert (agent.world.run.root / "crosscheck-rewrite-2.json").is_file()
+
+
 @pytest.mark.parametrize("stage", ["review-curate", "review-verify"])
 @pytest.mark.parametrize("held", [True, False])
 def test_the_rewrite_of_a_private_chain_holds_private_data(

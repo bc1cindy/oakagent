@@ -23,6 +23,7 @@ from oakagent.review.run import Run
 
 STAGE = MESSAGE = "review-crosscheck"
 NAME = "crosscheck"
+SPARE = "-checker-"
 UNTRUSTED = "untrusted_author"
 
 
@@ -220,7 +221,7 @@ def _ask(
 
 
 def _stage(folder: Path) -> str:
-    return re.sub(r"-\d+$", "", folder.name)
+    return re.sub(rf"{SPARE}\d+$", "", folder.name)
 
 
 def _place(ctx: Context, folder: Path) -> tuple[str, ...] | None:
@@ -308,16 +309,17 @@ def _pristine(inputs: Path) -> Path:
 
 def _given(inputs: Path, number: int) -> Path:
     """Returns checker `number`'s inputs: `inputs` itself for the first, and for each later one a
-    stage folder of its own beside the first's, outside every other checker's workspace."""
+    stage folder of its own beside the first's, outside every other checker's workspace. Its name
+    never ends as a later rewrite round's stage does, so the two never meet."""
     folder = inputs.parent
-    return inputs if not number else folder.with_name(f"{folder.name}-{number}") / "input"
+    return inputs if not number else folder.with_name(f"{folder.name}{SPARE}{number}") / "input"
 
 
 def spares(inputs: Path) -> list[Path]:
     """Returns the folders and audits that the checkers after the first left beside `inputs`'
     folder."""
     folder = inputs.parent
-    prefix = f"{folder.name}-"
+    prefix = f"{folder.name}{SPARE}"
     found = [p for p in folder.parent.glob(prefix + "*") if p.name[len(prefix) :].isdigit()]
     return [*sorted(found), _pristine(inputs)]
 
