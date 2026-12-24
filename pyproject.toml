@@ -32,7 +32,7 @@ Issues = "https://github.com/bc1cindy/oakagent/issues"
 Changelog = "https://github.com/bc1cindy/oakagent/blob/main/CHANGELOG.md"
 
 [project.optional-dependencies]
-dev = ["pytest", "hypothesis<=6.170.13", "ruff", "pyright", "types-PyYAML"]
+dev = ["pytest", "hypothesis<=6.177.0", "ruff", "pyright", "types-PyYAML"]
 
 [project.scripts]
 oakagent = "oakagent.cli:main"
