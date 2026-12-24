@@ -2,7 +2,7 @@
 # /usr/local/bin/opencode or at the path agents.binary names, then:
 #
 #   sudo uv venv /opt/oakagent
-#   sudo uv pip install --python /opt/oakagent/bin/python git+https://github.com/bc1cindy/oakagent
+#   sudo uv pip install --python /opt/oakagent/bin/python oakagent-bot
 #   sudo useradd --system --create-home --home-dir /home/oakagent oakagent
 #   sudo cp oakagent.service /etc/systemd/system/
 #   sudo systemctl daemon-reload

@@ -14,7 +14,7 @@
     {
       packages.default = pkgs.python3Packages.buildPythonApplication {
         pname = "oakagent-bot";
-        version = "0.1.0";
+        version = "0.2.0";
         pyproject = true;
         src = inputs.self;
         build-system = [ pkgs.python3Packages.hatchling ];

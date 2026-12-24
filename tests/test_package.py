@@ -7,7 +7,7 @@ from oakagent.memory import decisions
 
 
 def test_version() -> None:
-    assert oakagent.__version__ == "0.1.0"
+    assert oakagent.__version__ == "0.2.0"
 
 
 ROOT = Path(__file__).resolve().parent.parent

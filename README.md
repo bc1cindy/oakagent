@@ -29,7 +29,7 @@ OpenCode runs the reviews with the model you choose, such as Claude or GPT. Clau
 are optional, for a second opinion.
 
 ```sh
-uv tool install --python '>=3.13.4,<3.14' git+https://github.com/bc1cindy/oakagent
+uv tool install --python '>=3.13.4,<3.14' oakagent-bot
 oakagent init                          # asks for the owner, the bot's token and the model
 oakagent secret set model-key < key.txt
 oakagent vm install                    # sets up the sandbox; asks for root once

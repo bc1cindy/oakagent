@@ -6,7 +6,7 @@ You need Linux 6.12 or later, or Windows with WSL2, with KVM; Python 3.12.11, 3.
 ## 1. Install
 
 ```sh
-uv tool install --python '>=3.13.4,<3.14' git+https://github.com/bc1cindy/oakagent
+uv tool install --python '>=3.13.4,<3.14' oakagent-bot
 oakagent init
 ```
 
