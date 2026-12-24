@@ -383,7 +383,7 @@ def test_a_connection_two_capsem_programs_hold_is_accepted(tmp_path, echo):
 
 
 def test_capsem_s_proxy_counts_as_capsem():
-    assert "/usr/bin/capsem-proxy" in boxrouter.CAPSEM_EXECUTABLES
+    assert "/usr/bin/capsem-proxy" in boxrouter.capsem_executables([boxrouter.CAPSEM_FOLDER])
 
 
 def test_a_registration_of_every_service_it_allows_fits_a_line(tmp_path, echo):

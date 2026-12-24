@@ -17,7 +17,7 @@ both ways (it refuses CONNECT and passes no other upgrade's data). So a guest co
 a WebSocket handshake, `GET /box` with `Upgrade: websocket`, `X-Box-Token` and `X-Box-Service`
 (`handshake` writes one), and after the router's `101` it is a plain TCP stream joined to the
 loopback port the session registered for that service: no WebSocket frames. It is accepted only when
-it comes from a Capsem process (`CAPSEM_EXECUTABLES`) of the uid that registered the token: the
+it comes from a Capsem process (`capsem_executables`) of the uid that registered the token: the
 Capsem processes that hold the connection's socket must all have that uid. Other processes are not
 searched, since listing the sockets of one that holds hundreds of thousands of them takes minutes,
 so a program that shares the socket with Capsem goes unseen. A process of that uid can run Capsem's
@@ -58,13 +58,13 @@ import sys
 import tempfile
 import threading
 import time
-from collections.abc import Iterator, Mapping
+from collections.abc import Iterable, Iterator, Mapping
 from pathlib import Path
 
 # Capsem lets a VM reach the host's loopback on a few fixed ports only; 80 is one of them.
 PORT = 80
-# Capsem's proxy and its service both hold the socket of each connection a guest makes.
-CAPSEM_EXECUTABLES = ("/usr/bin/capsem-service", "/usr/bin/capsem-proxy")
+# The folder a system package puts Capsem's programs in.
+CAPSEM_FOLDER = Path("/usr/bin")
 MAX_LINE = 4096
 MAX_HEAD = 8192
 WS_GUID = "258EAFA5-E914-47DA-95CA-C5AB0DC85B11"
@@ -155,6 +155,12 @@ def inode_of(rows: list[str], local: tuple[str, int], remote: tuple[str, int]) -
         if len(cols) > 9 and (cols[1], cols[2]) == want and cols[9] != "0":
             return cols[9]
     return ""
+
+
+def capsem_executables(folders: Iterable[Path]) -> tuple[str, ...]:
+    """The programs in `folders` that hold the socket of each connection a guest makes: Capsem's
+    proxy and its service."""
+    return tuple(str(f / name) for f in folders for name in ("capsem-service", "capsem-proxy"))
 
 
 def executable(link: str) -> str:
@@ -324,7 +330,7 @@ class Router:
         control: Path,
         allowed: set[int],
         port: int = PORT,
-        executables: tuple[str, ...] = CAPSEM_EXECUTABLES,
+        executables: tuple[str, ...] = capsem_executables([CAPSEM_FOLDER]),
         host: str = "127.0.0.1",
         max_guests: int = MAX_GUESTS,
         head_timeout: float = HELLO_TIMEOUT,
@@ -560,9 +566,16 @@ def main(argv: list[str] | None = None) -> int:
         required=True,
         help="a uid that may register sessions (repeat)",
     )
+    ap.add_argument(
+        "--capsem",
+        type=Path,
+        action="append",
+        help=f"a folder of Capsem's programs, {CAPSEM_FOLDER} by default (repeat)",
+    )
     ap.add_argument("--port", type=int, default=PORT)
     args = ap.parse_args(argv)
-    router = Router(args.control, set(args.allow), args.port)
+    executables = capsem_executables(args.capsem or [CAPSEM_FOLDER])
+    router = Router(args.control, set(args.allow), args.port, executables)
     with router.serving():
         _log(
             event="listening",
