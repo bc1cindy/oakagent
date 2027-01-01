@@ -31,7 +31,7 @@ Documentation = "https://github.com/bc1cindy/oakagent#readme"
 Issues = "https://github.com/bc1cindy/oakagent/issues"
 
 [project.optional-dependencies]
-dev = ["pytest", "hypothesis<=6.170.13", "ruff", "pyright", "types-PyYAML"]
+dev = ["pytest", "hypothesis<=6.179.0", "ruff", "pyright", "types-PyYAML"]
 
 [project.scripts]
 oakagent = "oakagent.cli:main"
